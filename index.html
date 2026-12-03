@@ -7,7 +7,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%A2%3C/text%3E%3C/svg%3E" />
     <title>Lace &amp; Grace 🦢 — Handmade Pearl &amp; Beaded Evening Bags | Egypt</title>
     <meta name="description" content="Lace & Grace 🦢 — handmade pearl, crystal and satin evening bags, beaded by hand in Egypt. Made to order. Carry the Grace. Delivery across Egypt and the Arab world. شنط لؤلؤ وخرز هاند ميد." />
-    <meta name="keywords" content="handmade bags Egypt, pearl bag, beaded bag, evening bag, bridal bag, bridesmaids bags, شنط هاند ميد, شنط لؤلؤ, شنط عروسة, شنط وصيفات, Lace and Grace, Egypt" />
+    <meta name="keywords" content="handmade bags Egypt, pearl bag, beaded bag, evening bag, bridal bag, bridesmaids bags, dress embroidery, dress restyling, beaded dress, شنط هاند ميد, شنط لؤلؤ, شنط عروسة, شنط وصيفات, تطريز فساتين, تجديد فساتين, فساتين سهرة, Lace and Grace, Egypt" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Lace & Grace 🦢 — Carry the Grace." />
     <meta property="og:description" content="Handmade pearl & beaded evening bags from Egypt. Made to order, bead by bead." />
@@ -159,6 +159,13 @@
         .country-btn{gap:5px;padding:6px 9px;min-height:34px;font-size:.8rem}
         .country-btn .ccode{display:none}
         .country-menu{min-width:216px;max-width:calc(100vw - 20px)}
+      }
+      @media (max-width:1420px) and (min-width:1081px){
+        /* Seven nav items now — tighten the spacing on mid-size
+           desktops so the centred menu never touches the brand or
+           the header actions. */
+        nav.main{gap:20px}
+        nav.main a{font-size:.74rem}
       }
       @media (max-width:1080px){
         nav.main{display:none}
@@ -614,6 +621,49 @@
       .bridal-example .sum-row{font-size:.98rem}
       .bridal-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
 
+      /* Dress Embroidery & Restyling — the atelier's second craft:
+         hand embroidery for occasion dresses, and restyling dresses a
+         client already owns. Silk band in the same family as Custom and
+         Bridal, with two path cards, a technique menu and an inspiration
+         gallery (reference photographs, labelled as inspiration). */
+      .dress-sec{
+        padding-bottom:78px;
+        background:
+          linear-gradient(rgba(254,252,247,.9), rgba(250,246,238,.88)),
+          url("a2.webp") center 82%/cover no-repeat;
+        border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      }
+      .dress-paths{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:46px}
+      @media (max-width:760px){ .dress-paths{grid-template-columns:1fr} }
+      .dress-path{background:rgba(255,250,240,.96);border:1px solid var(--line);border-radius:12px;padding:26px 26px 22px}
+      .dress-path .dp-tag{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tan);margin:0 0 8px;font-weight:500}
+      html[lang="ar"] .dress-path .dp-tag{letter-spacing:0;text-transform:none;font-size:.88rem}
+      .dress-path h3{font-family:var(--serif);font-size:1.55rem;font-weight:600;margin:0 0 8px;color:var(--cocoa)}
+      .dress-path p{margin:0;color:var(--body-text);font-size:.97rem}
+      .dress-how{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:50px}
+      @media (max-width:760px){ .dress-how{grid-template-columns:1fr} }
+      .tech-head{text-align:center;max-width:36rem;margin:0 auto 26px}
+      .tech-head h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;margin:0 0 6px;color:var(--cocoa)}
+      .tech-head p{margin:0;color:var(--body-text);font-family:var(--serif);font-style:italic;font-size:1.05rem}
+      html[lang="ar"] .tech-head p{font-style:normal}
+      .tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:54px}
+      @media (max-width:900px){ .tech-grid{grid-template-columns:repeat(2,1fr)} }
+      @media (max-width:480px){ .tech-grid{grid-template-columns:1fr} }
+      .tech{background:var(--pearl);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px}
+      .tech h4{font-family:var(--serif);font-size:1.22rem;font-weight:600;margin:0 0 4px;color:var(--cocoa)}
+      .tech p{margin:0;color:var(--body-text);font-size:.9rem;line-height:1.55}
+      .inspo-head{text-align:center;max-width:40rem;margin:0 auto 8px}
+      .inspo-head h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;margin:0 0 6px;color:var(--cocoa)}
+      .inspo-note{text-align:center;color:var(--muted);font-size:.92rem;max-width:44rem;margin:0 auto 28px;line-height:1.6}
+      .inspo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+      @media (max-width:900px){ .inspo-grid{grid-template-columns:repeat(3,1fr)} }
+      @media (max-width:560px){ .inspo-grid{grid-template-columns:repeat(2,1fr);gap:12px} }
+      .inspo{margin:0}
+      .inspo .inspo-ph{display:block;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px rgba(93,74,48,.1);background:var(--silk2)}
+      .inspo img{width:100%;height:100%;object-fit:cover}
+      .inspo figcaption{text-align:center;font-size:.86rem;color:var(--body-text);padding:9px 4px 2px;line-height:1.45}
+      .dress-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+
       /* Shipping fees by governorate */
       .ship-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:20px}
       .ship-zone{background:var(--pearl);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
@@ -637,6 +687,7 @@
           <a href="#bridal" data-i18n="navBridal">Bridal Sets</a>
           <a href="#craft" data-i18n="navCraft">Our Craft</a>
           <a href="#custom" data-i18n="navCustom">Custom Orders</a>
+          <a href="#dress" data-i18n="navDress">Dress Embroidery</a>
           <a href="#order" data-i18n="navOrder">Order</a>
         </nav>
         <div class="head-actions">
@@ -807,10 +858,74 @@
         </div>
       </section>
 
+      <!-- DRESS EMBROIDERY & RESTYLING — hand embroidery for occasion
+           dresses, and a second life for a dress she already owns -->
+      <section class="block dress-sec" id="dress">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="dressKicker">A New Atelier Service ★</p>
+            <h2 data-i18n="dressTitle">Dress Embroidery &amp; Restyling</h2>
+            <p data-i18n="dressSub">The same hands that bead our bags now embroider dresses — turning a plain dress into an occasion piece, and giving a dress you already own a second life.</p>
+            <div class="rule"></div>
+          </div>
+          <div class="dress-paths">
+            <div class="dress-path">
+              <p class="dp-tag" data-i18n="dressPathATag">For a new dress</p>
+              <h3 data-i18n="dressPathAT">Embroider Your Occasion Dress</h3>
+              <p data-i18n="dressPathAP">A new or plain dress, hand-embroidered for your night — evening soirées, birthdays, Qerat Fatha, engagements, Katb Ketab, weddings… any occasion worth shining at.</p>
+            </div>
+            <div class="dress-path">
+              <p class="dp-tag" data-i18n="dressPathBTag">For a dress you own</p>
+              <h3 data-i18n="dressPathBT">Restyle a Dress You Own</h3>
+              <p data-i18n="dressPathBP">Tired of a dress hanging in your wardrobe? We redesign her with new hand embroidery and accessories, so she feels brand new — without buying another dress.</p>
+            </div>
+          </div>
+          <div class="dress-how">
+            <div class="step"><div class="num">I</div><h3 data-i18n="ds1t">Send photos of your dress</h3><p data-i18n="ds1p">Clear photos of your dress, on WhatsApp or in the form. If you have a photo of the look you want, send that too.</p></div>
+            <div class="step"><div class="num">II</div><h3 data-i18n="ds2t">We choose the design together</h3><p data-i18n="ds2p">Have a vision? We follow it. Not sure? We suggest embroidery designs made for your dress — and you choose the one you love.</p></div>
+            <div class="step"><div class="num">III</div><h3 data-i18n="ds3t">Hand-embroidered for your night</h3><p data-i18n="ds3p">Pearls, crystals and lace placed by hand, finished in time for your occasion.</p></div>
+          </div>
+          <div class="tech-head">
+            <h3 data-i18n="techTitle">What We Can Add</h3>
+            <p data-i18n="techSub">Mix them, or choose just one — every addition is placed and sewn by hand.</p>
+          </div>
+          <div class="tech-grid">
+            <div class="tech"><h4 data-i18n="tech1t">Pearls</h4><p data-i18n="tech1p">Scattered like dew, or gathered in clusters — sewn one by one.</p></div>
+            <div class="tech"><h4 data-i18n="tech2t">Beads &amp; Crystal</h4><p data-i18n="tech2p">Sparkle placed exactly where the light falls.</p></div>
+            <div class="tech"><h4 data-i18n="tech3t">Embroidered Waist Belt</h4><p data-i18n="tech3p">Definition and shine at the waist, beaded by hand.</p></div>
+            <div class="tech"><h4 data-i18n="tech4t">Sleeves &amp; Shoulders</h4><p data-i18n="tech4p">Beaded sleeves added to a dress, or shoulders newly embellished.</p></div>
+            <div class="tech"><h4 data-i18n="tech5t">Lace</h4><p data-i18n="tech5p">Delicate lace edging and overlays, placed by hand.</p></div>
+            <div class="tech"><h4 data-i18n="tech6t">Appliqué Motifs</h4><p data-i18n="tech6p">Embroidered motif pieces added to your dress — like the florals on the black dress below.</p></div>
+            <div class="tech"><h4 data-i18n="tech7t">3D Flowers</h4><p data-i18n="tech7p">Flowers that rise off the fabric and move with you.</p></div>
+            <div class="tech"><h4 data-i18n="tech8t">Beaded Shoulder Shawl</h4><p data-i18n="tech8p">Draped pearl &amp; crystal shoulder capes and chains.</p></div>
+          </div>
+          <div class="inspo-head">
+            <h3 data-i18n="inspoTitle">Design Inspiration</h3>
+          </div>
+          <p class="inspo-note" data-i18n="inspoNote">These photographs are design inspiration — examples of the embroidery techniques and finishes we can handcraft on your dress. Every piece we make is created individually for its owner.</p>
+          <div class="inspo-grid">
+            <figure class="inspo"><span class="inspo-ph"><img src="a7.jpg" alt="Design inspiration — white dress with scattered dangling beaded floral sprigs" loading="lazy" /></span><figcaption data-i18n="inspo1">Scattered beaded sprigs</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a8.jpg" alt="Design inspiration — strapless white bodice with pearl and crystal clusters" loading="lazy" /></span><figcaption data-i18n="inspo2">Pearl &amp; crystal clusters</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a9.jpg" alt="Design inspiration — crystal fringe trim with hanging drops" loading="lazy" /></span><figcaption data-i18n="inspo3">Crystal fringe trim</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a10.jpg" alt="Design inspiration — white dress with delicate pink floral embroidery" loading="lazy" /></span><figcaption data-i18n="inspo4">Delicate floral embroidery</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a11.jpg" alt="Design inspiration — ivory dress with a crystal fringe neckline" loading="lazy" /></span><figcaption data-i18n="inspo5">Crystal fringe neckline</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a12.jpg" alt="Design inspiration — black dress with large gold floral appliqué motifs" loading="lazy" /></span><figcaption data-i18n="inspo6">Gold appliqué florals — the black dress</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a13.jpg" alt="Design inspiration — draped pearl strands forming a shoulder cape over a sheer back" loading="lazy" /></span><figcaption data-i18n="inspo7">Draped pearl shoulder cape</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a14.jpg" alt="Design inspiration — crystal shoulder shawl with draped crystal chains" loading="lazy" /></span><figcaption data-i18n="inspo8">Crystal shoulder shawl</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a15.jpg" alt="Design inspiration — off-shoulder dress with lace and draped pearl strands" loading="lazy" /></span><figcaption data-i18n="inspo9">Lace &amp; pearl shoulder drape</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a16.jpg" alt="Design inspiration — pearl and crystal chains draped across a white bodice" loading="lazy" /></span><figcaption data-i18n="inspo10">Draped pearl &amp; crystal chains</figcaption></figure>
+          </div>
+          <div class="dress-ctas">
+            <a class="btn btn-wa" id="dressWa" href="#" target="_blank" rel="noopener" data-i18n="dressWaBtn">Send Your Dress Photos on WhatsApp</a>
+            <button class="btn btn-solid" id="dressForm" type="button" data-i18n="dressFormBtn">Start with the Form</button>
+          </div>
+        </div>
+      </section>
+
       <!-- CRAFT -->
       <section class="block craft" id="craft">
         <div class="wrap craft-grid">
-          <div class="craft-fig"><img src="a7.jpg" alt="A swan resting beside white lace and a string of pearls" loading="lazy" /></div>
+          <div class="craft-fig"><img src="a17.jpg" alt="A swan resting beside white lace and a string of pearls" loading="lazy" /></div>
           <div>
             <h2 data-i18n="craftTitle">Slow Hands, Honest Pearls</h2>
             <p data-i18n="craftP1">Lace &amp; Grace was born in Egypt, inspired by the swan — calm on the surface, tireless underneath. Each bag takes one to two full days of handwork: every pearl threaded, every crystal set, every satin pouch sewn and lined by the same pair of hands.</p>
@@ -939,7 +1054,7 @@
       <div class="modal">
         <div class="modal-grid">
           <div>
-            <div class="main-ph"><img id="mImg" src="a8.jpg" alt="" /></div>
+            <div class="main-ph"><img id="mImg" src="a18.jpg" alt="" /></div>
             <div class="thumbs" id="mThumbs"></div>
             <div class="swatches" id="mSwatches">
               <p class="sw-label" data-i18n="colorsTitle">Colours</p>
@@ -1012,7 +1127,7 @@ var PRODUCTS = [
       en: [["Materials", "Royal-blue satin, iridescent crystal beads, acrylic disc frame"], ["Carry", "Gold chain strap with a satin section — shoulder or hand"], ["Dimensions", "Round — Ø 20 cm circle, 9 cm deep"], ["Weight", "Approx. 450–470 g"], ["Closure", "Drawstring satin pouch with a magnetic snap"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "ساتان أزرق ملكي، خرز كريستال متلألئ، إطار قرص أكريليك"], ["الحمل", "سلسلة ذهبية بجزء من الساتان — على الكتف أو باليد"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٩ سم"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "باوتش برباط ساتان وقفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a8.jpg", "a9.jpg", "a10.jpg"],
+    images: ["a18.jpg", "a19.jpg", "a20.jpg"],
     alt: "Azure Royale — royal-blue satin pouch bag with iridescent beads and gold chain"
   },
   {
@@ -1031,7 +1146,7 @@ var PRODUCTS = [
       en: [["Materials", "Ivory-white satin, iridescent white crystal beads, acrylic disc frame"], ["Carry", "Gold chain strap with a satin section — shoulder or hand"], ["Dimensions", "Round — Ø 20 cm circle, 9 cm deep"], ["Weight", "Approx. 450–470 g"], ["Closure", "Drawstring satin pouch with a magnetic snap"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "ساتان أبيض عاجي، خرز كريستال أبيض متلألئ، إطار قرص أكريليك"], ["الحمل", "سلسلة ذهبية بجزء من الساتان — على الكتف أو باليد"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٩ سم"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "باوتش برباط ساتان وقفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a11.png", "a12.png"],
+    images: ["a21.png", "a22.png"],
     alt: "Pearl Mermaid — white satin pouch bag with iridescent white crystal beads and gold chain"
   },
   {
@@ -1050,7 +1165,7 @@ var PRODUCTS = [
       en: [["Materials", "Hand-woven lustrous pearls"], ["Carry", "Pearl top handle"], ["Dimensions", "16 × 10 × 3 cm (W × H × D)"], ["Weight", "Approx. 450–470 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "لؤلؤ لامع منسوج يدوياً"], ["الحمل", "يد علوية من اللؤلؤ"], ["المقاسات", "١٦ × ١٠ × ٣ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a5.jpg", "a13.jpg", "a14.jpg"],
+    images: ["a5.jpg", "a23.jpg", "a24.jpg"],
     alt: "Ivory Perle — white pearl rectangular baguette bag with pearl handle"
   },
   {
@@ -1069,7 +1184,7 @@ var PRODUCTS = [
       en: [["Materials", "Deep-red faceted crystal beads"], ["Carry", "Beaded top handle + fine gold chain"], ["Dimensions", "Grand: 23 × 14 × 7 cm (W × H × D) — Petite size also available"], ["Weight", "Approx. 620–640 g (Grand)"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "خرز كريستال أحمر عميق متعدد الأوجه"], ["الحمل", "يد علوية من الخرز + سلسلة ذهبية رفيعة"], ["المقاسات", "الكبير: ٢٣ × ١٤ × ٧ سم (العرض × الارتفاع × العمق) — والمقاس الصغير متوفر أيضاً"], ["الوزن", "تقريباً ٦٢٠–٦٤٠ جرام (المقاس الكبير)"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a15.jpg", "a16.jpg", "a17.jpg"],
+    images: ["a25.jpg", "a26.jpg", "a27.jpg"],
     alt: "Grande Ruby — red crystal beaded bag with beaded handle"
   },
   {
@@ -1088,7 +1203,7 @@ var PRODUCTS = [
       en: [["Materials", "Deep-red faceted crystal beads"], ["Carry", "Beaded top handle + long red beaded cross-body strap"], ["Dimensions", "14 × 10 × 5 cm (W × H × D)"], ["Weight", "Approx. 390–410 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "خرز كريستال أحمر عميق متعدد الأوجه"], ["الحمل", "يد علوية من الخرز + سلسلة خرز حمراء طويلة للبس الكروس"], ["المقاسات", "١٤ × ١٠ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٣٩٠–٤١٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a18.jpg", "a19.png"],
+    images: ["a28.jpg", "a29.png"],
     alt: "Petite Cerise — small red crystal beaded bag with long red beaded cross-body strap"
   },
   {
@@ -1107,7 +1222,7 @@ var PRODUCTS = [
       en: [["Materials", "Jet-black faceted crystal beads, silver-tone metal frame"], ["Closure", "Kiss-lock clasp on a polished metal frame"], ["Carry", "Black beaded top handle + detachable silver cross-body chain"], ["Dimensions", "21 × 18 × 11 cm (W × H × D)"], ["Weight", "Approx. 830–850 g"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "خرز كريستال أسود فاحم متعدد الأوجه، إطار معدني فضي"], ["الإغلاق", "قفل معدني (kiss-lock) على إطار لامع"], ["الحمل", "يد علوية من الخرز الأسود + سلسلة فضية قابلة للفصل للبس الكروس"], ["المقاسات", "٢١ × ١٨ × ١١ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٨٣٠–٨٥٠ جرام"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a20.png", "a21.png", "a22.jpg", "a23.png"],
+    images: ["a30.png", "a31.png", "a32.jpg", "a33.png"],
     alt: "Noir Éclat — black crystal bag with silver kiss-lock frame, silver chain and beaded handle"
   },
   {
@@ -1126,7 +1241,7 @@ var PRODUCTS = [
       en: [["Materials", "Jet-black faceted crystal beads"], ["Carry", "Beaded top handle + fine gold chain"], ["Dimensions", "18 × 14 × 7 cm (W × H × D)"], ["Weight", "Approx. 450–470 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "خرز كريستال أسود فاحم متعدد الأوجه"], ["الحمل", "يد علوية من الخرز + سلسلة ذهبية رفيعة"], ["المقاسات", "١٨ × ١٤ × ٧ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a24.jpg", "a25.jpg", "a26.jpg"],
+    images: ["a34.jpg", "a35.jpg", "a36.jpg"],
     alt: "Noir Cristal — black crystal beaded bag with beaded handle"
   },
   {
@@ -1145,7 +1260,7 @@ var PRODUCTS = [
       en: [["Materials", "Hand-woven white & black pearls"], ["Detail", "Hand-beaded pearl flower at the side"], ["Carry", "Mixed black & white pearl top handle"], ["Dimensions", "22 × 18 × 7 cm (W × H × D)"], ["Weight", "Approx. 1,000–1,020 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "لؤلؤ أبيض وأسود منسوج يدوياً"], ["التفاصيل", "وردة لؤلؤ مصنوعة يدوياً على الجنب"], ["الحمل", "يد علوية من اللؤلؤ الأبيض والأسود المختلط"], ["المقاسات", "٢٢ × ١٨ × ٧ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ١٠٠٠–١٠٢٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a27.jpg", "a28.png", "a29.png"],
+    images: ["a37.jpg", "a38.png", "a39.png"],
     alt: "Duo Perle — black and white pearl beaded bag with pearl flower detail and mixed pearl handle"
   },
   {
@@ -1164,7 +1279,7 @@ var PRODUCTS = [
       en: [["Materials", "Champagne-gold beads & pearls"], ["Carry", "Twin gold ring handles"], ["Dimensions", "Round — Ø 20 cm circle, 7 cm deep"], ["Weight", "Approx. 470–490 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "خرز ذهبي شمبين ولؤلؤ"], ["الحمل", "حلقتان ذهبيتان توأم"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٧ سم"], ["الوزن", "تقريباً ٤٧٠–٤٩٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a30.jpg", "a31.jpg"],
+    images: ["a40.jpg", "a41.jpg"],
     alt: "Halo d'Or — round gold and pearl beaded circle bag with gold ring handles"
   },
   {
@@ -1183,7 +1298,7 @@ var PRODUCTS = [
       en: [["Materials", "Hand-woven white pearls"], ["Carry", "Pearl handle + detachable long pearl cross-body strap"], ["Dimensions", "16 × 14 × 3 cm (W × H × D)"], ["Weight", "Approx. 350–370 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "لؤلؤ أبيض منسوج يدوياً"], ["الحمل", "يد لؤلؤ + حزام لؤلؤ طويل قابل للفصل"], ["المقاسات", "١٦ × ١٤ × ٣ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٣٥٠–٣٧٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a32.jpg", "a33.jpg"],
+    images: ["a42.jpg", "a43.jpg"],
     alt: "Petite Perle — small white pearl bag with pearl handle and cross-body strap"
   },
   {
@@ -1202,7 +1317,7 @@ var PRODUCTS = [
       en: [["Materials", "Black satin, iridescent beads, acrylic disc frame"], ["Carry", "Gold chain strap with a satin section"], ["Dimensions", "Round — Ø 20 cm circle, 9 cm deep"], ["Weight", "Approx. 450–470 g"], ["Closure", "Drawstring satin pouch with a magnetic snap"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "ساتان أسود، خرز متلألئ، إطار قرص أكريليك"], ["الحمل", "سلسلة ذهبية بجزء من الساتان"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٩ سم"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "باوتش برباط ساتان وقفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a34.jpg"],
+    images: ["a44.jpg"],
     alt: "Noir Velours — black satin pouch bag with iridescent beads and gold chain"
   },
   {
@@ -1221,7 +1336,7 @@ var PRODUCTS = [
       en: [["Materials", "Black & clear faceted crystal beads, silver-tone metal frame"], ["Closure", "Kiss-lock clasp on a polished metal frame"], ["Carry", "Ornate silver top handle with crystal rosettes"], ["Dimensions", "21 × 13 × 5 cm (W × H × D)"], ["Weight", "Approx. 750–770 g"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "خرز كريستال أسود وشفاف متعدد الأوجه، إطار معدني فضي"], ["الإغلاق", "قفل معدني (kiss-lock) على إطار لامع"], ["الحمل", "يد علوية فضية مزخرفة بوردات كريستال"], ["المقاسات", "٢١ × ١٣ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٧٥٠–٧٧٠ جرام"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a35.png", "a36.png"],
+    images: ["a45.png", "a46.png"],
     alt: "Nuit Étoilée — black-to-silver ombré crystal bag with ornate silver handle and kiss-lock frame"
   },
   {
@@ -1240,7 +1355,7 @@ var PRODUCTS = [
       en: [["Materials", "Hand-woven ivory pearls, gold-tone metal frame"], ["Closure", "Kiss-lock ball clasp on a polished gold frame"], ["Carry", "Gold metal top handle"], ["Dimensions", "21 × 14 × 5 cm (W × H × D)"], ["Weight", "Approx. 750–770 g"], ["Lining", "High-quality champagne satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "لؤلؤ عاجي منسوج يدوياً، إطار معدني ذهبي"], ["الإغلاق", "قفل كروي معدني (kiss-lock) على إطار ذهبي لامع"], ["الحمل", "يد علوية معدنية ذهبية"], ["المقاسات", "٢١ × ١٤ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٧٥٠–٧٧٠ جرام"], ["البطانة", "بطانة ستان شمبين عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a37.png", "a38.jpg"],
+    images: ["a47.png", "a48.jpg"],
     alt: "Perle Royale — ivory pearl bag with polished gold frame, kiss-lock ball clasp and gold handle"
   },
   {
@@ -1259,7 +1374,7 @@ var PRODUCTS = [
       en: [["Materials", "Champagne-gold faceted crystal beads"], ["Closure", "Kiss-lock ball clasp on a gold-tone frame"], ["Carry", "Crystal-beaded top handle"], ["Dimensions", "18 × 10 × 5 cm (W × H × D)"], ["Weight", "Approx. 650–670 g"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "خرز كريستال ذهبي شمبين متعدد الأوجه"], ["الإغلاق", "قفل كروي معدني (kiss-lock) على إطار ذهبي"], ["الحمل", "يد علوية منسوجة من الكريستال"], ["المقاسات", "١٨ × ١٠ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٦٥٠–٦٧٠ جرام"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a39.png", "a40.png"],
+    images: ["a49.png", "a50.png"],
     alt: "Soleil d'Or — champagne-gold crystal bag with beaded handle and gold kiss-lock clasp"
   },
   {
@@ -1278,7 +1393,7 @@ var PRODUCTS = [
       en: [["Materials", "Deep ruby-red faceted crystal beads, silver-tone metal frame"], ["Closure", "Kiss-lock clasp on a polished metal frame"], ["Carry", "Ornate silver top handle + detachable silver cross-body chain"], ["Dimensions", "21 × 13 × 5 cm (W × H × D)"], ["Weight", "Approx. 750–770 g"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "خرز كريستال أحمر ياقوتي متعدد الأوجه، إطار معدني فضي"], ["الإغلاق", "قفل معدني (kiss-lock) على إطار لامع"], ["الحمل", "يد علوية فضية مزخرفة + سلسلة فضية قابلة للفصل للبس الكروس"], ["المقاسات", "٢١ × ١٣ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٧٥٠–٧٧٠ جرام"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a41.png", "a42.png"],
+    images: ["a51.png", "a52.png"],
     alt: "Écarlate — ruby-red crystal bag with silver kiss-lock frame, ornate handle and detachable silver chain"
   },
   {
@@ -1308,6 +1423,21 @@ var PRODUCTS = [
     specs: { en: [], ar: [] },
     images: [],
     alt: "Bridal party set — the bride's handmade bag with coordinated bridesmaids' bags"
+  },
+  {
+    /* The Dress Embroidery & Restyling door: also not a collection
+       piece — she lives in the two order selects and the Dress
+       section. Hand embroidery on a new occasion dress, or restyling
+       a dress the client already owns. Priced once we see the dress
+       and the design she chooses — never a fixed price. */
+    id: "dress", premium: false, cat: "dress", price: "", dressService: true,
+    name: "Dress Embroidery & Restyling",
+    kind: { en: "Hand embroidery for occasion dresses — new or restyled", ar: "تطريز يدوي لفساتين المناسبات — جديد أو تجديد" },
+    short: { en: "", ar: "" },
+    desc: { en: "", ar: "" },
+    specs: { en: [], ar: [] },
+    images: [],
+    alt: "Dress embroidery and restyling — hand-beaded occasion dresses"
   }
 ];
 
@@ -1649,6 +1779,34 @@ var I18N = {
     bridalWaBtn: "Build My Set on WhatsApp", bridalFormBtn: "Order the Set with the Form",
     waMsgBridal: "Hello Lace & Grace 🦢\nI would like a Bridal Party Set (bride + bridesmaids). I will share my wedding date, the colours, and how many bridesmaids' bags I need.",
     bridalSummary: "Bridal sets are priced by the pieces you choose — the bride's bag plus 3 or more bridesmaids' bags, with code 1512 applied once to the whole set.",
+    navDress: "Dress Embroidery",
+    dressKicker: "A New Atelier Service ★", dressTitle: "Dress Embroidery & Restyling",
+    dressSub: "The same hands that bead our bags now embroider dresses — turning a plain dress into an occasion piece, and giving a dress you already own a second life.",
+    dressPathATag: "For a new dress", dressPathAT: "Embroider Your Occasion Dress",
+    dressPathAP: "A new or plain dress, hand-embroidered for your night — evening soirées, birthdays, Qerat Fatha, engagements, Katb Ketab, weddings… any occasion worth shining at.",
+    dressPathBTag: "For a dress you own", dressPathBT: "Restyle a Dress You Own",
+    dressPathBP: "Tired of a dress hanging in your wardrobe? We redesign her with new hand embroidery and accessories, so she feels brand new — without buying another dress.",
+    ds1t: "Send photos of your dress", ds1p: "Clear photos of your dress, on WhatsApp or in the form. If you have a photo of the look you want, send that too.",
+    ds2t: "We choose the design together", ds2p: "Have a vision? We follow it. Not sure? We suggest embroidery designs made for your dress — and you choose the one you love.",
+    ds3t: "Hand-embroidered for your night", ds3p: "Pearls, crystals and lace placed by hand, finished in time for your occasion.",
+    techTitle: "What We Can Add", techSub: "Mix them, or choose just one — every addition is placed and sewn by hand.",
+    tech1t: "Pearls", tech1p: "Scattered like dew, or gathered in clusters — sewn one by one.",
+    tech2t: "Beads & Crystal", tech2p: "Sparkle placed exactly where the light falls.",
+    tech3t: "Embroidered Waist Belt", tech3p: "Definition and shine at the waist, beaded by hand.",
+    tech4t: "Sleeves & Shoulders", tech4p: "Beaded sleeves added to a dress, or shoulders newly embellished.",
+    tech5t: "Lace", tech5p: "Delicate lace edging and overlays, placed by hand.",
+    tech6t: "Appliqué Motifs", tech6p: "Embroidered motif pieces added to your dress — like the florals on the black dress below.",
+    tech7t: "3D Flowers", tech7p: "Flowers that rise off the fabric and move with you.",
+    tech8t: "Beaded Shoulder Shawl", tech8p: "Draped pearl & crystal shoulder capes and chains.",
+    inspoTitle: "Design Inspiration",
+    inspoNote: "These photographs are design inspiration — examples of the embroidery techniques and finishes we can handcraft on your dress. Every piece we make is created individually for its owner.",
+    inspo1: "Scattered beaded sprigs", inspo2: "Pearl & crystal clusters", inspo3: "Crystal fringe trim",
+    inspo4: "Delicate floral embroidery", inspo5: "Crystal fringe neckline",
+    inspo6: "Gold appliqué florals — the black dress", inspo7: "Draped pearl shoulder cape",
+    inspo8: "Crystal shoulder shawl", inspo9: "Lace & pearl shoulder drape", inspo10: "Draped pearl & crystal chains",
+    dressWaBtn: "Send Your Dress Photos on WhatsApp", dressFormBtn: "Start with the Form",
+    waMsgDress: "Hello Lace & Grace 🦢\nI would like dress embroidery / restyling. I will send photos of my dress, my occasion and its date — and a photo of the look I want, if I have one.",
+    dressSummary: "Dress embroidery & restyling is priced once we see your dress and the design you choose — agreed with you before any work begins.",
     fGovL: "Governorate (Egypt)",
     sumPrice: "Price", sumDiscount: "Discount", sumAfter: "After discount", sumSaved: "You saved",
     sumShip: "Shipping", sumTotal: "Total", shipTBD: "Confirmed with your order",
@@ -1761,6 +1919,34 @@ var I18N = {
     bridalWaBtn: "ابني طقمي على واتساب", bridalFormBtn: "اطلبي الطقم بالفورم",
     waMsgBridal: "أهلاً Lace & Grace 🦢\nعايزة طقم العروسة والوصيفات. هشاركك تاريخ الفرح والألوان وعدد شنط الوصيفات اللي محتاجاها.",
     bridalSummary: "أطقم العرائس بيتحسب سعرها حسب القطع اللي تختاريها — شنطة العروسة + ٣ شنط وصيفات أو أكتر، وكود 1512 بيُطبق مرة واحدة على الطقم كله.",
+    navDress: "تطريز الفساتين",
+    dressKicker: "خدمة جديدة من الأتيليه ★", dressTitle: "تطريز الفساتين وتجديدها",
+    dressSub: "نفس الإيدين اللي بترصّع شنطنا بالخرز بقت بتطرّز فساتين — تحوّل الفستان السادة لقطعة مناسبات، وترجّع لفستان عندك حياة جديدة.",
+    dressPathATag: "لفستان جديد", dressPathAT: "طرّزي فستان مناسبتك",
+    dressPathAP: "فستان جديد أو سادة، بنطرّزه لك يدوياً لمناسبتك — سهرات، أعياد ميلاد، قراية فاتحة، خطوبة، كتب كتاب، فرح… أي مناسبة تستاهل تلمعي فيها.",
+    dressPathBTag: "لفستان عندك", dressPathBT: "جدّدي فستان عندك",
+    dressPathBP: "زهقتي من فستان مركون في دولابك؟ بنعيد تصميمه بتطريز يدوي جديد وإكسسوارات، فيرجع يحسسك إنه فستان جديد — من غير ما تشتري واحد تاني.",
+    ds1t: "ابعتي صور فستانك", ds1p: "صور واضحة لفستانك، على واتساب أو في الفورم. ولو معاكي صورة للشكل اللي عايزاه، ابعتيها كمان.",
+    ds2t: "نختار التصميم مع بعض", ds2p: "عندك تصوّر؟ بننفّذه. مش متأكدة؟ بنقترح عليكي تصميمات تطريز معمولة لفستانك، وإنتي تختاري اللي يعجبك.",
+    ds3t: "تطريز يدوي لمناسبتك", ds3p: "لؤلؤ وكريستال ودانتيل بيتركّبوا بالإيد، ويجهزوا على معاد مناسبتك.",
+    techTitle: "إيه اللي ممكن نضيفه", techSub: "اخلطي بينهم، أو اختاري حاجة واحدة بس — كل إضافة بتتركّب وتتخيّط بالإيد.",
+    tech1t: "لؤلؤ", tech1p: "متناثر زي الندى، أو متجمّع في عناقيد — بيتخيّط واحدة واحدة.",
+    tech2t: "خرز وكريستال", tech2p: "لمعة محطوطة بالظبط في مكان ما النور بيقع.",
+    tech3t: "حزام وسط مطرّز", tech3p: "تحديد ولمعة عند الوسط، مرصّع بالإيد.",
+    tech4t: "أكمام وأكتاف", tech4p: "أكمام خرز تتضاف لفستانك، أو أكتاف تتزيّن من جديد.",
+    tech5t: "دانتيل", tech5p: "حواف وأجزاء دانتيل رقيقة، بتتركّب بالإيد.",
+    tech6t: "قطع رسومات مطرّزة (أبليك)", tech6p: "قطع رسومات مطرّزة تتضاف على فستانك — زي ورد الفستان الأسود اللي تحت.",
+    tech7t: "ورد 3D", tech7p: "ورد بارز عن القماش وبيتحرك معاكي.",
+    tech8t: "شال كتف خرز", tech8p: "أكتاف وسلاسل لؤلؤ وكريستال متدلية.",
+    inspoTitle: "إلهام للتصميم",
+    inspoNote: "الصور دي للإلهام — أمثلة على تقنيات التطريز والتشطيبات اللي نقدر ننفّذها يدوياً على فستانك. وكل قطعة بنعملها بتتعمل مخصوص لصاحبتها.",
+    inspo1: "فروع خرز متدلية متناثرة", inspo2: "عناقيد لؤلؤ وكريستال", inspo3: "شراشيب كريستال للحواف",
+    inspo4: "تطريز ورد رقيق", inspo5: "شراشيب كريستال لفتحة الصدر",
+    inspo6: "ورد أبليك ذهبي — الفستان الأسود", inspo7: "كاب كتف لؤلؤ متدلي",
+    inspo8: "شال كتف كريستال", inspo9: "دانتيل ولؤلؤ على الكتف", inspo10: "سلاسل لؤلؤ وكريستال متدلية",
+    dressWaBtn: "ابعتي صور فستانك على واتساب", dressFormBtn: "ابدئي بالفورم",
+    waMsgDress: "أهلاً Lace & Grace 🦢\nعايزة تطريز / تجديد فستان. هبعتلك صور فستاني ومناسبتي وتاريخها — وصورة للشكل اللي عايزاه لو معايا.",
+    dressSummary: "تطريز الفساتين وتجديدها بيتحسب سعره بعد ما نشوف فستانك والتصميم اللي تختاريه — وبيتفق عليه معاكي قبل ما أي شغل يبدأ.",
     fGovL: "المحافظة (داخل مصر)",
     sumPrice: "السعر", sumDiscount: "الخصم", sumAfter: "بعد الخصم", sumSaved: "وفّرتي",
     sumShip: "الشحن", sumTotal: "الإجمالي", shipTBD: "بيتأكد مع طلبك",
@@ -1813,6 +1999,7 @@ function waLink(product, extra) {
   if (!CONFIG.WHATSAPP_NUMBER) return null;
   var msg;
   if (product.bridalSet) msg = t("waMsgBridal");
+  else if (product.dressService) msg = t("waMsgDress");
   else if (product.custom) msg = t("waMsgCustom");
   else msg = t("waMsg") + product.name + " (" + product.kind.en + ")";
   if (extra) msg += "\n" + extra;
@@ -1939,8 +2126,8 @@ function refreshWaPanel() {
   var gov = byId("waGov").value;
   paintCodeHint(byId("waCode"), byId("waCodeHint"));
   var box = byId("waSummary");
-  if (p.custom || p.bridalSet) {
-    box.innerHTML = '<div class="sum-row"><span>' + t(p.bridalSet ? "bridalSummary" : "customSummary") + '</span></div>';
+  if (p.custom || p.bridalSet || p.dressService) {
+    box.innerHTML = '<div class="sum-row"><span>' + t(p.bridalSet ? "bridalSummary" : p.dressService ? "dressSummary" : "customSummary") + '</span></div>';
     box.classList.add("show");
   } else {
     var h = summaryHTML(p, code, gov, false);
@@ -1956,8 +2143,8 @@ function updateFormSummary() {
   var intl = byId("fCountry").value && byId("fCountry").value !== "Egypt";
   byId("govWrap").style.display = intl ? "none" : "block";
   var box = byId("formSummary");
-  if (p.custom || p.bridalSet) {
-    box.innerHTML = '<div class="sum-row"><span>' + t(p.bridalSet ? "bridalSummary" : "customSummary") + '</span></div>';
+  if (p.custom || p.bridalSet || p.dressService) {
+    box.innerHTML = '<div class="sum-row"><span>' + t(p.bridalSet ? "bridalSummary" : p.dressService ? "dressSummary" : "customSummary") + '</span></div>';
     box.classList.add("show");
     return;
   }
@@ -1972,6 +2159,10 @@ function paintCustomWa() {
 function paintBridalWa() {
   var b = byId("bridalWa");
   if (b) paintWaButton(b, null, productById("bridal"));
+}
+function paintDressWa() {
+  var b = byId("dressWa");
+  if (b) paintWaButton(b, null, productById("dress"));
 }
 /* Bridal section prices are written once as EGP amounts in data-egp
    attributes and painted here, so the header country picker converts
@@ -2060,7 +2251,7 @@ function renderGrid() {
   var grid = byId("grid");
   grid.innerHTML = "";
   PRODUCTS.forEach(function (p) {
-    if (p.custom || p.bridalSet) return;
+    if (p.custom || p.bridalSet || p.dressService) return;
     if (currentFilter === "premium" && !p.premium) return;
     if (currentFilter !== "all" && currentFilter !== "premium" && p.cat !== currentFilter) return;
     var card = document.createElement("button");
@@ -2179,6 +2370,7 @@ function applyLang() {
   updateFormSummary();
   paintCustomWa();
   paintBridalWa();
+  paintDressWa();
   renderBridalPrices();
   if (currentProduct && byId("overlay").classList.contains("open")) renderSwatches(currentProduct);
   fitHero();
@@ -2252,6 +2444,7 @@ function init() {
   updateFormSummary();
   paintCustomWa();
   paintBridalWa();
+  paintDressWa();
   renderBridalPrices();
 
   /* Country picker: toggle the flag menu, close on outside tap / Escape */
@@ -2308,6 +2501,16 @@ function init() {
 
   byId("customForm").addEventListener("click", function () {
     byId("fProduct").value = "custom";
+    syncSize();
+    updateFormSummary();
+    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+    setTimeout(function () { byId("fName").focus({ preventScroll: true }); }, 600);
+  });
+
+  /* Dress section: the form door preselects Dress Embroidery &
+     Restyling in the order form. */
+  byId("dressForm").addEventListener("click", function () {
+    byId("fProduct").value = "dress";
     syncSize();
     updateFormSummary();
     document.getElementById("order").scrollIntoView({ behavior: "smooth" });
