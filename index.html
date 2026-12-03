@@ -7,7 +7,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%A2%3C/text%3E%3C/svg%3E" />
     <title>Lace &amp; Grace 🦢 — Handmade Pearl &amp; Beaded Evening Bags | Egypt</title>
     <meta name="description" content="Lace & Grace 🦢 — handmade pearl, crystal and satin evening bags, beaded by hand in Egypt. Made to order. Carry the Grace. Delivery across Egypt and the Arab world. شنط لؤلؤ وخرز هاند ميد." />
-    <meta name="keywords" content="handmade bags Egypt, pearl bag, beaded bag, evening bag, شنط هاند ميد, شنط لؤلؤ, Lace and Grace, Egypt" />
+    <meta name="keywords" content="handmade bags Egypt, pearl bag, beaded bag, evening bag, bridal bag, bridesmaids bags, شنط هاند ميد, شنط لؤلؤ, شنط عروسة, شنط وصيفات, Lace and Grace, Egypt" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Lace & Grace 🦢 — Carry the Grace." />
     <meta property="og:description" content="Handmade pearl & beaded evening bags from Egypt. Made to order, bead by bead." />
@@ -570,6 +570,50 @@
       .cstep p{margin:0;color:var(--body-text);font-size:.97rem;max-width:30rem}
       .custom-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 
+      /* Bridal Party Set — the Lake Strategy's spearhead offer: bride +
+         3 or more bridesmaids in coordinated colours. A silk band in the
+         custom section's family, with arch photograph, two choice cards,
+         four honest perks, one worked price example and two order doors. */
+      .bridal-sec{
+        padding-bottom:78px;
+        background:
+          linear-gradient(rgba(253,250,243,.9), rgba(249,244,235,.88)),
+          url("a2.webp") center 18%/cover no-repeat;
+        border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      }
+      .bridal-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:48px;align-items:center}
+      @media (max-width:860px){ .bridal-grid{grid-template-columns:1fr} }
+      .bridal-fig{border-radius:230px 230px 14px 14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--champ)}
+      .bridal-fig img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/4.1}
+      .bridal-choices{display:grid;gap:18px}
+      .choice-card{background:rgba(255,250,240,.96);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+      .choice-card h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin:0 0 4px;color:var(--cocoa)}
+      .choice-card p{margin:0 0 14px;color:var(--body-text);font-size:.96rem}
+      .pick-row{display:flex;gap:10px;flex-wrap:wrap}
+      .bridal-pick{
+        display:inline-flex;align-items:center;gap:9px;cursor:pointer;text-align:start;
+        border:1px solid var(--beige);background:#fff;border-radius:999px;
+        padding:10px 18px;min-height:48px;color:var(--cocoa);font-size:.95rem;
+      }
+      .bridal-pick:hover{background:var(--beige-soft);border-color:var(--tan)}
+      .bridal-pick b{font-family:var(--serif);font-size:1.08rem;font-weight:600}
+      .bridal-pick .bp-price{color:var(--tan);font-weight:500;white-space:nowrap}
+      .bridal-pick .bp-view{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+      html[lang="ar"] .bridal-pick .bp-view{letter-spacing:0;text-transform:none;font-size:.86rem}
+      .bridal-min{margin:2px 0 0;color:var(--body-text);font-family:var(--serif);font-style:italic;font-size:1.05rem}
+      html[lang="ar"] .bridal-min{font-style:normal}
+      .bridal-perks{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+      @media (max-width:900px){ .bridal-perks{grid-template-columns:repeat(2,1fr)} }
+      @media (max-width:480px){ .bridal-perks{grid-template-columns:1fr} }
+      .bridal-example{
+        max-width:640px;margin:40px auto 0;background:var(--pearl);
+        border:1px solid var(--champ);border-radius:12px;padding:24px 26px;
+        box-shadow:0 14px 34px rgba(93,74,48,.08);
+      }
+      .bridal-example h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;margin:0 0 10px;color:var(--cocoa);text-align:center}
+      .bridal-example .sum-row{font-size:.98rem}
+      .bridal-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+
       /* Shipping fees by governorate */
       .ship-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:20px}
       .ship-zone{background:var(--pearl);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
@@ -590,6 +634,7 @@
         <nav class="main" aria-label="Main">
           <a href="#premium" data-i18n="navPremium">Premium</a>
           <a href="#collection" data-i18n="navCollection">Collection</a>
+          <a href="#bridal" data-i18n="navBridal">Bridal Sets</a>
           <a href="#craft" data-i18n="navCraft">Our Craft</a>
           <a href="#custom" data-i18n="navCustom">Custom Orders</a>
           <a href="#order" data-i18n="navOrder">Order</a>
@@ -686,6 +731,58 @@
         </div>
       </section>
 
+      <!-- BRIDAL PARTY SET — bride + 3 or more bridesmaids, coordinated -->
+      <section class="block bridal-sec" id="bridal">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="bridalKicker">The Bridal Set ★</p>
+            <h2 data-i18n="bridalTitle">The Bride &amp; Her Bridesmaids</h2>
+            <p data-i18n="bridalSub">One wedding, one palette, one story — the bride's bag and her bridesmaids' bags, handmade to order in colours coordinated together.</p>
+            <div class="rule"></div>
+          </div>
+          <div class="bridal-grid">
+            <div class="bridal-fig"><img src="a5.jpg" alt="Ivory Perle — the white pearl baguette bag, a favourite for brides" loading="lazy" /></div>
+            <div class="bridal-choices">
+              <div class="choice-card">
+                <h3 data-i18n="brideCardT">For the Bride</h3>
+                <p data-i18n="brideCardP">Her own piece — choose one of two bridal favourites. Tap to see her up close:</p>
+                <div class="pick-row">
+                  <button class="bridal-pick" type="button" data-open="baguette"><b>Ivory Perle</b><span class="bp-price" data-egp="850"></span><span class="bp-view" data-i18n="viewPiece">View the piece</span></button>
+                  <button class="bridal-pick" type="button" data-open="mermaid"><b>Pearl Mermaid</b><span class="bp-price" data-egp="2200"></span><span class="bp-view" data-i18n="viewPiece">View the piece</span></button>
+                </div>
+              </div>
+              <div class="choice-card">
+                <h3 data-i18n="bmCardT">For Her Bridesmaids</h3>
+                <p data-i18n="bmCardP">Three or more matching pieces, in colours the bride chooses. Tap to see each one:</p>
+                <div class="pick-row">
+                  <button class="bridal-pick" type="button" data-open="pearl"><b>Petite Perle</b><span class="bp-price" data-egp="650"></span><span class="bp-view" data-i18n="viewPiece">View the piece</span></button>
+                  <button class="bridal-pick" type="button" data-open="rouge"><b>Petite Cerise</b><span class="bp-price" data-egp="550"></span><span class="bp-view" data-i18n="viewPiece">View the piece</span></button>
+                </div>
+              </div>
+              <p class="bridal-min" data-i18n="bridalMin">A set is the bride's bag + 3 or more bridesmaids' bags — every piece made to order, bead by bead.</p>
+            </div>
+          </div>
+          <div class="bridal-perks">
+            <div class="step"><h3 data-i18n="perk1t">Colours, Coordinated Personally</h3><p data-i18n="perk1p">We match the whole set's colours with you, one by one — to your dresses and your palette.</p></div>
+            <div class="step"><h3 data-i18n="perk2t">One Shipment, One Fee</h3><p data-i18n="perk2p">The complete set travels together in a single shipment — one shipping fee for the whole set.</p></div>
+            <div class="step"><h3 data-i18n="perk3t">Priority in the Atelier</h3><p data-i18n="perk3p">Bridal sets take priority in our production slots, so your set is ready well before the big day.</p></div>
+            <div class="step"><h3 data-i18n="perk4t">Code 1512, on the Whole Set</h3><p data-i18n="perk4p">Your invitation voucher applies once to the entire set — 10% off the full set price until 29 December.</p></div>
+          </div>
+          <div class="bridal-example">
+            <h3 data-i18n="exT">An Example Set</h3>
+            <div class="sum-row"><span data-i18n="exBride">The bride — Ivory Perle</span><b data-egp="850"></b></div>
+            <div class="sum-row"><span data-i18n="exBm">3 bridesmaids — Petite Perle × 3</span><b data-egp="1950"></b></div>
+            <div class="sum-row"><span data-i18n="exTotal">Set total</span><b data-egp="2800"></b></div>
+            <div class="sum-row saved"><span data-i18n="exAfter">With code 1512 (−10%)</span><b data-egp="2520"></b></div>
+            <div class="sum-row"><span data-i18n="exShip">+ one shipping fee for the whole set, by governorate.</span></div>
+          </div>
+          <div class="bridal-ctas">
+            <a class="btn btn-wa" id="bridalWa" href="#" target="_blank" rel="noopener" data-i18n="bridalWaBtn">Build My Set on WhatsApp</a>
+            <button class="btn btn-solid" id="bridalForm" type="button" data-i18n="bridalFormBtn">Order the Set with the Form</button>
+          </div>
+        </div>
+      </section>
+
       <!-- CUSTOM ORDERS — send a photo, we handcraft it in your size -->
       <section class="block custom-sec" id="custom">
         <div class="wrap">
@@ -696,7 +793,7 @@
             <div class="rule"></div>
           </div>
           <div class="custom-grid">
-            <div class="custom-fig"><img src="a5.jpg" alt="A serene swan gliding across a pearl-lit lake at golden hour" loading="lazy" /></div>
+            <div class="custom-fig"><img src="a6.jpg" alt="A serene swan gliding across a pearl-lit lake at golden hour" loading="lazy" /></div>
             <div>
               <div class="cstep"><span class="cnum">1</span><div><h3 data-i18n="cs1t">Send the photo</h3><p data-i18n="cs1p">Any photo of the bag you dream of — send it on WhatsApp, or describe her in the order form.</p></div></div>
               <div class="cstep"><span class="cnum">2</span><div><h3 data-i18n="cs2t">Choose your size</h3><p data-i18n="cs2p">Tell us the exact size you want — smaller, larger, or just so. She is made around your wishes.</p></div></div>
@@ -713,7 +810,7 @@
       <!-- CRAFT -->
       <section class="block craft" id="craft">
         <div class="wrap craft-grid">
-          <div class="craft-fig"><img src="a6.jpg" alt="A swan resting beside white lace and a string of pearls" loading="lazy" /></div>
+          <div class="craft-fig"><img src="a7.jpg" alt="A swan resting beside white lace and a string of pearls" loading="lazy" /></div>
           <div>
             <h2 data-i18n="craftTitle">Slow Hands, Honest Pearls</h2>
             <p data-i18n="craftP1">Lace &amp; Grace was born in Egypt, inspired by the swan — calm on the surface, tireless underneath. Each bag takes one to two full days of handwork: every pearl threaded, every crystal set, every satin pouch sewn and lined by the same pair of hands.</p>
@@ -842,7 +939,7 @@
       <div class="modal">
         <div class="modal-grid">
           <div>
-            <div class="main-ph"><img id="mImg" src="a7.jpg" alt="" /></div>
+            <div class="main-ph"><img id="mImg" src="a8.jpg" alt="" /></div>
             <div class="thumbs" id="mThumbs"></div>
             <div class="swatches" id="mSwatches">
               <p class="sw-label" data-i18n="colorsTitle">Colours</p>
@@ -915,7 +1012,7 @@ var PRODUCTS = [
       en: [["Materials", "Royal-blue satin, iridescent crystal beads, acrylic disc frame"], ["Carry", "Gold chain strap with a satin section — shoulder or hand"], ["Dimensions", "Round — Ø 20 cm circle, 9 cm deep"], ["Weight", "Approx. 450–470 g"], ["Closure", "Drawstring satin pouch with a magnetic snap"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "ساتان أزرق ملكي، خرز كريستال متلألئ، إطار قرص أكريليك"], ["الحمل", "سلسلة ذهبية بجزء من الساتان — على الكتف أو باليد"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٩ سم"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "باوتش برباط ساتان وقفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a7.jpg", "a8.jpg", "a9.jpg"],
+    images: ["a8.jpg", "a9.jpg", "a10.jpg"],
     alt: "Azure Royale — royal-blue satin pouch bag with iridescent beads and gold chain"
   },
   {
@@ -934,7 +1031,7 @@ var PRODUCTS = [
       en: [["Materials", "Ivory-white satin, iridescent white crystal beads, acrylic disc frame"], ["Carry", "Gold chain strap with a satin section — shoulder or hand"], ["Dimensions", "Round — Ø 20 cm circle, 9 cm deep"], ["Weight", "Approx. 450–470 g"], ["Closure", "Drawstring satin pouch with a magnetic snap"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "ساتان أبيض عاجي، خرز كريستال أبيض متلألئ، إطار قرص أكريليك"], ["الحمل", "سلسلة ذهبية بجزء من الساتان — على الكتف أو باليد"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٩ سم"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "باوتش برباط ساتان وقفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a10.png", "a11.png"],
+    images: ["a11.png", "a12.png"],
     alt: "Pearl Mermaid — white satin pouch bag with iridescent white crystal beads and gold chain"
   },
   {
@@ -953,7 +1050,7 @@ var PRODUCTS = [
       en: [["Materials", "Hand-woven lustrous pearls"], ["Carry", "Pearl top handle"], ["Dimensions", "16 × 10 × 3 cm (W × H × D)"], ["Weight", "Approx. 450–470 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
       ar: [["الخامات", "لؤلؤ لامع منسوج يدوياً"], ["الحمل", "يد علوية من اللؤلؤ"], ["المقاسات", "١٦ × ١٠ × ٣ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
-    images: ["a12.jpg", "a13.jpg", "a14.jpg"],
+    images: ["a5.jpg", "a13.jpg", "a14.jpg"],
     alt: "Ivory Perle — white pearl rectangular baguette bag with pearl handle"
   },
   {
@@ -1196,6 +1293,21 @@ var PRODUCTS = [
     specs: { en: [], ar: [] },
     images: [],
     alt: "Custom-made bag, crafted from your photo in your chosen size"
+  },
+  {
+    /* The Bridal Party Set door: also not a collection piece — she lives
+       in the two order selects and the Bridal section. The bride's bag
+       (Ivory Perle or Pearl Mermaid) + 3 or more bridesmaids' bags
+       (Petite Perle or Petite Cerise) in coordinated colours; code 1512
+       applies once to the whole set. Priced by the pieces chosen. */
+    id: "bridal", premium: false, cat: "bridal", price: "", bridalSet: true,
+    name: "Bridal Party Set — Bride & Bridesmaids",
+    kind: { en: "Bride's bag + 3 or more bridesmaids' bags, coordinated", ar: "شنطة العروسة + ٣ شنط وصيفات أو أكتر، متناسقة" },
+    short: { en: "", ar: "" },
+    desc: { en: "", ar: "" },
+    specs: { en: [], ar: [] },
+    images: [],
+    alt: "Bridal party set — the bride's handmade bag with coordinated bridesmaids' bags"
   }
 ];
 
@@ -1454,6 +1566,7 @@ function setCountry(id) {
   renderShipping();
   refreshWaPanel();
   updateFormSummary();
+  renderBridalPrices();
   if (currentProduct && byId("overlay").classList.contains("open")) {
     byId("mPrice").innerHTML = formatPrice(currentProduct);
   }
@@ -1517,6 +1630,25 @@ var I18N = {
     customWaBtn: "Send Your Photo on WhatsApp", customFormBtn: "Order with the Form",
     waMsgCustom: "Hello Lace & Grace 🦢\nI would like a custom-made bag. I will send you a photo of the design, and the size I want.",
     customSummary: "Custom pieces are priced once we see your photo and chosen size.",
+    navBridal: "Bridal Sets",
+    bridalKicker: "The Bridal Set ★", bridalTitle: "The Bride & Her Bridesmaids",
+    bridalSub: "One wedding, one palette, one story — the bride's bag and her bridesmaids' bags, handmade to order in colours coordinated together.",
+    brideCardT: "For the Bride",
+    brideCardP: "Her own piece — choose one of two bridal favourites. Tap to see her up close:",
+    bmCardT: "For Her Bridesmaids",
+    bmCardP: "Three or more matching pieces, in colours the bride chooses. Tap to see each one:",
+    bridalMin: "A set is the bride's bag + 3 or more bridesmaids' bags — every piece made to order, bead by bead.",
+    perk1t: "Colours, Coordinated Personally", perk1p: "We match the whole set's colours with you, one by one — to your dresses and your palette.",
+    perk2t: "One Shipment, One Fee", perk2p: "The complete set travels together in a single shipment — one shipping fee for the whole set.",
+    perk3t: "Priority in the Atelier", perk3p: "Bridal sets take priority in our production slots, so your set is ready well before the big day.",
+    perk4t: "Code 1512, on the Whole Set", perk4p: "Your invitation voucher applies once to the entire set — 10% off the full set price until 29 December.",
+    exT: "An Example Set",
+    exBride: "The bride — Ivory Perle", exBm: "3 bridesmaids — Petite Perle × 3",
+    exTotal: "Set total", exAfter: "With code 1512 (−10%)",
+    exShip: "+ one shipping fee for the whole set, by governorate.",
+    bridalWaBtn: "Build My Set on WhatsApp", bridalFormBtn: "Order the Set with the Form",
+    waMsgBridal: "Hello Lace & Grace 🦢\nI would like a Bridal Party Set (bride + bridesmaids). I will share my wedding date, the colours, and how many bridesmaids' bags I need.",
+    bridalSummary: "Bridal sets are priced by the pieces you choose — the bride's bag plus 3 or more bridesmaids' bags, with code 1512 applied once to the whole set.",
     fGovL: "Governorate (Egypt)",
     sumPrice: "Price", sumDiscount: "Discount", sumAfter: "After discount", sumSaved: "You saved",
     sumShip: "Shipping", sumTotal: "Total", shipTBD: "Confirmed with your order",
@@ -1610,6 +1742,25 @@ var I18N = {
     customWaBtn: "ابعتي صورتك على واتساب", customFormBtn: "اطلبي بالفورم",
     waMsgCustom: "أهلاً Lace & Grace 🦢\nعايزة شنطة تتنفّذ مخصوص ليا. هبعتلك صورة التصميم، والمقاس اللي عايزاه.",
     customSummary: "الطلبات الخاصة بيتحسب سعرها بعد ما نشوف صورتك والمقاس اللي اخترتيه.",
+    navBridal: "أطقم العروسة",
+    bridalKicker: "طقم العروسة ★", bridalTitle: "العروسة ووصيفاتها",
+    bridalSub: "فرح واحد، ولوحة ألوان واحدة، وحكاية واحدة — شنطة العروسة وشنط وصيفاتها، هاند ميد بالطلب وبألوان متناسقة مع بعض.",
+    brideCardT: "للعروسة",
+    brideCardP: "قطعتها هي — اختاري واحدة من قطعتين مفضلتين للعرائس. دوسي عليها عشان تشوفيها من قريب:",
+    bmCardT: "لوصيفاتها",
+    bmCardP: "ثلاث قطع متناسقة أو أكتر، بألوان تختارها العروسة. دوسي على أي واحدة عشان تشوفيها:",
+    bridalMin: "الطقم = شنطة العروسة + ٣ شنط وصيفات أو أكتر — وكل قطعة بتتعمل بالطلب، خرزة خرزة.",
+    perk1t: "تنسيق ألوان شخصي", perk1p: "بنظبط ألوان الطقم كله معاكي واحدة واحدة — على فساتينكم ولوحة ألوان فرحك.",
+    perk2t: "شحنة واحدة، ورسوم واحدة", perk2p: "الطقم كامل بيسافر مع بعض في شحنة واحدة — رسوم شحن واحدة للطقم كله.",
+    perk3t: "أولوية في الأتيليه", perk3p: "أطقم العرائس ليها أولوية في خانات الإنتاج، عشان طقمك يجهز قبل يوم الفرح بوقت كافي.",
+    perk4t: "كود 1512 على الطقم كله", perk4p: "فاوتشر الدعوة بيُطبق مرة واحدة على الطقم بأكمله — خصم ١٠٪ من سعر الطقم كله لحد ٢٩ ديسمبر.",
+    exT: "مثال على طقم",
+    exBride: "العروسة — Ivory Perle", exBm: "٣ وصيفات — Petite Perle × ٣",
+    exTotal: "إجمالي الطقم", exAfter: "بكود 1512 (خصم ١٠٪)",
+    exShip: "+ رسوم شحن واحدة للطقم كله، حسب المحافظة.",
+    bridalWaBtn: "ابني طقمي على واتساب", bridalFormBtn: "اطلبي الطقم بالفورم",
+    waMsgBridal: "أهلاً Lace & Grace 🦢\nعايزة طقم العروسة والوصيفات. هشاركك تاريخ الفرح والألوان وعدد شنط الوصيفات اللي محتاجاها.",
+    bridalSummary: "أطقم العرائس بيتحسب سعرها حسب القطع اللي تختاريها — شنطة العروسة + ٣ شنط وصيفات أو أكتر، وكود 1512 بيُطبق مرة واحدة على الطقم كله.",
     fGovL: "المحافظة (داخل مصر)",
     sumPrice: "السعر", sumDiscount: "الخصم", sumAfter: "بعد الخصم", sumSaved: "وفّرتي",
     sumShip: "الشحن", sumTotal: "الإجمالي", shipTBD: "بيتأكد مع طلبك",
@@ -1661,7 +1812,8 @@ function productById(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCT
 function waLink(product, extra) {
   if (!CONFIG.WHATSAPP_NUMBER) return null;
   var msg;
-  if (product.custom) msg = t("waMsgCustom");
+  if (product.bridalSet) msg = t("waMsgBridal");
+  else if (product.custom) msg = t("waMsgCustom");
   else msg = t("waMsg") + product.name + " (" + product.kind.en + ")";
   if (extra) msg += "\n" + extra;
   return "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
@@ -1787,8 +1939,8 @@ function refreshWaPanel() {
   var gov = byId("waGov").value;
   paintCodeHint(byId("waCode"), byId("waCodeHint"));
   var box = byId("waSummary");
-  if (p.custom) {
-    box.innerHTML = '<div class="sum-row"><span>' + t("customSummary") + '</span></div>';
+  if (p.custom || p.bridalSet) {
+    box.innerHTML = '<div class="sum-row"><span>' + t(p.bridalSet ? "bridalSummary" : "customSummary") + '</span></div>';
     box.classList.add("show");
   } else {
     var h = summaryHTML(p, code, gov, false);
@@ -1804,8 +1956,8 @@ function updateFormSummary() {
   var intl = byId("fCountry").value && byId("fCountry").value !== "Egypt";
   byId("govWrap").style.display = intl ? "none" : "block";
   var box = byId("formSummary");
-  if (p.custom) {
-    box.innerHTML = '<div class="sum-row"><span>' + t("customSummary") + '</span></div>';
+  if (p.custom || p.bridalSet) {
+    box.innerHTML = '<div class="sum-row"><span>' + t(p.bridalSet ? "bridalSummary" : "customSummary") + '</span></div>';
     box.classList.add("show");
     return;
   }
@@ -1816,6 +1968,20 @@ function updateFormSummary() {
 function paintCustomWa() {
   var b = byId("customWa");
   if (b) paintWaButton(b, null, productById("custom"));
+}
+function paintBridalWa() {
+  var b = byId("bridalWa");
+  if (b) paintWaButton(b, null, productById("bridal"));
+}
+/* Bridal section prices are written once as EGP amounts in data-egp
+   attributes and painted here, so the header country picker converts
+   them exactly like every other price on the page. */
+function renderBridalPrices() {
+  var els = document.querySelectorAll("[data-egp]");
+  for (var i = 0; i < els.length; i++) {
+    var n = parseFloat(els[i].getAttribute("data-egp"));
+    if (!isNaN(n)) els[i].textContent = fmtMoney(n);
+  }
 }
 
 /* ---------- colour swatches inside the product modal ---------- */
@@ -1894,7 +2060,7 @@ function renderGrid() {
   var grid = byId("grid");
   grid.innerHTML = "";
   PRODUCTS.forEach(function (p) {
-    if (p.custom) return;
+    if (p.custom || p.bridalSet) return;
     if (currentFilter === "premium" && !p.premium) return;
     if (currentFilter !== "all" && currentFilter !== "premium" && p.cat !== currentFilter) return;
     var card = document.createElement("button");
@@ -2012,6 +2178,8 @@ function applyLang() {
   refreshWaPanel();
   updateFormSummary();
   paintCustomWa();
+  paintBridalWa();
+  renderBridalPrices();
   if (currentProduct && byId("overlay").classList.contains("open")) renderSwatches(currentProduct);
   fitHero();
 }
@@ -2083,6 +2251,8 @@ function init() {
   refreshWaPanel();
   updateFormSummary();
   paintCustomWa();
+  paintBridalWa();
+  renderBridalPrices();
 
   /* Country picker: toggle the flag menu, close on outside tap / Escape */
   byId("countryBtn").addEventListener("click", function (e) {
@@ -2121,6 +2291,20 @@ function init() {
   byId("fGov").addEventListener("change", updateFormSummary);
   byId("fCountry").addEventListener("change", updateFormSummary);
   byId("fCode").addEventListener("input", function () { updateCodeHint(); updateFormSummary(); });
+
+  /* Bridal section: the choice pills open each piece's own modal, and
+     the form door preselects the Bridal Party Set in the order form. */
+  var picks = document.querySelectorAll("[data-open]");
+  for (var pi = 0; pi < picks.length; pi++) {
+    picks[pi].addEventListener("click", function () { openProduct(this.getAttribute("data-open")); });
+  }
+  byId("bridalForm").addEventListener("click", function () {
+    byId("fProduct").value = "bridal";
+    syncSize();
+    updateFormSummary();
+    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+    setTimeout(function () { byId("fName").focus({ preventScroll: true }); }, 600);
+  });
 
   byId("customForm").addEventListener("click", function () {
     byId("fProduct").value = "custom";
