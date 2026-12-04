@@ -1001,9 +1001,9 @@
       <section class="block premium" id="premium">
         <div class="wrap">
           <div class="sec-head">
-            <p class="kicker" data-i18n="premKicker">The Premium Two ★</p>
+            <p class="kicker" data-i18n="premKicker">The Premium Four ★</p>
             <h2 data-i18n="premTitle">Rare, and Proud of It</h2>
-            <p data-i18n="premSub">Two designs you will not find anywhere else in Egypt — the crown jewels of the first drop.</p>
+            <p data-i18n="premSub">Four designs you will not find anywhere else in Egypt — the crown jewels of the first drop.</p>
             <div class="rule"></div>
           </div>
           <div class="premium-grid">
@@ -1325,6 +1325,7 @@
               <div class="pay-row">
                 <label class="pay-opt"><input type="radio" name="pay" value="Cash on Delivery" checked /><span><b data-i18n="payCash">Cash</b><small data-i18n="payCashSub">On delivery</small></span></label>
                 <label class="pay-opt"><input type="radio" name="pay" value="Visa" /><span><b>Visa</b><small data-i18n="payVisaSub">Secure link on confirmation</small></span></label>
+                <label class="pay-opt"><input type="radio" name="pay" value="InstaPay" /><span><b data-i18n="payInsta">InstaPay</b><small data-i18n="payInstaSub">Instant transfer on confirmation</small></span></label>
               </div>
               <label for="fNotes" data-i18n="fNotesL">Notes (optional)</label>
               <input type="text" id="fNotes" />
@@ -2146,8 +2147,8 @@ var I18N = {
     heroCaption: "Our muse — the swan, crowned in pearl.",
     t1b: "100% Handmade", t1s: "Bead by bead", t2b: "Made to Order", t2s: "Crafted for you",
     t3b: "Visa or Cash", t3s: "Pay your way", t4b: "Egypt & Arab World", t4s: "Door-to-door delivery",
-    premKicker: "The Premium Two ★", premTitle: "Rare, and Proud of It",
-    premSub: "Two designs you will not find anywhere else in Egypt — the crown jewels of the first drop.",
+    premKicker: "The Premium Four ★", premTitle: "Rare, and Proud of It",
+    premSub: "Four designs you will not find anywhere else in Egypt — the crown jewels of the first drop.",
     colKicker: "The Collection", colTitle: "Sixteen Pieces, One Lake of Pearls",
     colSub: "Every piece is handmade to order. Tap any bag for her full story, details and gallery.",
     craftTitle: "Slow Hands, Honest Pearls",
@@ -2170,6 +2171,7 @@ var I18N = {
     fProductL: "Piece", fSizeL: "Size (Grande Ruby)", fNameL: "Full name", fPhoneL: "Mobile / WhatsApp number",
     fCountryL: "Country", fAddressL: "City & full address", fPayL: "Payment",
     payCash: "Cash", payCashSub: "On delivery", payVisaSub: "Secure link on confirmation",
+    payInsta: "InstaPay", payInstaSub: "Instant transfer on confirmation",
     fCodeL: "Discount code (optional)",
     fCodeHint: "Have an invitation voucher? Enter its code here — 10% off your first order.",
     fCodeOk: "✓ Code accepted — 10% off your first order. It travels with your order and is applied when we confirm.",
@@ -2368,8 +2370,8 @@ var I18N = {
     heroCaption: "ملهمتنا — البجعة، متوّجة باللؤلؤ.",
     t1b: "يدوي ١٠٠٪", t1s: "خرزة خرزة", t2b: "يُصنع عند الطلب", t2s: "مصنوع عشانك",
     t3b: "فيزا أو كاش", t3s: "ادفعي براحتك", t4b: "مصر والوطن العربي", t4s: "توصيل لباب البيت",
-    premKicker: "الموديلان البريميوم ★", premTitle: "نادرة… وفخورة بكده",
-    premSub: "تصميمان مش هتلاقيهم في أي حتة تانية في مصر — جوهرتا الإصدار الأول.",
+    premKicker: "الموديلات البريميوم الأربعة ★", premTitle: "نادرة… وفخورة بكده",
+    premSub: "أربعة تصميمات مش هتلاقيهم في أي حتة تانية في مصر — جواهر الإصدار الأول.",
     colKicker: "المجموعة", colTitle: "ست عشرة قطعة، وبحيرة لؤلؤ واحدة",
     colSub: "كل قطعة تُصنع يدوياً عند الطلب. دوسي على أي شنطة عشان تشوفي حكايتها وتفاصيلها وصورها.",
     craftTitle: "أيادٍ صبورة، ولؤلؤ صادق",
@@ -2392,6 +2394,7 @@ var I18N = {
     fProductL: "القطعة", fSizeL: "مقاس (جراند روبي)", fNameL: "الاسم بالكامل", fPhoneL: "رقم الموبايل / واتساب",
     fCountryL: "الدولة", fAddressL: "المحافظة والعنوان بالكامل", fPayL: "طريقة الدفع",
     payCash: "كاش", payCashSub: "عند الاستلام", payVisaSub: "لينك دفع آمن عند التأكيد",
+    payInsta: "إنستاباي", payInstaSub: "تحويل فوري عند التأكيد",
     fCodeL: "كود الخصم (اختياري)",
     fCodeHint: "معاكي فاوتشر دعوة؟ اكتبي الكود هنا — خصم ١٠٪ على أول أوردر ليكي.",
     fCodeOk: "✓ الكود مقبول — خصم ١٠٪ على أول أوردر. الكود بيسافر مع طلبك وبيتطبّق لما نأكده معاكي.",
@@ -3351,8 +3354,14 @@ function setImgDims(img, src) {
 function renderPremium() {
   var box = byId("premiumCards");
   box.innerHTML = "";
-  PRODUCTS.forEach(function (p) {
-    if (!p.premium) return;
+  /* Premium strip display order: Ivory Perle, Soleil d'Or, Noir Diagonale, Azure Royale (blue last) */
+  var PREMIUM_ORDER = ["baguette", "soleil", "diagonale", "azure"];
+  var premiumItems = PRODUCTS.filter(function (p) { return p.premium; });
+  premiumItems.sort(function (a, b) {
+    var ia = PREMIUM_ORDER.indexOf(a.id), ib = PREMIUM_ORDER.indexOf(b.id);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
+  premiumItems.forEach(function (p) {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "premium-card";
