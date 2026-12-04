@@ -95,9 +95,11 @@
         display:flex;flex-direction:column;align-items:center;gap:2px;
         text-decoration:none;white-space:nowrap;line-height:1;flex:none;
       }
-      /* The brand's own logo artwork (a1.png) — the fine-line swan
-         above the "Lace & Grace" wordmark, exactly as in her logo — used
-         as one image so the swan is never redrawn by hand. */
+      /* The brand's clean redrawn logo (a55.png — the
+         fine-line swan above the "Lace & Grace" wordmark, transparent)
+         used as one image so the swan is never redrawn by hand. The
+         white version (a56.png) is kept alongside for
+         any dark ground. */
       .brand-logo{width:88px;height:auto;display:block}
       nav.main{
         position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
@@ -224,7 +226,10 @@
         -webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 99%);
         mask-image:linear-gradient(180deg,#000 74%,transparent 99%);
       }
-      html[dir="rtl"] .hero-bg{transform:scaleX(-1)}
+      /* No direction-linked mirroring anywhere: every photograph shows
+         exactly the same in Arabic (RTL) and English (LTR) — the hero
+         included. (An earlier scaleX(-1) flip on the hero in RTL was
+         removed at the owner's request.) */
       .hero-in{position:relative;z-index:2;width:100%}
       .hero-copy{max-width:37rem}
       .hero-eyebrow{
@@ -553,6 +558,64 @@
       .sum-row.total span{font-weight:500;color:var(--cocoa)}
       .sum-row.total b{font-family:var(--serif);font-size:1.25rem}
 
+      /* Unified order builder — one builder, two doors (WhatsApp + form).
+         Order type first, then a dynamic list of pieces: model + colour +
+         a − / + quantity stepper with the count in a small box, per row. */
+      .builder-panel{margin-bottom:26px}
+      .type-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 8px}
+      @media (max-width:760px){ .type-row{grid-template-columns:1fr} }
+      .type-opt{
+        border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;
+        display:flex;gap:10px;align-items:flex-start;min-height:56px;background:#fff;
+        margin:0 !important;text-transform:none !important;letter-spacing:0 !important;
+        font-size:.95rem !important;color:var(--ink) !important;
+      }
+      .type-opt input{width:20px;height:20px;accent-color:var(--tan);flex:none;margin-top:2px}
+      .type-opt:has(input:checked){border-color:var(--tan);background:var(--ivory)}
+      .type-opt b{font-weight:500;display:block;font-family:var(--serif);font-size:1.12rem;color:var(--cocoa)}
+      .type-opt small{display:block;color:var(--muted);line-height:1.45}
+      .item-row{
+        border:1px solid var(--line);border-radius:10px;background:#fff;
+        padding:14px 16px;margin-top:14px;
+      }
+      .item-row-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;align-items:end}
+      @media (max-width:640px){ .item-row-grid{grid-template-columns:1fr} }
+      .item-row label{margin:8px 0 5px !important}
+      .item-row select{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:11px 12px;color:var(--ink);min-height:46px}
+      .item-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+      .qty-wrap{display:flex;align-items:center;gap:8px}
+      .qty-wrap .qty-label{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cocoa)}
+      html[lang="ar"] .qty-wrap .qty-label{letter-spacing:0;text-transform:none;font-size:.92rem}
+      .qty-btn{
+        width:42px;height:42px;flex:none;border-radius:8px;cursor:pointer;
+        border:1px solid var(--beige);background:var(--pearl);color:var(--cocoa);
+        font-size:1.3rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;
+      }
+      .qty-btn:hover{background:var(--beige-soft)}
+      .qty-btn:disabled{opacity:.4;cursor:not-allowed}
+      .qty-box{
+        width:52px;height:42px;flex:none;text-align:center;
+        border:1px solid var(--tan);border-radius:8px;background:var(--ivory);
+        font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--cocoa);
+        display:inline-flex;align-items:center;justify-content:center;
+      }
+      .line-total{margin-inline-start:auto;font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--cocoa);white-space:nowrap}
+      .remove-btn{
+        border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;
+        padding:9px 14px;min-height:42px;cursor:pointer;font-size:.88rem;
+      }
+      .remove-btn:hover{border-color:var(--beige);color:var(--cocoa)}
+      .remove-btn:disabled{opacity:.4;cursor:not-allowed}
+      .add-item-btn{margin-top:16px}
+      .perks-box{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--beige-soft);color:var(--body-text);font-size:.95rem}
+      .perks-box b{color:var(--cocoa);font-weight:500}
+      .perks-box ul{margin:8px 0 0;padding-inline-start:18px}
+      .builder-shared{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:6px}
+      @media (max-width:640px){ .builder-shared{grid-template-columns:1fr} }
+      .builder-panel textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px 14px;color:var(--ink);min-height:84px;resize:vertical}
+      .builder-panel input[type="text"]{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px 14px;color:var(--ink);min-height:48px}
+      .builder-panel select{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px 14px;color:var(--ink);min-height:48px}
+
       /* Custom orders — a full silk band of its own, so the feature
          can never be missed: arch photograph, three steps, two doors. */
       .custom-sec{
@@ -673,13 +736,126 @@
       .ship-row b{font-weight:500;color:var(--cocoa);white-space:nowrap}
       .ship-note{text-align:center;color:var(--body-text);margin:24px auto 0;max-width:42rem}
 
+      /* Client words — the reviews section reads CONFIG.TESTIMONIALS;
+         while the array is empty it shows one graceful invitation line
+         instead of cards. */
+      .reviews{padding-bottom:78px}
+      .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+      @media (max-width:900px){ .reviews-grid{grid-template-columns:1fr} }
+      .review-card{background:var(--pearl);border:1px solid var(--line);border-radius:12px;padding:26px 24px;text-align:center;box-shadow:0 14px 34px rgba(93,74,48,.07)}
+      .review-card .rq{font-family:var(--serif);font-style:italic;font-size:1.18rem;line-height:1.55;color:var(--ink);margin:0 0 14px}
+      html[lang="ar"] .review-card .rq{font-style:normal}
+      .review-card .rn{font-weight:500;color:var(--cocoa);margin:0}
+      .review-card .rp{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tan);margin:4px 0 0}
+      html[lang="ar"] .review-card .rp{letter-spacing:0;text-transform:none;font-size:.92rem}
+      .reviews-empty{
+        max-width:40rem;margin:0 auto;text-align:center;background:var(--pearl);
+        border:1px solid var(--line);border-radius:12px;padding:30px 28px;
+        font-family:var(--serif);font-style:italic;font-size:1.22rem;line-height:1.6;color:var(--cocoa);
+        box-shadow:0 14px 34px rgba(93,74,48,.07);
+      }
+      html[lang="ar"] .reviews-empty{font-style:normal}
+
+      /* FAQ — plain details/summary accordions in the site palette,
+         no script needed to open them. */
+      .faq{padding-bottom:78px}
+      .faq-list{max-width:46rem;margin:0 auto;display:grid;gap:12px}
+      .faq-item{background:var(--pearl);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+      .faq-item summary{
+        cursor:pointer;list-style:none;padding:18px 22px;min-height:56px;
+        display:flex;align-items:center;justify-content:space-between;gap:16px;
+        font-family:var(--serif);font-size:1.28rem;font-weight:600;color:var(--cocoa);
+      }
+      .faq-item summary::-webkit-details-marker{display:none}
+      .faq-item summary::after{
+        content:"+";flex:none;width:30px;height:30px;border:1px solid var(--beige);border-radius:50%;
+        display:inline-flex;align-items:center;justify-content:center;
+        font-family:var(--sans);font-weight:300;font-size:1.15rem;color:var(--tan);line-height:1;
+      }
+      .faq-item[open ] summary::after{content:"−"}
+      .faq-item summary:hover{color:var(--tan)}
+      .faq-item .faq-a{padding:0 22px 20px;color:var(--body-text);font-size:.98rem;line-height:1.7}
+      .faq-item .faq-a p{margin:0}
+
+      /* Share row inside the product modal — WhatsApp share, native
+         share sheet where the browser offers one, and copy-link. */
+      .share-row{display:flex;gap:10px;flex-wrap:wrap}
+      .share-btn{
+        flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+        border:1px solid var(--beige);background:transparent;color:var(--cocoa);
+        border-radius:4px;padding:12px 16px;min-height:48px;cursor:pointer;text-decoration:none;
+        font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;
+      }
+      html[lang="ar"] .share-btn{letter-spacing:0;text-transform:none;font-size:.95rem}
+      .share-btn:hover{background:var(--beige-soft)}
+      .share-btn svg{width:18px;height:18px;flex:none}
+      .share-note{font-size:.88rem;color:var(--taupe);text-align:center;margin:2px 0 0;min-height:1.2em}
+
+      /* Floating WhatsApp button — fixed at the bottom corner on every
+         screen, in the brand's soft WhatsApp green (never burgundy),
+         clear of the order panels' own buttons: it is 56px, sits in
+         the corner gutter, and the order section keeps its own full
+         width buttons untouched beneath it while scrolling. */
+      .wa-float{
+        position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));inset-inline-end:18px;z-index:55;
+        width:56px;height:56px;border-radius:50%;
+        background:#7d9b76;color:#fff;text-decoration:none;
+        display:inline-flex;align-items:center;justify-content:center;
+        box-shadow:0 10px 26px rgba(65,53,31,.32);
+        transition:background .2s,transform .2s;
+      }
+      .wa-float:hover{background:#68855f;transform:translateY(-2px)}
+      .wa-float svg{width:29px;height:29px;display:block}
+      @media (max-width:760px){ .wa-float{bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-end:14px} }
+
+      /* Dress service, inside the unified builder — the eight atelier
+         techniques as a multi-select checkbox list (the owner asked for
+         real checkboxes here), two photo pickers with live thumbnail
+         previews (the photos themselves are never uploaded anywhere —
+         they are only previewed in the page, and the client sends them
+         on WhatsApp), a "suggest designs for me" checkbox, and the
+         honest note that photos cannot travel with the email form. */
+      .tech-checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}
+      @media (max-width:640px){ .tech-checks{grid-template-columns:1fr} }
+      .tech-check{
+        border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;
+        display:flex;gap:10px;align-items:center;min-height:52px;background:#fff;
+        margin:0 !important;text-transform:none !important;letter-spacing:0 !important;
+        font-size:.95rem !important;color:var(--ink) !important;
+      }
+      .tech-check input{width:20px;height:20px;accent-color:var(--tan);flex:none}
+      .tech-check:has(input:checked){border-color:var(--tan);background:var(--ivory)}
+      .upload-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 4px}
+      .upload-box{
+        display:inline-flex !important;align-items:center;gap:9px;cursor:pointer;
+        border:1px dashed var(--beige);border-radius:10px;background:var(--pearl);
+        padding:12px 18px;min-height:50px;margin:0 !important;
+        font-size:.92rem !important;letter-spacing:0 !important;text-transform:none !important;color:var(--cocoa) !important;
+      }
+      .upload-box:hover{border-color:var(--tan);background:var(--beige-soft)}
+      .upload-box input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+      .upload-box .up-name{color:var(--muted);font-size:.86rem}
+      .upload-preview{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid var(--line);box-shadow:0 8px 20px rgba(93,74,48,.14)}
+      .suggest-check{
+        display:flex !important;gap:10px;align-items:flex-start;cursor:pointer;
+        margin:18px 0 0 !important;text-transform:none !important;letter-spacing:0 !important;
+        font-size:.97rem !important;color:var(--ink) !important;line-height:1.5;
+      }
+      .suggest-check input{width:20px;height:20px;accent-color:var(--tan);flex:none;margin-top:2px}
+      .photo-note{
+        margin-top:16px;border:1px solid var(--line);border-radius:10px;
+        padding:14px 16px;background:var(--beige-soft);color:var(--body-text);font-size:.95rem;line-height:1.6;
+      }
+      .photo-note p{margin:0 0 12px}
+      .photo-note .btn{width:100%}
+
     </style>
   </head>
   <body>
     <header class="site">
       <div class="header-in">
         <a class="brand" href="#top" aria-label="Lace &amp; Grace — home">
-          <img class="brand-logo" src="a1.png" alt="Lace &amp; Grace" />
+          <img class="brand-logo" src="a55.png" alt="Lace &amp; Grace" width="1180" height="1023" decoding="async" />
         </a>
         <nav class="main" aria-label="Main">
           <a href="#premium" data-i18n="navPremium">Premium</a>
@@ -719,7 +895,7 @@
     <main id="top">
       <!-- HERO — full-bleed silk scene, as in the reference -->
       <section class="hero">
-        <img class="hero-bg" src="a0.jpg" alt="A crowned pearl swan in flowing champagne silk beside a model in a pearl-satin gown holding a pearl handbag" fetchpriority="high" />
+        <img class="hero-bg" src="a0.jpg" alt="A crowned pearl swan in flowing champagne silk beside a model in a pearl-satin gown holding a pearl handbag" width="1942" height="809" fetchpriority="high" />
         <div class="wrap hero-in">
           <div class="hero-copy">
             <p class="hero-eyebrow" data-i18n="heroEyebrow">The First Drop · Handmade Evening Bags</p>
@@ -754,7 +930,7 @@
             <div class="rule"></div>
           </div>
           <div class="premium-grid">
-            <div class="premium-fig"><img src="a3.jpg" alt="A swan adorned with gold filigree and pearls" loading="lazy" /></div>
+            <div class="premium-fig"><img src="a3.jpg" alt="A swan adorned with gold filigree and pearls" width="736" height="1308" loading="lazy" decoding="async" /></div>
             <div class="premium-cards" id="premiumCards"></div>
           </div>
         </div>
@@ -765,7 +941,7 @@
            ("Ten Pieces, One Lake of Pearls"). The button drawn in the
            image is real — the whole banner leads to Our Craft. -->
       <a class="craft-banner" href="#craft" aria-label="Our Craftsmanship — Crafted for What Lasts">
-        <img src="a4.jpg" alt="Lustrous pearls resting on an iridescent shell beside hands hand-beading a pearl bag — Our Craftsmanship: Crafted for What Lasts" loading="lazy" />
+        <img src="a4.jpg" alt="Lustrous pearls resting on an iridescent shell beside hands hand-beading a pearl bag — Our Craftsmanship: Crafted for What Lasts" width="3520" height="704" loading="lazy" decoding="async" />
       </a>
 
       <!-- COLLECTION -->
@@ -792,7 +968,7 @@
             <div class="rule"></div>
           </div>
           <div class="bridal-grid">
-            <div class="bridal-fig"><img src="a5.jpg" alt="Ivory Perle — the white pearl baguette bag, a favourite for brides" loading="lazy" /></div>
+            <div class="bridal-fig"><img src="a5.jpg" alt="Ivory Perle — the white pearl baguette bag, a favourite for brides" width="896" height="1050" loading="lazy" decoding="async" /></div>
             <div class="bridal-choices">
               <div class="choice-card">
                 <h3 data-i18n="brideCardT">For the Bride</h3>
@@ -844,7 +1020,7 @@
             <div class="rule"></div>
           </div>
           <div class="custom-grid">
-            <div class="custom-fig"><img src="a6.jpg" alt="A serene swan gliding across a pearl-lit lake at golden hour" loading="lazy" /></div>
+            <div class="custom-fig"><img src="a6.jpg" alt="A serene swan gliding across a pearl-lit lake at golden hour" width="736" height="1307" loading="lazy" decoding="async" /></div>
             <div>
               <div class="cstep"><span class="cnum">1</span><div><h3 data-i18n="cs1t">Send the photo</h3><p data-i18n="cs1p">Any photo of the bag you dream of — send it on WhatsApp, or describe her in the order form.</p></div></div>
               <div class="cstep"><span class="cnum">2</span><div><h3 data-i18n="cs2t">Choose your size</h3><p data-i18n="cs2p">Tell us the exact size you want — smaller, larger, or just so. She is made around your wishes.</p></div></div>
@@ -904,16 +1080,16 @@
           </div>
           <p class="inspo-note" data-i18n="inspoNote">These photographs are design inspiration — examples of the embroidery techniques and finishes we can handcraft on your dress. Every piece we make is created individually for its owner.</p>
           <div class="inspo-grid">
-            <figure class="inspo"><span class="inspo-ph"><img src="a7.jpg" alt="Design inspiration — white dress with scattered dangling beaded floral sprigs" loading="lazy" /></span><figcaption data-i18n="inspo1">Scattered beaded sprigs</figcaption></figure>
-            <figure class="inspo"><span class="inspo-ph"><img src="a8.jpg" alt="Design inspiration — strapless white bodice with pearl and crystal clusters" loading="lazy" /></span><figcaption data-i18n="inspo2">Pearl &amp; crystal clusters</figcaption></figure>
-            <figure class="inspo"><span class="inspo-ph"><img src="a9.jpg" alt="Design inspiration — crystal fringe trim with hanging drops" loading="lazy" /></span><figcaption data-i18n="inspo3">Crystal fringe trim</figcaption></figure>
-            <figure class="inspo"><span class="inspo-ph"><img src="a10.jpg" alt="Design inspiration — white dress with delicate pink floral embroidery" loading="lazy" /></span><figcaption data-i18n="inspo4">Delicate floral embroidery</figcaption></figure>
-            <figure class="inspo"><span class="inspo-ph"><img src="a11.jpg" alt="Design inspiration — ivory dress with a crystal fringe neckline" loading="lazy" /></span><figcaption data-i18n="inspo5">Crystal fringe neckline</figcaption></figure>
-            <figure class="inspo"><span class="inspo-ph"><img src="a12.jpg" alt="Design inspiration — black dress with large gold floral appliqué motifs" loading="lazy" /></span><figcaption data-i18n="inspo6">Gold appliqué florals — the black dress</figcaption></figure>
-            <figure class="inspo"><span class="inspo-ph"><img src="a13.jpg" alt="Design inspiration — draped pearl strands forming a shoulder cape over a sheer back" loading="lazy" /></span><figcaption data-i18n="inspo7">Draped pearl shoulder cape</figcaption></figure>
-            <figure class="inspo"><span class="inspo-ph"><img src="a14.jpg" alt="Design inspiration — crystal shoulder shawl with draped crystal chains" loading="lazy" /></span><figcaption data-i18n="inspo8">Crystal shoulder shawl</figcaption></figure>
-            <figure class="inspo"><span class="inspo-ph"><img src="a15.jpg" alt="Design inspiration — off-shoulder dress with lace and draped pearl strands" loading="lazy" /></span><figcaption data-i18n="inspo9">Lace &amp; pearl shoulder drape</figcaption></figure>
-            <figure class="inspo"><span class="inspo-ph"><img src="a16.jpg" alt="Design inspiration — pearl and crystal chains draped across a white bodice" loading="lazy" /></span><figcaption data-i18n="inspo10">Draped pearl &amp; crystal chains</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a7.jpg" alt="Design inspiration — white dress with scattered dangling beaded floral sprigs" width="735" height="1105" loading="lazy" decoding="async" /></span><figcaption data-i18n="inspo1">Scattered beaded sprigs</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a8.jpg" alt="Design inspiration — strapless white bodice with pearl and crystal clusters" width="735" height="1103" loading="lazy" decoding="async" /></span><figcaption data-i18n="inspo2">Pearl &amp; crystal clusters</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a9.jpg" alt="Design inspiration — crystal fringe trim with hanging drops" width="736" height="752" loading="lazy" decoding="async" /></span><figcaption data-i18n="inspo3">Crystal fringe trim</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a10.jpg" alt="Design inspiration — white dress with delicate pink floral embroidery" width="735" height="1105" loading="lazy" decoding="async" /></span><figcaption data-i18n="inspo4">Delicate floral embroidery</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a11.jpg" alt="Design inspiration — ivory dress with a crystal fringe neckline" width="736" height="981" loading="lazy" decoding="async" /></span><figcaption data-i18n="inspo5">Crystal fringe neckline</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a12.jpg" alt="Design inspiration — black dress with large gold floral appliqué motifs" width="736" height="980" loading="lazy" decoding="async" /></span><figcaption data-i18n="inspo6">Gold appliqué florals — the black dress</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a13.jpg" alt="Design inspiration — draped pearl strands forming a shoulder cape over a sheer back" width="736" height="736" loading="lazy" decoding="async" /></span><figcaption data-i18n="inspo7">Draped pearl shoulder cape</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a14.jpg" alt="Design inspiration — crystal shoulder shawl with draped crystal chains" width="735" height="919" loading="lazy" decoding="async" /></span><figcaption data-i18n="inspo8">Crystal shoulder shawl</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a15.jpg" alt="Design inspiration — off-shoulder dress with lace and draped pearl strands" width="736" height="920" loading="lazy" decoding="async" /></span><figcaption data-i18n="inspo9">Lace &amp; pearl shoulder drape</figcaption></figure>
+            <figure class="inspo"><span class="inspo-ph"><img src="a16.jpg" alt="Design inspiration — pearl and crystal chains draped across a white bodice" width="736" height="920" loading="lazy" decoding="async" /></span><figcaption data-i18n="inspo10">Draped pearl &amp; crystal chains</figcaption></figure>
           </div>
           <div class="dress-ctas">
             <a class="btn btn-wa" id="dressWa" href="#" target="_blank" rel="noopener" data-i18n="dressWaBtn">Send Your Dress Photos on WhatsApp</a>
@@ -925,7 +1101,7 @@
       <!-- CRAFT -->
       <section class="block craft" id="craft">
         <div class="wrap craft-grid">
-          <div class="craft-fig"><img src="a17.jpg" alt="A swan resting beside white lace and a string of pearls" loading="lazy" /></div>
+          <div class="craft-fig"><img src="a17.jpg" alt="A swan resting beside white lace and a string of pearls" width="736" height="1308" loading="lazy" decoding="async" /></div>
           <div>
             <h2 data-i18n="craftTitle">Slow Hands, Honest Pearls</h2>
             <p data-i18n="craftP1">Lace &amp; Grace was born in Egypt, inspired by the swan — calm on the surface, tireless underneath. Each bag takes one to two full days of handwork: every pearl threaded, every crystal set, every satin pouch sewn and lined by the same pair of hands.</p>
@@ -937,6 +1113,20 @@
               <li data-i18n="craftL4">A made-to-measure wool plaid skirt joins the atelier soon</li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <!-- CLIENT WORDS — rendered from CONFIG.TESTIMONIALS (empty for
+           now): real client words will appear here as cards; until
+           then the section shows one invitation line. -->
+      <section class="block reviews" id="reviews">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="revKicker">From Our Clients</p>
+            <h2 data-i18n="revTitle">Words From Our Clients</h2>
+            <div class="rule"></div>
+          </div>
+          <div id="reviewsBox"></div>
         </div>
       </section>
 
@@ -965,45 +1155,91 @@
             <p data-i18n="ordSub">Two separate doors — pick the one you love. WhatsApp opens instantly with your piece already written; the form travels straight to our email.</p>
             <div class="rule"></div>
           </div>
+          <!-- Unified builder — one list of pieces and one live summary,
+               shared by both order doors below (WhatsApp + form). -->
+          <div class="panel builder-panel">
+            <h3 data-i18n="builderTitle">Build Your Order</h3>
+            <p class="sub" data-i18n="builderSub">Choose the order type first, then add every piece you want — any models, any colours, any quantities. One summary, one shipping fee for the whole order.</p>
+            <label data-i18n="orderTypeL">Order type</label>
+            <div class="type-row" role="radiogroup" aria-label="Order type">
+              <label class="type-opt"><input type="radio" name="orderType" value="regular" checked /><span><b data-i18n="typeRegular">Regular Order</b><small data-i18n="typeRegularSub">One bag, two different bags, or three of the same — any mix.</small></span></label>
+              <label class="type-opt"><input type="radio" name="orderType" value="bridal" /><span><b data-i18n="typeBridal">Bride &amp; Bridesmaids Set</b><small data-i18n="typeBridalSub">The bride's bag + bridesmaids' bags, from any of the 16 models.</small></span></label>
+              <label class="type-opt"><input type="radio" name="orderType" value="dress" /><span><b data-i18n="typeDress">Dress Service</b><small data-i18n="typeDressSub">Embroidery or restyling for an occasion dress.</small></span></label>
+            </div>
+
+            <div id="bagBuilder">
+              <div id="itemsList"></div>
+              <button class="btn btn-ghost add-item-btn" id="addItemBtn" type="button">+ <span data-i18n="addItem">Add another piece</span></button>
+              <div class="perks-box" id="bridalPerks" style="display:none"></div>
+            </div>
+
+            <div id="dressBuilder" style="display:none">
+              <label data-i18n="dressTechsL">What shall we add to your dress? Tick any — or all</label>
+              <div class="tech-checks" id="dressTechs">
+                <label class="tech-check"><input type="checkbox" class="dress-tech" value="0" /><span data-i18n="dtech1">Pearl &amp; crystal embroidery</span></label>
+                <label class="tech-check"><input type="checkbox" class="dress-tech" value="1" /><span data-i18n="dtech2">Embroidered waist belt</span></label>
+                <label class="tech-check"><input type="checkbox" class="dress-tech" value="2" /><span data-i18n="dtech3">Beaded sleeve &amp; shoulder additions</span></label>
+                <label class="tech-check"><input type="checkbox" class="dress-tech" value="3" /><span data-i18n="dtech4">Lace</span></label>
+                <label class="tech-check"><input type="checkbox" class="dress-tech" value="4" /><span data-i18n="dtech5">Appliqué motifs</span></label>
+                <label class="tech-check"><input type="checkbox" class="dress-tech" value="5" /><span data-i18n="dtech6">3D flowers</span></label>
+                <label class="tech-check"><input type="checkbox" class="dress-tech" value="6" /><span data-i18n="dtech7">Beaded shoulder shawl &amp; drapes</span></label>
+                <label class="tech-check"><input type="checkbox" class="dress-tech" value="7" /><span data-i18n="dtech8">Crystal chains &amp; fringe</span></label>
+              </div>
+              <label for="dressDesc" data-i18n="dressDescL">Describe your dress</label>
+              <textarea id="dressDesc" data-i18n-ph="dressDescPh" placeholder="Colour, fabric, the occasion look you dream of — and send its photo on WhatsApp or when we reply."></textarea>
+              <label for="dressOccasion" data-i18n="dressOccasionL">Occasion &amp; date (optional)</label>
+              <input type="text" id="dressOccasion" />
+              <label data-i18n="dressPhotoL">A photo of your dress</label>
+              <div class="upload-row">
+                <label class="upload-box"><input type="file" id="dressPhoto" accept="image/*" /><span data-i18n="uploadBtn">Choose a photo</span><span class="up-name" id="dressPhotoName"></span></label>
+                <img class="upload-preview" id="dressPhotoPrev" alt="" style="display:none" />
+              </div>
+              <label data-i18n="dressInspoL">The look you want — a photo of the design</label>
+              <div class="upload-row">
+                <label class="upload-box"><input type="file" id="dressInspo" accept="image/*" /><span data-i18n="uploadBtn">Choose a photo</span><span class="up-name" id="dressInspoName"></span></label>
+                <img class="upload-preview" id="dressInspoPrev" alt="" style="display:none" />
+              </div>
+              <label class="suggest-check"><input type="checkbox" id="dressSuggest" /><span data-i18n="dressSuggestL">I don't have a design in mind — suggest designs for me</span></label>
+              <p class="code-hint" id="dressSuggestNote" style="display:none" data-i18n="dressSuggestNote">Lovely — send us your dress photo on WhatsApp, and we will send you back photos of two design suggestions made on your own dress, so you can choose the one you love.</p>
+              <p class="code-hint" data-i18n="dressQuoteNote">The service itself is priced in a personal quote once we see your dress photo — never a fixed price. The pickup fee and the return shipping below are separate, and known now.</p>
+              <div class="photo-note">
+                <p data-i18n="dressPhotoNote">One honest note: photos can't be attached to this website's email. After you send your order here, please send both photos on WhatsApp — that is where we see your dress and the look you want:</p>
+                <a class="btn btn-wa" id="dressPhotosWa" href="#" target="_blank" rel="noopener" data-i18n="dressPhotosWaBtn">Send the Photos on WhatsApp</a>
+              </div>
+            </div>
+
+            <div class="builder-shared">
+              <div>
+                <label for="oGov" data-i18n="fGovL">Governorate (Egypt)</label>
+                <select id="oGov"></select>
+              </div>
+              <div id="codeWrap">
+                <label for="oCode" data-i18n="fCodeL">Discount code (optional)</label>
+                <input type="text" id="oCode" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+                <p class="code-hint" id="oCodeHint">Have an invitation voucher? Enter its code here — 10% off your first order.</p>
+              </div>
+            </div>
+            <div class="sum-box show" id="oSummary"></div>
+          </div>
+
           <div class="order-grid">
             <!-- Path 1: WhatsApp (standalone, no form) -->
             <div class="panel">
               <h3 data-i18n="waTitle">Order via WhatsApp</h3>
-              <p class="sub" data-i18n="waSub">No forms, no waiting. Choose your piece, tap the button, and WhatsApp opens with your order message ready to send.</p>
-              <label for="waProduct" data-i18n="waPick">Choose your piece</label>
-              <select id="waProduct"></select>
-              <label for="waGov" data-i18n="fGovL">Governorate (Egypt)</label>
-              <select id="waGov"></select>
-              <label for="waCode" data-i18n="fCodeL">Discount code (optional)</label>
-              <input type="text" id="waCode" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" />
-              <p class="code-hint" id="waCodeHint">Have an invitation voucher? Enter its code here — 10% off your first order.</p>
-              <div class="sum-box" id="waSummary"></div>
+              <p class="sub" data-i18n="waSub">No forms, no waiting. Build your order above, tap the button, and WhatsApp opens with every piece and its quantity already written.</p>
               <a class="btn btn-wa full-btn" id="waBtn" href="#" target="_blank" rel="noopener" data-i18n="waBtn">Order via WhatsApp</a>
               <p class="soon-note" id="waNote" style="display:none" data-i18n="waSoon">WhatsApp ordering opens very soon — until then, the order form reaches us instantly.</p>
             </div>
             <!-- Path 2: Form -> email -->
             <form class="panel" id="orderForm" novalidate>
               <h3 data-i18n="formTitle">Order Form</h3>
-              <p class="sub" data-i18n="formSub">Fill your details once — your order is sent to our inbox and we reply to confirm.</p>
-              <label for="fProduct" data-i18n="fProductL">Piece</label>
-              <select id="fProduct" required></select>
-              <div id="sizeWrap" style="display:none">
-                <label for="fSize" data-i18n="fSizeL">Size (Grande Ruby)</label>
-                <select id="fSize">
-                  <option value="Grand — Large">Grand — Large</option>
-                  <option value="Petite — Small">Petite — Small</option>
-                </select>
-              </div>
+              <p class="sub" data-i18n="formSub">Add your details — the order you built above is sent to our inbox with every piece and quantity, and we reply to confirm.</p>
               <label for="fName" data-i18n="fNameL">Full name</label>
               <input type="text" id="fName" autocomplete="name" required />
               <label for="fPhone" data-i18n="fPhoneL">Mobile / WhatsApp number</label>
               <input type="tel" id="fPhone" autocomplete="tel" required />
               <label for="fCountry" data-i18n="fCountryL">Country</label>
               <select id="fCountry" required></select>
-              <div id="govWrap">
-                <label for="fGov" data-i18n="fGovL">Governorate (Egypt)</label>
-                <select id="fGov"></select>
-              </div>
               <label for="fAddress" data-i18n="fAddressL">City &amp; full address</label>
               <textarea id="fAddress" required></textarea>
               <label data-i18n="fPayL">Payment</label>
@@ -1011,15 +1247,56 @@
                 <label class="pay-opt"><input type="radio" name="pay" value="Cash on Delivery" checked /><span><b data-i18n="payCash">Cash</b><small data-i18n="payCashSub">On delivery</small></span></label>
                 <label class="pay-opt"><input type="radio" name="pay" value="Visa" /><span><b>Visa</b><small data-i18n="payVisaSub">Secure link on confirmation</small></span></label>
               </div>
-              <label for="fCode" data-i18n="fCodeL">Discount code (optional)</label>
-              <input type="text" id="fCode" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" />
-              <p class="code-hint" id="codeHint" data-i18n="fCodeHint">Have an invitation voucher? Enter its code here — 10% off your first order.</p>
               <label for="fNotes" data-i18n="fNotesL">Notes (optional)</label>
               <input type="text" id="fNotes" />
-              <div class="sum-box" id="formSummary"></div>
               <button class="btn btn-solid full-btn" type="submit" data-i18n="formBtn">Send My Order</button>
               <div class="form-done" id="formDone" role="status"></div>
             </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ — answers built only from facts already on this page:
+           how to order, the 1–2 days of handwork, Visa or cash, the
+           governorate shipping fees, code 1512, custom orders and the
+           dress service steps. No returns/exchange/deposit policy is
+           stated anywhere — none has been decided yet. -->
+      <section class="block faq" id="faq">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="faqKicker">Good to Know</p>
+            <h2 data-i18n="faqTitle">Questions, Answered</h2>
+            <div class="rule"></div>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary data-i18n="faq1q">How do I order?</summary>
+              <div class="faq-a"><p data-i18n="faq1a">Two easy ways: tap any WhatsApp button and send the ready-written message, or fill in the order form and it lands straight in our inbox. Either way, we reply to confirm your order before we begin.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq2q">How long does my bag take?</summary>
+              <div class="faq-a"><p data-i18n="faq2a">Every bag is handmade to order, bead by bead — each piece takes 1–2 days of handwork. Once she is ready she travels to you, and delivery time is confirmed with your order.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq3q">How can I pay?</summary>
+              <div class="faq-a"><p data-i18n="faq3a">By Visa, or cash on delivery — whichever suits you. Choose your way in the order form, or simply tell us on WhatsApp.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq4q">Where do you deliver — and what does shipping cost?</summary>
+              <div class="faq-a"><p data-i18n="faq4a">Across all of Egypt, one fee per order however many pieces it holds: Alexandria EGP 50 · Cairo &amp; Giza EGP 85 · Delta &amp; Canal EGP 95 · Upper Egypt EGP 110 · far Upper Egypt &amp; remote areas EGP 130. We also deliver across the Arab world — your country's fee is confirmed with your order, before you pay anything.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq5q">How does the discount code 1512 work?</summary>
+              <div class="faq-a"><p data-i18n="faq5a">Code 1512 takes 10% off your first order, until 29 December 2026. Type it into the order form, or mention it on WhatsApp, and the discount is applied when we confirm your order.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq6q">Can I order my dream bag in my own colours?</summary>
+              <div class="faq-a"><p data-i18n="faq6a">Yes — that is our Custom Order. Send us a photo of the bag you dream of on WhatsApp, choose your colours and your exact size, and we handcraft her for you: one piece, made only for you.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq7q">How does the dress service work?</summary>
+              <div class="faq-a"><p data-i18n="faq7a">In five steps: 1) Send us clear photos of your dress on WhatsApp — plus a photo of the look you want, if you have one. 2) We agree the design with you and send your personal quote. 3) You send us the dress. 4) We embroider and restyle her by hand. 5) Your dress travels back to you, ready for your night. The dress pickup fee and the return shipping are separate, and both are confirmed with your order.</p></div>
+            </details>
           </div>
         </div>
       </section>
@@ -1038,7 +1315,7 @@
       <div class="wrap foot-in">
         <div class="foot-top">
           <a class="foot-logo" href="#top" aria-label="Lace &amp; Grace — back to top">
-            <img src="a1.png" alt="Lace &amp; Grace" />
+            <img src="a55.png" alt="Lace &amp; Grace" width="1180" height="1023" loading="lazy" decoding="async" />
           </a>
           <div class="social">
             <a href="https://www.instagram.com/lace_grace.eg/" target="_blank" rel="noopener">Instagram · @lace_grace.eg</a>
@@ -1049,12 +1326,19 @@
       </div>
     </footer>
 
+    <!-- FLOATING WHATSAPP — fixed at the bottom corner on phones and
+         desktop alike; opens a chat with a general greeting ready.
+         Its href is painted by paintWaFloat() from CONFIG. -->
+    <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat with Lace &amp; Grace on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    </a>
+
     <!-- PRODUCT MODAL -->
     <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mName">
       <div class="modal">
         <div class="modal-grid">
           <div>
-            <div class="main-ph"><img id="mImg" src="a18.jpg" alt="" /></div>
+            <div class="main-ph"><img id="mImg" src="a18.jpg" alt="" width="896" height="1060" decoding="async" /></div>
             <div class="thumbs" id="mThumbs"></div>
             <div class="swatches" id="mSwatches">
               <p class="sw-label" data-i18n="colorsTitle">Colours</p>
@@ -1075,6 +1359,18 @@
               <p class="soon-note" id="mWaNote" style="display:none;margin:0" data-i18n="waSoon">WhatsApp ordering opens very soon — until then, the order form reaches us instantly.</p>
               <div class="or-line" data-i18n="orLine">or</div>
               <button class="btn btn-solid" id="mForm" type="button" data-i18n="mFormBtn">Order with the Form</button>
+              <div class="or-line" data-i18n="shareLine">share her</div>
+              <div class="share-row">
+                <a class="share-btn" id="mShareWa" href="#" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                  <span data-i18n="shareWa">Share on WhatsApp</span>
+                </a>
+                <button class="share-btn" id="mShareBtn" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/></svg>
+                  <span data-i18n="shareBtn">Share This Piece</span>
+                </button>
+              </div>
+              <p class="share-note" id="mShareNote" role="status"></p>
             </div>
           </div>
         </div>
@@ -1098,10 +1394,31 @@ var CONFIG = {
   DISCOUNT_CODE: "1512",
   DISCOUNT_PERCENT: 10,
   DISCOUNT_UNTIL: "2026-12-29",
+  /* Dress-service pickup fee (EGP) — ONE fixed fee for collecting the
+     dress from the client, shown in the dress summary as its own line
+     ("Dress pickup fee"), separate from the return-shipping fee (which
+     follows the client's governorate in the shipping table below).
+     The owner announced EGP 60 on 2026-12-04 — this is the only place
+     the amount lives, and the dress summary totals pickup + return
+     automatically from it. */
+  DRESS_PICKUP_FEE: 60,
   /* Facebook Page link — paste the Page URL here when ready; the
      Facebook icon at the top of the page switches on automatically. */
   FACEBOOK_PAGE: "https://www.facebook.com/share/19tXTe7g26/",
-  INSTAGRAM: "https://www.instagram.com/lace_grace.eg/"
+  INSTAGRAM: "https://www.instagram.com/lace_grace.eg/",
+  /* The site's public address — used by the per-model share buttons
+     (WhatsApp share / copy link), which must never read the address
+     of the frame the page happens to be displayed in. */
+  SITE_URL: "https://laceandgrace.github.io/",
+  /* Client reviews — THE one central list the "Words From Our
+     Clients" section renders from. Empty for now: while it is empty
+     the section shows its invitation line and NO review cards, so
+     nothing is ever invented. To publish a real review, add one entry:
+       { name: "Client's name",
+         piece: "Model name (optional)",
+         text: { en: "Her words in English", ar: "كلماتها بالعربي" } }
+     Only ever add words a real client actually sent. */
+  TESTIMONIALS: []
 };
 
 /* ============================================================
@@ -1399,21 +1716,21 @@ var PRODUCTS = [
   {
     id: "diagonale", premium: false, cat: "crystal", price: 1200,
     name: "Noir Diagonale",
-    kind: { en: "Black Crystal Bag with a Crystal Diagonal", ar: "شنطة كريستال سوداء بشريط كريستال مائل" },
+    kind: { en: "Black Crystal Bag with Silver Diagonal", ar: "شنطة كريستال سوداء بخط فضي مائل" },
     short: {
-      en: "Jet-black crystals crossed by a river of silver light — one diagonal, endless sparkle.",
-      ar: "كريستال أسود فاحم يعبره نهر من الضوء الفضي — خط مائل واحد، ولمعان ما بيخلصش."
+      en: "Jet-black crystals cut by a sweeping diagonal of clear silver crystals, crowned with a crystal handle.",
+      ar: "كريستال أسود فاحم يشقّه خط مائل من الكريستال الفضي الشفاف، يتوّجه يد من الكريستال."
     },
     desc: {
-      en: "A river of light cuts across the night: thousands of jet-black faceted crystals, beaded entirely by hand, crossed by a bold diagonal sash of clear crystals that climbs into a fully crystal top handle. Noir Diagonale is pure evening drama — the bag that enters the room before you do.",
-      ar: "نهر من الضوء يشق الليل: آلاف من كريستالات سوداء متعددة الأوجه، مشغولة يدوياً بالكامل، يعبرها شريط مائل جريء من الكريستال الشفاف يصعد ليتحول إلى يد علوية من الكريستال الخالص. «نوار دياجونال» هي دراما السهرة بعينها — الشنطة اللي بتدخل الأوضة قبلك."
+      en: "One bold line of light across a sea of black: thousands of jet-black faceted crystals, woven entirely by hand, are cut by a sweeping diagonal band of clear, silver-bright crystals that rises into a matching crystal top handle. Graphic, modern and unmistakably evening — Noir Diagonale is the bag that turns a simple black dress into a look. Inside, she is lined in soft, high-quality satin. Her dimensions and weight are estimated from her photographs and confirmed at ordering.",
+      ar: "خط واحد جريء من النور عبر بحر من الأسود: آلاف حبات الكريستال الأسود الفاحم متعدد الأوجه، منسوجة يدوياً بالكامل، يشقّها شريط مائل انسيابي من الكريستال الشفاف اللامع كالفضة يصعد ليتحوّل إلى يد علوية من نفس الكريستال. جريئة وعصرية وسهرة بامتياز — «نوار دياجونال» هي الشنطة اللي تحوّل الفستان الأسود البسيط لإطلالة كاملة. ومن الداخل، مبطّنة بستان ناعم عالي الجودة. مقاساتها ووزنها تقديريان من صورها ويتم تأكيدهما عند الطلب."
     },
     specs: {
-      en: [["Materials", "Jet-black faceted crystal beads with clear-crystal diagonal sash and handle"], ["Carry", "Clear-crystal top handle"], ["Dimensions", "21 × 13 × 5 cm (W × H × D)"], ["Weight", "Approx. 700–720 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال أسود فاحم متعدد الأوجه مع شريط مائل ويد من الكريستال الشفاف"], ["الحمل", "يد علوية من الكريستال الشفاف"], ["المقاسات", "٢١ × ١٣ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٧٠٠–٧٢٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Jet-black & clear faceted crystal beads"], ["Carry", "Crystal top handle"], ["Dimensions", "21 × 13 × 5 cm (W × H × D) — approx., estimated from photos"], ["Weight", "Approx. 700–720 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال أسود فاحم وشفاف متعدد الأوجه"], ["الحمل", "يد علوية من الكريستال"], ["المقاسات", "٢١ × ١٣ × ٥ سم (العرض × الارتفاع × العمق) — تقريبياً، مقدّرة من الصور"], ["الوزن", "تقريباً ٧٠٠–٧٢٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
     },
     images: ["a53.png", "a54.png"],
-    alt: "Noir Diagonale — black crystal bag with a clear-crystal diagonal sash and crystal top handle"
+    alt: "Noir Diagonale — black crystal bag with a diagonal band of clear crystals and a crystal top handle"
   },
   {
     /* The custom-order door: not a collection piece (never rendered as a
@@ -1560,6 +1877,12 @@ var PRODUCT_COLORS = {
     ["Jet Black", "أسود فاحم", "#211d19", null],
     ["Champagne Gold", "ذهبي شمبين", "linear-gradient(135deg,#e8d3a2,#c9a227)", null],
     ["Ivory White", "أبيض عاجي", "#f4eee1", null]
+  ],
+  diagonale: [
+    ["Jet Black & Silver", "أسود فاحم وفضي", "linear-gradient(135deg,#211d19 55%,#d8d8de)", null],
+    ["All Black", "أسود بالكامل", "#211d19", null],
+    ["Silver", "فضي", "linear-gradient(135deg,#e3e3e8,#b9b9c2)", null],
+    ["Champagne Gold", "ذهبي شمبين", "linear-gradient(135deg,#e8d3a2,#c9a227)", null]
   ]
 };
 
@@ -1713,8 +2036,7 @@ function setCountry(id) {
   renderGrid();
   fillGovSelects();
   renderShipping();
-  refreshWaPanel();
-  updateFormSummary();
+  refreshBuilder();
   renderBridalPrices();
   if (currentProduct && byId("overlay").classList.contains("open")) {
     byId("mPrice").innerHTML = formatPrice(currentProduct);
@@ -1752,10 +2074,10 @@ var I18N = {
     s3t: "We craft & deliver", s3p: "We confirm your order, handcraft your piece, and deliver it to your door.",
     ordKicker: "Place Your Order", ordTitle: "She's Almost Yours",
     ordSub: "Two separate doors — pick the one you love. WhatsApp opens instantly with your piece already written; the form travels straight to our email.",
-    waTitle: "Order via WhatsApp", waSub: "No forms, no waiting. Choose your piece, tap the button, and WhatsApp opens with your order message ready to send.",
+    waTitle: "Order via WhatsApp", waSub: "No forms, no waiting. Build your order above, tap the button, and WhatsApp opens with every piece and its quantity already written.",
     waPick: "Choose your piece", waBtn: "Order via WhatsApp",
     waSoon: "WhatsApp ordering opens very soon — until then, the order form reaches us instantly.",
-    formTitle: "Order Form", formSub: "Fill your details once — your order is sent to our inbox and we reply to confirm.",
+    formTitle: "Order Form", formSub: "Add your details — the order you built above is sent to our inbox with every piece and quantity, and we reply to confirm.",
     fProductL: "Piece", fSizeL: "Size (Grande Ruby)", fNameL: "Full name", fPhoneL: "Mobile / WhatsApp number",
     fCountryL: "Country", fAddressL: "City & full address", fPayL: "Payment",
     payCash: "Cash", payCashSub: "On delivery", payVisaSub: "Secure link on confirmation",
@@ -1824,8 +2146,62 @@ var I18N = {
     inspo6: "Gold appliqué florals — the black dress", inspo7: "Draped pearl shoulder cape",
     inspo8: "Crystal shoulder shawl", inspo9: "Lace & pearl shoulder drape", inspo10: "Draped pearl & crystal chains",
     dressWaBtn: "Send Your Dress Photos on WhatsApp", dressFormBtn: "Start with the Form",
-    waMsgDress: "Hello Lace & Grace 🦢\nI would like dress embroidery / restyling. I will send photos of my dress, my occasion and its date — and a photo of the look I want, if I have one.",
+    waMsgDress: "Hello Lace & Grace 🦢\nI would like dress embroidery / restyling. I will attach a photo of my dress — and a photo of the look I want, if I have one — right here in this chat, with my occasion and its date.",
     dressSummary: "Dress embroidery & restyling is priced once we see your dress and the design you choose — agreed with you before any work begins.",
+    builderTitle: "Build Your Order",
+    builderSub: "Choose the order type first, then add every piece you want — any models, any colours, any quantities. One summary, one shipping fee for the whole order.",
+    orderTypeL: "Order type",
+    typeRegular: "Regular Order", typeRegularSub: "One bag, two different bags, or three of the same — any mix.",
+    typeBridal: "Bride & Bridesmaids Set", typeBridalSub: "The bride's bag + bridesmaids' bags, from any of the 16 models.",
+    typeDress: "Dress Service", typeDressSub: "Embroidery or restyling for an occasion dress.",
+    addItem: "Add another piece",
+    itemModelL: "Model", itemColorL: "Colour", itemQtyL: "Qty", itemRoleL: "For",
+    itemSizeL: "Size", sizeGrand: "Grand — Large", sizePetite: "Petite — Small",
+    roleBride: "Bride's bag", roleBridesmaid: "Bridesmaids' bags",
+    removeItem: "Remove",
+    asShownColour: "As photographed",
+    sumSubtotal: "Subtotal",
+    quotedShort: "Quoted",
+    customItemNote: "Custom pieces are priced once we see your photo and chosen size — write the size you want in the notes.",
+    dressServiceL: "Service type",
+    dressSvcEmb: "Pearl & crystal embroidery", dressSvcRestyle: "Restyling & redesign",
+    dressDescL: "Describe your dress",
+    dressDescPh: "Colour, fabric, the occasion look you dream of — and send its photo on WhatsApp or when we reply.",
+    dressOccasionL: "Occasion & date (optional)",
+    dressQuoteNote: "The service itself is priced in a personal quote once we see your dress photo — never a fixed price. The pickup fee and the return shipping below are separate, and known now.",
+    dressTechsL: "What shall we add to your dress? Tick any — or all",
+    dtech1: "Pearl & crystal embroidery", dtech2: "Embroidered waist belt",
+    dtech3: "Beaded sleeve & shoulder additions", dtech4: "Lace",
+    dtech5: "Appliqué motifs", dtech6: "3D flowers",
+    dtech7: "Beaded shoulder shawl & drapes", dtech8: "Crystal chains & fringe",
+    dressPhotoL: "A photo of your dress",
+    dressInspoL: "The look you want — a photo of the design",
+    uploadBtn: "Choose a photo",
+    dressSuggestL: "I don't have a design in mind — suggest designs for me",
+    dressSuggestNote: "Lovely — send us your dress photo on WhatsApp, and we will send you back photos of two design suggestions made on your own dress, so you can choose the one you love.",
+    dressPhotoNote: "One honest note: photos can't be attached to this website's email. After you send your order here, please send both photos on WhatsApp — that is where we see your dress and the look you want:",
+    dressPhotosWaBtn: "Send the Photos on WhatsApp",
+    sumTechs: "Additions chosen",
+    sumSuggest: "Design suggestions", sumSuggestVal: "Yes — two designs on my dress, please",
+    mailTechs: "Additions chosen",
+    mailSuggest: "Design suggestions: yes — please suggest two designs on my dress",
+    mailPhotos: "Photos: I will send my dress photo and the design photo on WhatsApp",
+    waPhotos: "Photos: I will attach my dress photo and the design photo in this chat",
+    dressServicePrice: "Embroidery / restyling service",
+    quotedAfterPhoto: "Quoted after your dress photo",
+    dressPickupFee: "Dress pickup fee",
+    dressReturnShip: "Return shipping to you",
+    feesTotal: "Fees total (pickup + return)",
+    pickupTBD: "To be confirmed",
+    perksActiveT: "Your bridal set perks are active",
+    perksActiveP: "Colours coordinated personally · one shipment, one fee · priority in the atelier · code 1512 applied once to the whole set (10% off, until 29 December).",
+    perksLocked: "Add {n} more bridesmaids' bag(s) to unlock the set perks — personal colour coordination, one shipment with one fee, priority in the atelier, and code 1512 once on the whole set.",
+    bridalCodeLocked: "Code 1512 applies to the set once it unlocks (3+ bridesmaids' bags).",
+    mailOrderType: "Order type",
+    mailItems: "Pieces",
+    mailServiceType: "Service type",
+    mailDressDesc: "Dress description",
+    mailOccasion: "Occasion & date",
     fGovL: "Governorate (Egypt)",
     sumPrice: "Price", sumDiscount: "Discount", sumAfter: "After discount", sumSaved: "You saved",
     sumShip: "Shipping", sumTotal: "Total", shipTBD: "Confirmed with your order",
@@ -1860,6 +2236,28 @@ var I18N = {
     newsDone: "Thank you \uD83E\uDD22 Your email app is opening to confirm your subscription \u2014 just press Send there.",
     newsMissing: "Please enter your email address so we can add you to the list.",
     footMotto: "A More Elegant Tomorrow",
+    revKicker: "From Our Clients", revTitle: "Words From Our Clients",
+    revEmpty: "Be one of our very first clients — once your piece reaches you, we would love to share your words right here.",
+    faqKicker: "Good to Know", faqTitle: "Questions, Answered",
+    faq1q: "How do I order?",
+    faq1a: "Two easy ways: tap any WhatsApp button and send the ready-written message, or fill in the order form and it lands straight in our inbox. Either way, we reply to confirm your order before we begin.",
+    faq2q: "How long does my bag take?",
+    faq2a: "Every bag is handmade to order, bead by bead — each piece takes 1–2 days of handwork. Once she is ready she travels to you, and delivery time is confirmed with your order.",
+    faq3q: "How can I pay?",
+    faq3a: "By Visa, or cash on delivery — whichever suits you. Choose your way in the order form, or simply tell us on WhatsApp.",
+    faq4q: "Where do you deliver — and what does shipping cost?",
+    faq4a: "Across all of Egypt, one fee per order however many pieces it holds: Alexandria EGP 50 · Cairo & Giza EGP 85 · Delta & Canal EGP 95 · Upper Egypt EGP 110 · far Upper Egypt & remote areas EGP 130. We also deliver across the Arab world — your country's fee is confirmed with your order, before you pay anything.",
+    faq5q: "How does the discount code 1512 work?",
+    faq5a: "Code 1512 takes 10% off your first order, until 29 December 2026. Type it into the order form, or mention it on WhatsApp, and the discount is applied when we confirm your order.",
+    faq6q: "Can I order my dream bag in my own colours?",
+    faq6a: "Yes — that is our Custom Order. Send us a photo of the bag you dream of on WhatsApp, choose your colours and your exact size, and we handcraft her for you: one piece, made only for you.",
+    faq7q: "How does the dress service work?",
+    faq7a: "In five steps: 1) Send us clear photos of your dress on WhatsApp — plus a photo of the look you want, if you have one. 2) We agree the design with you and send your personal quote. 3) You send us the dress. 4) We embroider and restyle her by hand. 5) Your dress travels back to you, ready for your night. The dress pickup fee and the return shipping are separate, and both are confirmed with your order.",
+    shareLine: "share her", shareWa: "Share on WhatsApp", shareBtn: "Share This Piece",
+    shareText: "Look at this piece from Lace & Grace 🦢 — ",
+    shareCopied: "Link copied — send her to someone who would love her ✓",
+    waFloatLabel: "Chat with us on WhatsApp",
+    waFloatMsg: "Hello Lace & Grace 🦢 I have a question about your bags.",
     langBtn: "العربية"
   },
   ar: {
@@ -1892,10 +2290,10 @@ var I18N = {
     s3t: "بنصنع ونوصّل", s3p: "بنأكد طلبك، ونصنع قطعتك يدوياً، ونوصلها لباب بيتك.",
     ordKicker: "اطلبي دلوقتي", ordTitle: "خلاص بقت قريبة منك",
     ordSub: "بابين منفصلين — اختاري اللي يريّحك. الواتساب بيفتح فوراً وقطعتك مكتوبة في الرسالة؛ والفورم بيروح لإيميلنا مباشرة.",
-    waTitle: "اطلبي عبر واتساب", waSub: "من غير فورم ولا انتظار. اختاري قطعتك، دوسي الزرار، وهيفتح واتساب برسالة طلبك جاهزة للإرسال.",
+    waTitle: "اطلبي عبر واتساب", waSub: "من غير فورم ولا انتظار. ركّبي طلبك فوق، دوسي الزرار، وهيفتح واتساب وكل قطعة وعددها مكتوبين في الرسالة جاهزين.",
     waPick: "اختاري قطعتك", waBtn: "اطلبي عبر واتساب",
     waSoon: "طلب الواتساب هيتفعّل قريب جداً — لحد ساعتها، فورم الطلب بيوصلنا فوراً.",
-    formTitle: "فورم الطلب", formSub: "املأي بياناتك مرة واحدة — طلبك بيتبعت لإيميلنا وبنرد عليكي للتأكيد.",
+    formTitle: "فورم الطلب", formSub: "ضيفي بياناتك — والطلب اللي ركّبتيه فوق بيتبعت لإيميلنا بكل قطعة وعددها، وبنرد عليكي للتأكيد.",
     fProductL: "القطعة", fSizeL: "مقاس (جراند روبي)", fNameL: "الاسم بالكامل", fPhoneL: "رقم الموبايل / واتساب",
     fCountryL: "الدولة", fAddressL: "المحافظة والعنوان بالكامل", fPayL: "طريقة الدفع",
     payCash: "كاش", payCashSub: "عند الاستلام", payVisaSub: "لينك دفع آمن عند التأكيد",
@@ -1964,8 +2362,62 @@ var I18N = {
     inspo6: "ورد أبليك ذهبي — الفستان الأسود", inspo7: "كاب كتف لؤلؤ متدلي",
     inspo8: "شال كتف كريستال", inspo9: "دانتيل ولؤلؤ على الكتف", inspo10: "سلاسل لؤلؤ وكريستال متدلية",
     dressWaBtn: "ابعتي صور فستانك على واتساب", dressFormBtn: "ابدئي بالفورم",
-    waMsgDress: "أهلاً Lace & Grace 🦢\nعايزة تطريز / تجديد فستان. هبعتلك صور فستاني ومناسبتي وتاريخها — وصورة للشكل اللي عايزاه لو معايا.",
+    waMsgDress: "أهلاً Lace & Grace 🦢\nعايزة تطريز / تجديد فستان. هرسل صورة فستاني — وصورة للشكل اللي عايزاه لو معايا — هنا في المحادثة دي، مع مناسبتي وتاريخها.",
     dressSummary: "تطريز الفساتين وتجديدها بيتحسب سعره بعد ما نشوف فستانك والتصميم اللي تختاريه — وبيتفق عليه معاكي قبل ما أي شغل يبدأ.",
+    builderTitle: "ركّبي طلبك",
+    builderSub: "اختاري نوع الطلب الأول، وبعدين ضيفي كل قطعة عايزاها — أي موديلات، أي ألوان، أي كميات. ملخص واحد، ورسوم شحن واحدة على الطلب كله.",
+    orderTypeL: "نوع الطلب",
+    typeRegular: "طلب عادي", typeRegularSub: "شنطة واحدة، أو شنطتين مختلفتين، أو ٣ من نفس الشنطة — أي تشكيلة.",
+    typeBridal: "طقم عروسة ووصيفات", typeBridalSub: "شنطة العروسة + شنط الوصيفات، من أي موديل من الـ١٦.",
+    typeDress: "خدمة فساتين", typeDressSub: "تطريز أو تجديد وإعادة تصميم لفستان مناسبات.",
+    addItem: "أضيفي قطعة تانية",
+    itemModelL: "الموديل", itemColorL: "اللون", itemQtyL: "العدد", itemRoleL: "لـ",
+    itemSizeL: "المقاس", sizeGrand: "الكبير — Grand", sizePetite: "الصغير — Petite",
+    roleBride: "شنطة العروسة", roleBridesmaid: "شنط الوصيفات",
+    removeItem: "احذفي",
+    asShownColour: "كما في الصورة",
+    sumSubtotal: "الإجمالي قبل الخصم",
+    quotedShort: "بعرض سعر",
+    customItemNote: "القطع الخاصة بيتحسب سعرها بعد ما نشوف صورتك والمقاس اللي اخترتيه — اكتبي المقاس اللي عايزاه في الملحوظات.",
+    dressServiceL: "نوع الخدمة",
+    dressSvcEmb: "تطريز باللؤلؤ والكريستال", dressSvcRestyle: "تعديل وإعادة تصميم",
+    dressDescL: "اوصفي فستانك",
+    dressDescPh: "اللون والقماش والشكل اللي بتحلمي بيه لمناسبتك — وابعتي صورته على واتساب أو لما نرد عليكي.",
+    dressOccasionL: "المناسبة وتاريخها (اختياري)",
+    dressQuoteNote: "سعر الخدمة نفسها بيُحدد بعرض سعر شخصي بعد ما نشوف صورة فستانك — مش سعر ثابت أبداً. رسوم الاستلام وشحن الإرجاع اللي تحت منفصلين ومعروفين من دلوقتي.",
+    dressTechsL: "إيه اللي نضيفه لفستانك؟ اختاري أي عدد — أو الكل",
+    dtech1: "تطريز باللؤلؤ والكريستال", dtech2: "حزام خصر مطرز",
+    dtech3: "إضافات أكمام وأكتاف مطرزة", dtech4: "دانتيل",
+    dtech5: "موتيفات أبليك", dtech6: "ورد ثلاثي الأبعاد",
+    dtech7: "شال ودرابيه مطرز على الكتف", dtech8: "سلاسل وشراشيب كريستال",
+    dressPhotoL: "صورة فستانك",
+    dressInspoL: "الشكل اللي عايزاه — صورة الموديل",
+    uploadBtn: "اختاري صورة",
+    dressSuggestL: "معنديش موديل في بالي — اقترحوا لي تصميم",
+    dressSuggestNote: "تمام — ابعتي لنا صورة فستانك على واتساب، وهنبعت لك صور تصميمين مقترحين معمولين على فستانك نفسه، عشان تختاري منهم اللي يعجبك.",
+    dressPhotoNote: "ملحوظة صريحة: الصور مش بتترفق مع إيميل الموقع ده. بعد ما تبعتي طلبك هنا، ابعتي الصورتين على واتساب — هناك بنشوف فستانك والشكل اللي عايزاه:",
+    dressPhotosWaBtn: "ابعتي الصور على واتساب",
+    sumTechs: "الإضافات المختارة",
+    sumSuggest: "اقتراح تصميمات", sumSuggestVal: "أيوه — تصميمين على فستاني، من فضلك",
+    mailTechs: "الإضافات المختارة",
+    mailSuggest: "اقتراح تصميمات: أيوه — اقترحوا تصميمين على فستاني",
+    mailPhotos: "الصور: هبعت صورة فستاني وصورة الموديل على واتساب",
+    waPhotos: "الصور: هرسل صورة فستاني وصورة الموديل هنا في المحادثة",
+    dressServicePrice: "خدمة التطريز / التجديد",
+    quotedAfterPhoto: "يُحدد بعرض سعر بعد صورة الفستان",
+    dressPickupFee: "رسوم استلام الفستان",
+    dressReturnShip: "شحن إرجاع الفستان إليكِ",
+    feesTotal: "إجمالي الرسوم (استلام + إرجاع)",
+    pickupTBD: "تُأكَّد عند التأكيد",
+    perksActiveT: "مزايا طقم العروسة مفعّلة",
+    perksActiveP: "تنسيق ألوان شخصي · شحنة واحدة برسوم واحدة · أولوية تنفيذ في الأتيليه · كود 1512 مرة واحدة على الطقم كله (خصم ١٠٪، لحد ٢٩ ديسمبر).",
+    perksLocked: "ضيفي {n} شنطة وصيفات كمان عشان تفتحي مزايا الطقم — تنسيق ألوان شخصي، شحنة واحدة برسوم واحدة، أولوية تنفيذ، وكود 1512 مرة واحدة على الطقم كله.",
+    bridalCodeLocked: "كود 1512 بيُطبق على الطقم أول ما يتفعّل (٣ شنط وصيفات أو أكتر).",
+    mailOrderType: "نوع الطلب",
+    mailItems: "القطع",
+    mailServiceType: "نوع الخدمة",
+    mailDressDesc: "وصف الفستان",
+    mailOccasion: "المناسبة وتاريخها",
     fGovL: "المحافظة (داخل مصر)",
     sumPrice: "السعر", sumDiscount: "الخصم", sumAfter: "بعد الخصم", sumSaved: "وفّرتي",
     sumShip: "الشحن", sumTotal: "الإجمالي", shipTBD: "بيتأكد مع طلبك",
@@ -2000,6 +2452,28 @@ var I18N = {
     newsDone: "شكراً \uD83E\uDD22 تطبيق الإيميل بيفتح دلوقتي لتأكيد اشتراكك \u2014 دوسي إرسال هناك وبس.",
     newsMissing: "من فضلك اكتبي إيميلك عشان نضيفك للقايمة.",
     footMotto: "غدٍ أكثر أناقة",
+    revKicker: "من عميلاتنا", revTitle: "آراء عميلاتنا",
+    revEmpty: "كوني من أوائل عميلاتنا — أول ما توصلك قطعتك، هنحب نشارك رأيك هنا.",
+    faqKicker: "كل اللي عايزة تعرفيه", faqTitle: "الأسئلة الشائعة",
+    faq1q: "إزاي أطلب؟",
+    faq1a: "بطريقتين سهلين: دوسي أي زرار واتساب وابعتيلنا الرسالة الجاهزة، أو املأي فورم الطلب ويوصلنا على الإيميل على طول. وفي الحالتين بنرد عليكي ونأكد طلبك قبل ما نبدأ الشغل.",
+    faq2q: "شنطتي بتاخد وقت قد إيه؟",
+    faq2a: "كل شنطة هاند ميد بتتعمل بالطلب، خرزة خرزة — وكل قطعة بتاخد من يوم ليومين شغل يدوي. وبعد ما تجهز بتسافر لك، ومدة التوصيل بتتأكد مع طلبك.",
+    faq3q: "إيه طرق الدفع؟",
+    faq3a: "بالفيزا، أو كاش عند الاستلام — اللي يريّحك. اختاري طريقتك في فورم الطلب، أو قوليلنا على واتساب.",
+    faq4q: "بتوصّلوا لفين؟ والشحن بكام؟",
+    faq4a: "لكل مصر، برسوم واحدة على الطلب كله مهما كان عدد قطعه: الإسكندرية ٥٠ جنيه · القاهرة والجيزة ٨٥ · الدلتا والقناة ٩٥ · الصعيد ١١٠ · الصعيد البعيد والمناطق النائية ١٣٠. وبنوصّل كمان لكل الوطن العربي — ورسوم دولتك بتتأكد مع طلبك، قبل ما تدفعي أي حاجة.",
+    faq5q: "كود الخصم 1512 بيشتغل إزاي؟",
+    faq5a: "كود 1512 بيديكي خصم ١٠٪ على أول طلب ليكي، لحد ٢٩ ديسمبر ٢٠٢٦. اكتبيه في فورم الطلب أو قوليه على واتساب، والخصم بيُطبق لما نأكد طلبك.",
+    faq6q: "ينفع أطلب شنطة أحلامي بألواني؟",
+    faq6a: "أيوه — ده هو الطلب الخاص عندنا. ابعتيلنا صورة الشنطة اللي بتحلمي بيها على واتساب، واختاري ألوانك ومقاسك بالظبط، وهننفّذها لك يدوياً: قطعة واحدة، معمولة ليكي انتي بس.",
+    faq7q: "خدمة الفساتين بتشتغل إزاي؟",
+    faq7a: "في خمس خطوات: ١) ابعتيلنا صور واضحة لفستانك على واتساب — وصورة للشكل اللي عايزاه لو معاكي. ٢) نتفق معاكي على التصميم ونبعتلك عرض السعر الخاص بيكي. ٣) تبعتي لنا الفستان. ٤) بنطرّزه ونجدّده يدوياً. ٥) الفستان يرجع لك جاهز لمناسبتك. رسوم استلام الفستان وشحن الإرجاع منفصلين، وبيتأكدوا مع طلبك.",
+    shareLine: "شاركيها", shareWa: "شاركي على واتساب", shareBtn: "شاركي القطعة",
+    shareText: "بصي على القطعة دي من Lace & Grace 🦢 — ",
+    shareCopied: "اتنسخ اللينك — ابعتيها لحد هيحبها ✓",
+    waFloatLabel: "كلمينا على واتساب",
+    waFloatMsg: "أهلاً Lace & Grace 🦢 عندي استفسار عن شنطكم.",
     langBtn: "English"
   }
 };
@@ -2092,7 +2566,7 @@ function summaryHTML(p, code, govId, intl) {
 
 /* ---------- governorates & shipping table ---------- */
 function fillGovSelects() {
-  ["waGov", "fGov"].forEach(function (id) {
+  ["oGov"].forEach(function (id) {
     var sel = byId(id);
     if (!sel) return;
     var cur = sel.value;
@@ -2129,7 +2603,271 @@ function renderShipping() {
   });
 }
 
-/* ---------- order panels: live summaries + WhatsApp breakdown ---------- */
+/* ============================================================
+   UNIFIED ORDER BUILDER — one order type, one dynamic list of
+   pieces, one live summary. Both doors (WhatsApp button and the
+   email form) build their message from this same state.
+   ============================================================ */
+var orderType = "regular"; /* regular | bridal | dress */
+var orderItems = [];
+var itemUid = 0;
+
+function newItem(productId, role) {
+  itemUid += 1;
+  return { uid: itemUid, productId: productId || "baguette", colorIndex: 0, qty: 1, role: role || "bride", size: "Grand — Large" };
+}
+function bagProducts() {
+  /* All 16 collection models + the custom-order door. The bridal-set
+     and dress-service pseudo-products are order TYPES now, not items. */
+  var out = [];
+  PRODUCTS.forEach(function (p) { if (!p.bridalSet && !p.dressService) out.push(p); });
+  return out;
+}
+function itemProduct(item) { return productById(item.productId); }
+function itemColors(item) { return PRODUCT_COLORS[item.productId] || []; }
+function itemColorName(item) {
+  var list = itemColors(item);
+  if (!list.length) return t("asShownColour");
+  var c = list[Math.min(item.colorIndex, list.length - 1)];
+  return c[lang === "ar" ? 1 : 0];
+}
+function bridesmaidQty() {
+  var n = 0;
+  orderItems.forEach(function (it) { if (it.role === "bridesmaid") n += it.qty; });
+  return n;
+}
+function perksActive() { return orderType === "bridal" && bridesmaidQty() >= 3; }
+function orderCode() { var el = byId("oCode"); return el ? el.value : ""; }
+function orderGov() { var el = byId("oGov"); return el ? govById(el.value) : null; }
+function isIntlOrder() {
+  var c = byId("fCountry");
+  return !!(c && c.value && c.value !== "Egypt");
+}
+function computeTotals() {
+  var subtotal = 0, hasQuoted = false;
+  orderItems.forEach(function (it) {
+    var n = priceNumber(itemProduct(it));
+    if (n === null) hasQuoted = true; else subtotal += n * it.qty;
+  });
+  var codeOk = discountValid(orderCode());
+  var discApplies = codeOk && (orderType === "regular" || perksActive());
+  var discount = discApplies ? Math.round(subtotal * CONFIG.DISCOUNT_PERCENT / 100) : 0;
+  var g = orderGov();
+  var ship = (!isIntlOrder() && g) ? g.fee : 0;
+  return { subtotal: subtotal, discount: discount, ship: ship, total: subtotal - discount + ship, hasQuoted: hasQuoted, codeOk: codeOk, discApplies: discApplies };
+}
+
+function renderItems() {
+  var list = byId("itemsList");
+  if (!list) return;
+  list.innerHTML = "";
+  var prods = bagProducts();
+  orderItems.forEach(function (item) {
+    var p = itemProduct(item);
+    var row = document.createElement("div");
+    row.className = "item-row";
+    var h = '<div class="item-row-grid">';
+    if (orderType === "bridal") {
+      h += '<div><label>' + t("itemRoleL") + '</label><select class="it-role">' +
+        '<option value="bride"' + (item.role === "bride" ? " selected" : "") + '>' + t("roleBride") + '</option>' +
+        '<option value="bridesmaid"' + (item.role === "bridesmaid" ? " selected" : "") + '>' + t("roleBridesmaid") + '</option></select></div>';
+    }
+    h += '<div><label>' + t("itemModelL") + '</label><select class="it-model">';
+    prods.forEach(function (pr) {
+      h += '<option value="' + pr.id + '"' + (pr.id === item.productId ? " selected" : "") + '>' + pr.name + '</option>';
+    });
+    h += '</select></div>';
+    var cols = itemColors(item);
+    h += '<div><label>' + t("itemColorL") + '</label><select class="it-color">';
+    if (!cols.length) h += '<option value="0">' + t("asShownColour") + '</option>';
+    cols.forEach(function (c, ci) {
+      h += '<option value="' + ci + '"' + (ci === item.colorIndex ? " selected" : "") + '>' + c[lang === "ar" ? 1 : 0] + '</option>';
+    });
+    h += '</select></div>';
+    if (p.sizes) {
+      h += '<div><label>' + t("itemSizeL") + '</label><select class="it-size">' +
+        '<option value="Grand — Large"' + (item.size === "Grand — Large" ? " selected" : "") + '>' + t("sizeGrand") + '</option>' +
+        '<option value="Petite — Small"' + (item.size === "Petite — Small" ? " selected" : "") + '>' + t("sizePetite") + '</option></select></div>';
+    }
+    h += '</div>';
+    var n = priceNumber(p);
+    var lineTxt = n === null ? t("quotedShort") : fmtMoney(n * item.qty);
+    h += '<div class="item-foot"><span class="qty-wrap"><span class="qty-label">' + t("itemQtyL") + '</span>' +
+      '<button type="button" class="qty-btn it-minus" aria-label="−">−</button>' +
+      '<span class="qty-box" aria-live="polite">' + item.qty + '</span>' +
+      '<button type="button" class="qty-btn it-plus" aria-label="+">+</button></span>' +
+      '<button type="button" class="remove-btn it-remove"' + (orderItems.length <= 1 ? " disabled" : "") + '>' + t("removeItem") + '</button>' +
+      '<span class="line-total">' + lineTxt + '</span></div>';
+    row.innerHTML = h;
+    row.querySelector(".it-model").addEventListener("change", function () {
+      item.productId = this.value; item.colorIndex = 0; refreshBuilder();
+    });
+    var cSel = row.querySelector(".it-color");
+    if (cSel) cSel.addEventListener("change", function () { item.colorIndex = parseInt(this.value, 10) || 0; refreshBuilder(); });
+    var rSel = row.querySelector(".it-role");
+    if (rSel) rSel.addEventListener("change", function () { item.role = this.value; refreshBuilder(); });
+    var sSel = row.querySelector(".it-size");
+    if (sSel) sSel.addEventListener("change", function () { item.size = this.value; refreshBuilder(); });
+    row.querySelector(".it-minus").addEventListener("click", function () { if (item.qty > 1) { item.qty -= 1; refreshBuilder(); } });
+    row.querySelector(".it-plus").addEventListener("click", function () { if (item.qty < 20) { item.qty += 1; refreshBuilder(); } });
+    row.querySelector(".it-remove").addEventListener("click", function () {
+      orderItems = orderItems.filter(function (x) { return x.uid !== item.uid; });
+      if (!orderItems.length) orderItems.push(newItem("baguette", orderType === "bridal" ? "bridesmaid" : "bride"));
+      refreshBuilder();
+    });
+    list.appendChild(row);
+  });
+}
+
+function renderSummary() {
+  var box = byId("oSummary");
+  if (!box) return;
+  var g = orderGov();
+  var h = "";
+  if (orderType === "dress") {
+    h += '<div class="sum-row"><span>' + t("dressServicePrice") + '</span><b>' + t("quotedAfterPhoto") + '</b></div>';
+    var techs = selectedTechs();
+    if (techs.length) {
+      h += '<div class="sum-row"><span>' + t("sumTechs") + ' · ' + techs.map(function (x) { return x[lang]; }).join(' · ') + '</span></div>';
+    }
+    var sug = byId("dressSuggest");
+    if (sug && sug.checked) {
+      h += '<div class="sum-row"><span>' + t("sumSuggest") + '</span><b>' + t("sumSuggestVal") + '</b></div>';
+    }
+    var pickup = CONFIG.DRESS_PICKUP_FEE;
+    var pickupIsNum = (typeof pickup === "number" && !isNaN(pickup));
+    h += '<div class="sum-row"><span>' + t("dressPickupFee") + '</span><b>' + (pickupIsNum ? fmtMoney(pickup) : t("pickupTBD")) + '</b></div>';
+    var ret = (!isIntlOrder() && g) ? g.fee : null;
+    h += '<div class="sum-row"><span>' + t("dressReturnShip") + (ret !== null ? ' · ' + g[lang] : '') + '</span><b>' + (ret !== null ? fmtMoney(ret) : t("shipTBD")) + '</b></div>';
+    if (pickupIsNum && ret !== null) {
+      h += '<div class="sum-row total"><span>' + t("feesTotal") + '</span><b>' + fmtMoney(pickup + ret) + '</b></div>';
+    }
+    box.innerHTML = h;
+    return;
+  }
+  orderItems.forEach(function (item) {
+    var p = itemProduct(item);
+    var n = priceNumber(p);
+    var label = p.name + ' — ' + itemColorName(item);
+    if (p.sizes) label += ' · ' + (item.size === "Petite — Small" ? t("sizePetite") : t("sizeGrand"));
+    if (orderType === "bridal") label = (item.role === "bride" ? t("roleBride") : t("roleBridesmaid")) + ' · ' + label;
+    label += ' × ' + item.qty;
+    h += '<div class="sum-row"><span>' + label + '</span><b>' + (n === null ? t("quotedShort") : fmtMoney(n * item.qty)) + '</b></div>';
+  });
+  var tt = computeTotals();
+  h += '<div class="sum-row"><span>' + t("sumSubtotal") + '</span><b>' + fmtMoney(tt.subtotal) + '</b></div>';
+  if (tt.discApplies && tt.discount) {
+    h += '<div class="sum-row"><span>' + t("sumDiscount") + ' · ' + CONFIG.DISCOUNT_CODE + ' (−' + CONFIG.DISCOUNT_PERCENT + '%)</span><b>−' + fmtMoney(tt.discount) + '</b></div>';
+    h += '<div class="sum-row"><span>' + t("sumAfter") + '</span><b>' + fmtMoney(tt.subtotal - tt.discount) + '</b></div>';
+    h += '<div class="sum-row saved"><span>' + t("sumSaved") + '</span><b>' + fmtMoney(tt.discount) + '</b></div>';
+  } else if (orderType === "bridal" && tt.codeOk && !perksActive()) {
+    h += '<div class="sum-row"><span>' + t("bridalCodeLocked") + '</span></div>';
+  }
+  if (tt.hasQuoted) h += '<div class="sum-row"><span>' + t("customItemNote") + '</span></div>';
+  if (isIntlOrder()) {
+    h += '<div class="sum-row"><span>' + t("sumShip") + '</span><b>' + t("shipTBD") + '</b></div>';
+  } else if (g) {
+    h += '<div class="sum-row"><span>' + t("sumShip") + ' · ' + g[lang] + '</span><b>' + fmtMoney(g.fee) + '</b></div>';
+  }
+  h += '<div class="sum-row total"><span>' + t("sumTotal") + '</span><b>' + fmtMoney(tt.total) + '</b></div>';
+  box.innerHTML = h;
+}
+
+function renderPerks() {
+  var box = byId("bridalPerks");
+  if (!box) return;
+  if (orderType !== "bridal") { box.style.display = "none"; return; }
+  box.style.display = "block";
+  if (perksActive()) {
+    box.innerHTML = '<b>' + t("perksActiveT") + ' ✓</b><br />' + t("perksActiveP");
+  } else {
+    var need = 3 - bridesmaidQty();
+    box.innerHTML = t("perksLocked").replace("{n}", String(need));
+  }
+}
+
+/* Plain-text version of the whole order — travels inside the WhatsApp
+   message and the order email, always in EGP so the atelier reads
+   exact numbers, with every piece × its quantity. */
+function orderBreakdownText(channel) {
+  var lines = [];
+  lines.push(t("mailOrderType") + ": " + t(orderType === "bridal" ? "typeBridal" : orderType === "dress" ? "typeDress" : "typeRegular"));
+  if (orderType === "dress") {
+    var techs = selectedTechs();
+    if (techs.length) lines.push(t("mailTechs") + ": " + techs.map(function (x) { return x.en; }).join(", "));
+    var desc = byId("dressDesc").value.trim();
+    if (desc) lines.push(t("mailDressDesc") + ": " + desc);
+    var occ = byId("dressOccasion").value.trim();
+    if (occ) lines.push(t("mailOccasion") + ": " + occ);
+    var sug2 = byId("dressSuggest");
+    if (sug2 && sug2.checked) lines.push(t("mailSuggest"));
+    lines.push(channel === "wa" ? t("waPhotos") : t("mailPhotos"));
+    lines.push("Service price: quoted after the dress photo");
+    var pickup = CONFIG.DRESS_PICKUP_FEE;
+    lines.push("Dress pickup fee: " + ((typeof pickup === "number" && !isNaN(pickup)) ? egpText(pickup) : "to be confirmed"));
+    var g = orderGov();
+    if (g && !isIntlOrder()) {
+      lines.push("Return shipping (" + g.en + "): " + egpText(g.fee));
+      if (typeof pickup === "number" && !isNaN(pickup)) lines.push("Fees total (pickup + return): " + egpText(pickup + g.fee));
+    } else {
+      lines.push("Return shipping: confirmed with the order");
+    }
+    return lines.join("\n");
+  }
+  lines.push(t("mailItems") + ":");
+  orderItems.forEach(function (item, i) {
+    var p = itemProduct(item);
+    var n = priceNumber(p);
+    var l = (i + 1) + ". " + p.name + " — Colour: " + (function () {
+      var list = itemColors(item);
+      return list.length ? list[Math.min(item.colorIndex, list.length - 1)][0] : "As photographed";
+    })();
+    if (p.sizes) l += " — Size: " + item.size;
+    if (orderType === "bridal") l += item.role === "bride" ? " [Bride's bag]" : " [Bridesmaids' bags]";
+    l += " × " + item.qty;
+    l += n === null ? " — quoted after photo/size" : " — " + egpText(n * item.qty);
+    lines.push(l);
+  });
+  var tt = computeTotals();
+  lines.push("Subtotal: " + egpText(tt.subtotal));
+  if (tt.discApplies && tt.discount) {
+    lines.push("Discount (code " + String(orderCode()).trim().toUpperCase() + ", -" + CONFIG.DISCOUNT_PERCENT + "%): -" + egpText(tt.discount));
+    lines.push("After discount: " + egpText(tt.subtotal - tt.discount));
+    lines.push("You saved: " + egpText(tt.discount));
+  }
+  var g2 = orderGov();
+  if (isIntlOrder() || !g2) lines.push("Shipping: confirmed with the order");
+  else lines.push("Shipping (" + g2.en + "): " + egpText(g2.fee));
+  lines.push("Total: " + egpText(tt.total));
+  if (orderType === "bridal") lines.push("Bridal set perks active: " + (perksActive() ? "yes (3+ bridesmaids' bags)" : "no"));
+  return lines.join("\n");
+}
+
+function paintUnifiedWa() {
+  var a = byId("waBtn"), note = byId("waNote");
+  if (!a) return;
+  if (!CONFIG.WHATSAPP_NUMBER) {
+    a.setAttribute("href", "#");
+    a.classList.add("disabled");
+    a.setAttribute("aria-disabled", "true");
+    if (note) note.style.display = "block";
+    return;
+  }
+  a.classList.remove("disabled");
+  a.removeAttribute("aria-disabled");
+  if (note) note.style.display = "none";
+  var greeting = lang === "ar" ? "أهلاً Lace & Grace 🦢\n" : "Hello Lace & Grace 🦢\n";
+  var msg = greeting + orderBreakdownText("wa");
+  a.setAttribute("href", "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg));
+}
+
+function refreshBuilder() {
+  renderItems();
+  renderSummary();
+  renderPerks();
+  paintUnifiedWa();
+  paintCodeHint(byId("oCode"), byId("oCodeHint"));
+}
 function paintCodeHint(input, hint) {
   if (!input || !hint) return;
   var code = input.value.trim();
@@ -2137,40 +2875,17 @@ function paintCodeHint(input, hint) {
   else if (discountValid(code)) { hint.textContent = t("fCodeOk"); hint.classList.add("ok"); }
   else { hint.textContent = t("fCodeBad"); hint.classList.remove("ok"); }
 }
-function refreshWaPanel() {
-  var sel = byId("waProduct");
-  if (!sel) return;
-  var p = productById(sel.value || PRODUCTS[0].id);
-  var code = byId("waCode").value;
-  var gov = byId("waGov").value;
-  paintCodeHint(byId("waCode"), byId("waCodeHint"));
-  var box = byId("waSummary");
-  if (p.custom || p.bridalSet || p.dressService) {
-    box.innerHTML = '<div class="sum-row"><span>' + t(p.bridalSet ? "bridalSummary" : p.dressService ? "dressSummary" : "customSummary") + '</span></div>';
-    box.classList.add("show");
-  } else {
-    var h = summaryHTML(p, code, gov, false);
-    box.innerHTML = h;
-    box.classList.toggle("show", !!h);
-  }
-  paintWaButton(byId("waBtn"), byId("waNote"), p, p.custom ? "" : breakdownText(p, code, gov));
+function setOrderType(type, skipRender) {
+  orderType = type;
+  var radios = document.querySelectorAll('input[name="orderType"]');
+  for (var i = 0; i < radios.length; i++) radios[i].checked = radios[i].value === type;
+  byId("bagBuilder").style.display = type === "dress" ? "none" : "block";
+  byId("dressBuilder").style.display = type === "dress" ? "block" : "none";
+  byId("codeWrap").style.display = type === "dress" ? "none" : "block";
+  if (!skipRender) refreshBuilder();
 }
-function updateFormSummary() {
-  var sel = byId("fProduct");
-  if (!sel) return;
-  var p = productById(sel.value || PRODUCTS[0].id);
-  var intl = byId("fCountry").value && byId("fCountry").value !== "Egypt";
-  byId("govWrap").style.display = intl ? "none" : "block";
-  var box = byId("formSummary");
-  if (p.custom || p.bridalSet || p.dressService) {
-    box.innerHTML = '<div class="sum-row"><span>' + t(p.bridalSet ? "bridalSummary" : p.dressService ? "dressSummary" : "customSummary") + '</span></div>';
-    box.classList.add("show");
-    return;
-  }
-  var h = summaryHTML(p, byId("fCode").value, byId("fGov").value, intl);
-  box.innerHTML = h;
-  box.classList.toggle("show", !!h);
-}
+/* Section doors (Bridal / Custom / Dress) now land on the unified
+   builder with the right order type preselected. */
 function paintCustomWa() {
   var b = byId("customWa");
   if (b) paintWaButton(b, null, productById("custom"));
@@ -2182,6 +2897,9 @@ function paintBridalWa() {
 function paintDressWa() {
   var b = byId("dressWa");
   if (b) paintWaButton(b, null, productById("dress"));
+  /* The photo note's own button, under the dress photo pickers. */
+  var b2 = byId("dressPhotosWa");
+  if (b2) paintWaButton(b2, null, productById("dress"));
 }
 /* Bridal section prices are written once as EGP amounts in data-egp
    attributes and painted here, so the header country picker converts
@@ -2192,6 +2910,130 @@ function renderBridalPrices() {
     var n = parseFloat(els[i].getAttribute("data-egp"));
     if (!isNaN(n)) els[i].textContent = fmtMoney(n);
   }
+}
+
+/* ---------- client reviews — rendered from CONFIG.TESTIMONIALS ----------
+   The array is empty until real client words exist; while empty the
+   section shows its single invitation line and no cards at all. */
+function renderReviews() {
+  var box = byId("reviewsBox");
+  if (!box) return;
+  var list = CONFIG.TESTIMONIALS || [];
+  if (!list.length) {
+    box.innerHTML = '<p class="reviews-empty">' + t("revEmpty") + '</p>';
+    return;
+  }
+  var h = '<div class="reviews-grid">';
+  list.forEach(function (r) {
+    var txt = (r.text && (r.text[lang] || r.text.en)) || "";
+    h += '<div class="review-card"><p class="rq">“' + txt + '”</p>' +
+      '<p class="rn">' + (r.name || "") + '</p>' +
+      (r.piece ? '<p class="rp">' + r.piece + '</p>' : '') + '</div>';
+  });
+  h += '</div>';
+  box.innerHTML = h;
+}
+
+/* ---------- floating WhatsApp button ----------
+   Opens the brand's WhatsApp with a general greeting already written,
+   in the visitor's current language. */
+function paintWaFloat() {
+  var a = byId("waFloat");
+  if (!a) return;
+  a.setAttribute("aria-label", t("waFloatLabel"));
+  if (CONFIG.WHATSAPP_NUMBER) {
+    a.setAttribute("href", "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(t("waFloatMsg")));
+    a.style.display = "";
+  } else {
+    a.style.display = "none";
+  }
+}
+
+/* ---------- per-model share (inside the product modal) ----------
+   Shares the model's name with the site's public address from
+   CONFIG.SITE_URL — never the address of the frame the page is
+   displayed in. WhatsApp share is always offered; the second button
+   uses the Web Share API where the browser has one, and falls back
+   to copying the link. */
+function shareTextFor(p) { return t("shareText") + p.name + "\n" + CONFIG.SITE_URL; }
+function paintShare(p) {
+  var wa = byId("mShareWa");
+  if (wa) wa.setAttribute("href", "https://wa.me/?text=" + encodeURIComponent(shareTextFor(p)));
+  var note = byId("mShareNote");
+  if (note) note.textContent = "";
+}
+function copyShareText(text, note) {
+  function done() { if (note) note.textContent = t("shareCopied"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
+  } else { legacyCopy(text); done(); }
+}
+function legacyCopy(text) {
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  } catch (e) { /* clipboard unavailable — the WhatsApp share still works */ }
+}
+function shareCurrentProduct() {
+  if (!currentProduct) return;
+  var text = shareTextFor(currentProduct);
+  var note = byId("mShareNote");
+  if (navigator.share) {
+    navigator.share({ title: "Lace & Grace — " + currentProduct.name, text: text, url: CONFIG.SITE_URL })
+      .catch(function () { /* dismissed — nothing to do */ });
+  } else {
+    copyShareText(text, note);
+  }
+}
+
+/* ---------- dress service: techniques, photo pickers, suggestions ----------
+   The eight techniques are the atelier section's own list; the client
+   ticks any of them and the choices travel in the order summary, the
+   WhatsApp message and the order email. */
+var DRESS_TECHS = [
+  { en: "Pearl & crystal embroidery", ar: "تطريز باللؤلؤ والكريستال" },
+  { en: "Embroidered waist belt", ar: "حزام خصر مطرز" },
+  { en: "Beaded sleeve & shoulder additions", ar: "إضافات أكمام وأكتاف مطرزة" },
+  { en: "Lace", ar: "دانتيل" },
+  { en: "Appliqué motifs", ar: "موتيفات أبليك" },
+  { en: "3D flowers", ar: "ورد ثلاثي الأبعاد" },
+  { en: "Beaded shoulder shawl & drapes", ar: "شال ودرابيه مطرز على الكتف" },
+  { en: "Crystal chains & fringe", ar: "سلاسل وشراشيب كريستال" }
+];
+function selectedTechs() {
+  var out = [];
+  var boxes = document.querySelectorAll(".dress-tech");
+  for (var i = 0; i < boxes.length; i++) {
+    if (boxes[i].checked) {
+      var idx = parseInt(boxes[i].value, 10) || 0;
+      if (DRESS_TECHS[idx]) out.push(DRESS_TECHS[idx]);
+    }
+  }
+  return out;
+}
+/* Photo pickers only PREVIEW the chosen photo inside the page (an
+   in-memory object URL) — nothing is uploaded, sent or stored by the
+   site; the client sends the photos on WhatsApp, exactly as the note
+   beside the pickers says. */
+var photoURLs = {};
+function wirePhotoPicker(inputId, prevId, nameId) {
+  var input = byId(inputId);
+  if (!input) return;
+  input.addEventListener("change", function () {
+    var prev = byId(prevId), nameEl = byId(nameId);
+    var f = input.files && input.files[0];
+    if (!f) { prev.style.display = "none"; if (nameEl) nameEl.textContent = ""; return; }
+    if (photoURLs[inputId]) URL.revokeObjectURL(photoURLs[inputId]);
+    photoURLs[inputId] = URL.createObjectURL(f);
+    prev.src = photoURLs[inputId];
+    prev.style.display = "block";
+    if (nameEl) nameEl.textContent = f.name;
+  });
 }
 
 /* ---------- colour swatches inside the product modal ---------- */
@@ -2231,6 +3073,48 @@ function renderSwatches(p) {
   });
 }
 
+/* ---------- image dimensions ----------
+   Real pixel sizes of every product photograph, so script-rendered
+   <img> tags carry true width/height attributes (plus async decoding
+   and lazy loading) and the layout never shifts while photos load. */
+var IMG_DIMS = {
+  "a18.jpg": [896, 1060], "a19.jpg": [1200, 1840], "a20.jpg": [944, 1117],
+  "a5.jpg": [896, 1050], "a23.jpg": [1344, 1808], "a24.jpg": [1376, 1824],
+  "a53.png": [1199, 1312], "a54.png": [1167, 1348],
+  "a40.jpg": [896, 1200], "a41.jpg": [1344, 1808],
+  "a34.jpg": [1026, 1024], "a35.jpg": [1616, 1584], "a36.jpg": [1296, 1888],
+  "a44.jpg": [896, 1200],
+  "a42.jpg": [1026, 1024], "a43.jpg": [1376, 1824],
+  "a25.jpg": [896, 1020], "a26.jpg": [896, 1195], "a27.jpg": [1376, 1824],
+  "a30.png": [1122, 1402],
+  "a38.png": [1122, 1402],
+  "a37.jpg": [1086, 1448],
+  "a28.jpg": [1086, 1448],
+  "a29.png": [1082, 1297],
+  "a39.png": [1122, 1402],
+  "a31.png": [1251, 1080],
+  "a32.jpg": [1122, 1203],
+  "a33.png": [1267, 1080],
+  "a21.png": [1153, 1364],
+  "a52.png": [1199, 1312],
+  "a51.png": [1199, 1312],
+  "a50.png": [1199, 1312],
+  "a49.png": [1199, 1312],
+  "a47.png": [1122, 1402],
+  "a48.jpg": [1145, 1374],
+  "a45.png": [1122, 1402],
+  "a46.png": [1199, 1312],
+  "a22.png": [1153, 1364]
+};
+function imgAttrs(src) {
+  var d = IMG_DIMS[src];
+  return ' loading="lazy" decoding="async"' + (d ? ' width="' + d[0] + '" height="' + d[1] + '"' : '');
+}
+function setImgDims(img, src) {
+  var d = IMG_DIMS[src];
+  if (d) { img.setAttribute("width", d[0]); img.setAttribute("height", d[1]); }
+}
+
 /* ---------- rendering ---------- */
 function renderPremium() {
   var box = byId("premiumCards");
@@ -2240,7 +3124,7 @@ function renderPremium() {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "premium-card";
-    b.innerHTML = '<img src="' + p.images[0] + '" alt="' + p.alt + '" loading="lazy" />' +
+    b.innerHTML = '<img src="' + p.images[0] + '" alt="' + p.alt + '"' + imgAttrs(p.images[0]) + ' />' +
       '<span><span class="star">★ Premium</span>' +
       '<h3>' + p.name + '</h3><p>' + p.short[lang] + '</p></span>';
     b.addEventListener("click", function () { openProduct(p.id); });
@@ -2277,7 +3161,7 @@ function renderGrid() {
     card.type = "button";
     card.className = "card";
     card.innerHTML =
-      '<span class="ph"><img src="' + p.images[0] + '" alt="' + p.alt + '" loading="lazy" /></span>' +
+      '<span class="ph"><img src="' + p.images[0] + '" alt="' + p.alt + '"' + imgAttrs(p.images[0]) + ' /></span>' +
       '<span class="body" style="display:block">' +
       '<h3>' + p.name + (p.premium ? ' <span class="star">★</span>' : '') + '</h3>' +
       '<p class="kind">' + p.kind[lang] + '</p>' +
@@ -2331,6 +3215,7 @@ function openProduct(id) {
   var img = byId("mImg");
   img.src = p.images[0];
   img.alt = p.alt;
+  setImgDims(img, p.images[0]);
   var thumbs = byId("mThumbs");
   thumbs.innerHTML = "";
   thumbs.style.display = p.images.length > 1 ? "flex" : "none";
@@ -2339,9 +3224,10 @@ function openProduct(id) {
     b.type = "button";
     b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
     b.setAttribute("aria-label", "Photo " + (i + 1));
-    b.innerHTML = '<img src="' + src + '" alt="" loading="lazy" />';
+    b.innerHTML = '<img src="' + src + '" alt=""' + imgAttrs(src) + ' />';
     b.addEventListener("click", function () {
       img.src = src;
+      setImgDims(img, src);
       var all = thumbs.querySelectorAll("button");
       for (var j = 0; j < all.length; j++) all[j].setAttribute("aria-pressed", "false");
       b.setAttribute("aria-pressed", "true");
@@ -2350,6 +3236,7 @@ function openProduct(id) {
   });
   renderSwatches(p);
   paintWaButton(byId("mWa"), byId("mWaNote"), p);
+  paintShare(p);
   byId("overlay").classList.add("open");
   document.body.style.overflow = "hidden";
 }
@@ -2367,31 +3254,29 @@ function applyLang() {
     var key = nodes[i].getAttribute("data-i18n");
     if (I18N[lang][key]) nodes[i].textContent = I18N[lang][key];
   }
+  var phNodes = document.querySelectorAll("[data-i18n-ph]");
+  for (var j = 0; j < phNodes.length; j++) {
+    var pk = phNodes[j].getAttribute("data-i18n-ph");
+    if (I18N[lang][pk]) phNodes[j].setAttribute("placeholder", I18N[lang][pk]);
+  }
   byId("langToggle").textContent = t("langBtn");
   updateCountryBtn();
   renderCountryMenu();
   renderPremium();
   renderFilters();
   renderGrid();
-  var waSel = byId("waProduct"), fSel = byId("fProduct");
-  var waVal = waSel.value, fVal = fSel.value;
-  fillSelect(waSel, false);
-  fillSelect(fSel, true);
-  if (waVal) waSel.value = waVal;
-  if (fVal) fSel.value = fVal;
   fillCountries();
   fillGovSelects();
   renderShipping();
-  paintWaButton(byId("waBtn"), byId("waNote"), productById(waSel.value || PRODUCTS[0].id));
-  syncSize();
-  updateCodeHint();
-  refreshWaPanel();
-  updateFormSummary();
+  setOrderType(orderType, true);
+  refreshBuilder();
   paintCustomWa();
   paintBridalWa();
   paintDressWa();
   renderBridalPrices();
-  if (currentProduct && byId("overlay").classList.contains("open")) renderSwatches(currentProduct);
+  renderReviews();
+  paintWaFloat();
+  if (currentProduct && byId("overlay").classList.contains("open")) { renderSwatches(currentProduct); paintShare(currentProduct); }
   fitHero();
 }
 
@@ -2411,12 +3296,6 @@ function fitHero() {
   header.classList.toggle("scrolled", isMobile || window.scrollY > 12);
 }
 
-/* ---------- order form -> email ---------- */
-function syncSize() {
-  var p = productById(byId("fProduct").value || "azure");
-  byId("sizeWrap").style.display = p.sizes ? "block" : "none";
-}
-
 /* ---------- discount code (invitation voucher campaign) ---------- */
 function discountValid(code) {
   if (!code) return false;
@@ -2427,28 +3306,11 @@ function discountValid(code) {
     String(today.getDate()).padStart(2, "0");
   return ymd <= CONFIG.DISCOUNT_UNTIL;
 }
-function updateCodeHint() {
-  var input = byId("fCode"), hint = byId("codeHint");
-  if (!input || !hint) return;
-  var code = input.value.trim();
-  if (!code) {
-    hint.textContent = t("fCodeHint");
-    hint.classList.remove("ok");
-  } else if (discountValid(code)) {
-    hint.textContent = t("fCodeOk");
-    hint.classList.add("ok");
-  } else {
-    hint.textContent = t("fCodeBad");
-    hint.classList.remove("ok");
-  }
-}
-
 function init() {
   fitHero();
   window.addEventListener("resize", fitHero);
   window.addEventListener("scroll", fitHero, { passive: true });
-  fillSelect(byId("waProduct"), false);
-  fillSelect(byId("fProduct"), true);
+  if (!orderItems.length) orderItems.push(newItem("baguette", "bride"));
   fillCountries();
   fillGovSelects();
   renderShipping();
@@ -2457,14 +3319,15 @@ function init() {
   renderPremium();
   renderFilters();
   renderGrid();
-  paintWaButton(byId("waBtn"), byId("waNote"), PRODUCTS[0]);
-  syncSize();
-  refreshWaPanel();
-  updateFormSummary();
+  setOrderType("regular", true);
+  refreshBuilder();
   paintCustomWa();
   paintBridalWa();
   paintDressWa();
   renderBridalPrices();
+  renderReviews();
+  paintWaFloat();
+  byId("mShareBtn").addEventListener("click", shareCurrentProduct);
 
   /* Country picker: toggle the flag menu, close on outside tap / Escape */
   byId("countryBtn").addEventListener("click", function (e) {
@@ -2496,13 +3359,30 @@ function init() {
     }
   }
 
-  byId("waProduct").addEventListener("change", refreshWaPanel);
-  byId("waGov").addEventListener("change", refreshWaPanel);
-  byId("waCode").addEventListener("input", refreshWaPanel);
-  byId("fProduct").addEventListener("change", function () { syncSize(); updateFormSummary(); });
-  byId("fGov").addEventListener("change", updateFormSummary);
-  byId("fCountry").addEventListener("change", updateFormSummary);
-  byId("fCode").addEventListener("input", function () { updateCodeHint(); updateFormSummary(); });
+  /* Unified builder wiring: order-type radios, add-piece, shared
+     governorate + code, and the dress fields all refresh the one
+     live summary and the WhatsApp message. */
+  var typeRadios = document.querySelectorAll('input[name="orderType"]');
+  for (var ti = 0; ti < typeRadios.length; ti++) {
+    typeRadios[ti].addEventListener("change", function () { setOrderType(this.value); });
+  }
+  byId("addItemBtn").addEventListener("click", function () {
+    orderItems.push(newItem(orderType === "bridal" ? "pearl" : "baguette", orderType === "bridal" ? "bridesmaid" : "bride"));
+    refreshBuilder();
+  });
+  byId("oGov").addEventListener("change", refreshBuilder);
+  byId("oCode").addEventListener("input", refreshBuilder);
+  var techBoxes = document.querySelectorAll(".dress-tech");
+  for (var tci = 0; tci < techBoxes.length; tci++) techBoxes[tci].addEventListener("change", refreshBuilder);
+  byId("dressSuggest").addEventListener("change", function () {
+    byId("dressSuggestNote").style.display = this.checked ? "block" : "none";
+    refreshBuilder();
+  });
+  wirePhotoPicker("dressPhoto", "dressPhotoPrev", "dressPhotoName");
+  wirePhotoPicker("dressInspo", "dressInspoPrev", "dressInspoName");
+  byId("dressDesc").addEventListener("input", paintUnifiedWa);
+  byId("dressOccasion").addEventListener("input", paintUnifiedWa);
+  byId("fCountry").addEventListener("change", refreshBuilder);
 
   /* Bridal section: the choice pills open each piece's own modal, and
      the form door preselects the Bridal Party Set in the order form. */
@@ -2511,29 +3391,48 @@ function init() {
     picks[pi].addEventListener("click", function () { openProduct(this.getAttribute("data-open")); });
   }
   byId("bridalForm").addEventListener("click", function () {
-    byId("fProduct").value = "bridal";
-    syncSize();
-    updateFormSummary();
+    setOrderType("bridal");
+    /* Seed a starter set: one bride's bag + three bridesmaids' bags,
+       every row free to change model, colour and quantity. */
+    orderItems = [newItem("baguette", "bride")];
+    var bm = newItem("pearl", "bridesmaid"); bm.qty = 3; orderItems.push(bm);
+    refreshBuilder();
     document.getElementById("order").scrollIntoView({ behavior: "smooth" });
-    setTimeout(function () { byId("fName").focus({ preventScroll: true }); }, 600);
+  });
+  /* The bridal WhatsApp door lands on the same builder too. */
+  byId("bridalWa").addEventListener("click", function (e) {
+    e.preventDefault();
+    setOrderType("bridal");
+    orderItems = [newItem("baguette", "bride")];
+    var bm2 = newItem("pearl", "bridesmaid"); bm2.qty = 3; orderItems.push(bm2);
+    refreshBuilder();
+    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
   });
 
   byId("customForm").addEventListener("click", function () {
-    byId("fProduct").value = "custom";
-    syncSize();
-    updateFormSummary();
+    setOrderType("regular");
+    orderItems = [newItem("custom", "bride")];
+    refreshBuilder();
     document.getElementById("order").scrollIntoView({ behavior: "smooth" });
-    setTimeout(function () { byId("fName").focus({ preventScroll: true }); }, 600);
+  });
+  byId("customWa").addEventListener("click", function (e) {
+    e.preventDefault();
+    setOrderType("regular");
+    orderItems = [newItem("custom", "bride")];
+    refreshBuilder();
+    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
   });
 
-  /* Dress section: the form door preselects Dress Embroidery &
-     Restyling in the order form. */
+  /* Dress section: both doors preselect the Dress Service type in
+     the unified builder. */
   byId("dressForm").addEventListener("click", function () {
-    byId("fProduct").value = "dress";
-    syncSize();
-    updateFormSummary();
+    setOrderType("dress");
     document.getElementById("order").scrollIntoView({ behavior: "smooth" });
-    setTimeout(function () { byId("fName").focus({ preventScroll: true }); }, 600);
+  });
+  byId("dressWa").addEventListener("click", function (e) {
+    e.preventDefault();
+    setOrderType("dress");
+    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
   });
 
   byId("langToggle").addEventListener("click", function () {
@@ -2547,10 +3446,16 @@ function init() {
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeProduct(); });
 
   byId("mForm").addEventListener("click", function () {
-    if (currentProduct) byId("fProduct").value = currentProduct.id;
-    if (selectedColor && !byId("fNotes").value) byId("fNotes").value = "Colour: " + selectedColor;
-    syncSize();
-    updateFormSummary();
+    if (currentProduct) {
+      setOrderType("regular");
+      var mit = newItem(currentProduct.id, "bride");
+      if (selectedColor) {
+        var cols = PRODUCT_COLORS[currentProduct.id] || [];
+        for (var ci = 0; ci < cols.length; ci++) if (cols[ci][0] === selectedColor) mit.colorIndex = ci;
+      }
+      orderItems = [mit];
+      refreshBuilder();
+    }
     closeProduct();
     document.getElementById("order").scrollIntoView({ behavior: "smooth" });
     setTimeout(function () { byId("fName").focus({ preventScroll: true }); }, 600);
@@ -2567,36 +3472,30 @@ function init() {
       done.textContent = t("formMissing");
       return;
     }
-    var p = productById(byId("fProduct").value);
     var pay = document.querySelector('input[name="pay"]:checked').value;
     var L = t("mailLabels");
-    var lines = [
-      L[0] + ": " + p.name + " (" + p.kind.en + ")"
-    ];
-    if (p.sizes) lines.push(L[1] + ": " + byId("fSize").value);
+    var lines = [];
+    /* The whole unified order — type, every piece × quantity, dress
+       details where relevant, and the full money breakdown. */
+    orderBreakdownText().split("\n").forEach(function (l) { lines.push(l); });
+    lines.push("—");
     lines.push(L[2] + ": " + name);
     lines.push(L[3] + ": " + phone);
     lines.push(L[4] + ": " + byId("fCountry").value);
+    var gov = orderGov();
+    if (gov && byId("fCountry").value === "Egypt") lines.push(t("fGovL") + ": " + gov.en);
     lines.push(L[5] + ": " + address);
     lines.push(L[6] + ": " + pay);
-    var code = byId("fCode").value.trim();
-    if (code) {
+    var code = orderCode().trim();
+    if (code && orderType !== "dress") {
       lines.push(L[8] + ": " + code.toUpperCase());
       if (discountValid(code)) lines.push("→ Campaign code valid: " + CONFIG.DISCOUNT_PERCENT + "% off first order");
     }
     var notes = byId("fNotes").value.trim();
     if (notes) lines.push(L[7] + ": " + notes);
-    var isEgypt = byId("fCountry").value === "Egypt";
-    var gov = isEgypt ? govById(byId("fGov").value) : null;
-    if (gov) lines.push(t("fGovL") + ": " + gov.en);
-    var bd = breakdownText(p, code, gov ? gov.id : null);
-    if (bd) {
-      lines.push("—");
-      bd.split("\n").forEach(function (l) { lines.push(l); });
-      if (!isEgypt) lines.push("Shipping: confirmed with the order (outside Egypt)");
-    }
+    var subjectPiece = orderType === "dress" ? t("typeDress") : orderType === "bridal" ? t("typeBridal") : (orderItems.length ? itemProduct(orderItems[0]).name : "");
     var href = "mailto:" + CONFIG.ORDER_EMAIL +
-      "?subject=" + encodeURIComponent(t("mailSubject") + p.name + " — " + name) +
+      "?subject=" + encodeURIComponent(t("mailSubject") + subjectPiece + " — " + name) +
       "&body=" + encodeURIComponent(lines.join("\n"));
     window.location.href = href;
     done.style.display = "block";
