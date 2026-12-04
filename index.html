@@ -1283,7 +1283,7 @@
             </details>
             <details class="faq-item">
               <summary data-i18n="faq4q">Where do you deliver — and what does shipping cost?</summary>
-              <div class="faq-a"><p data-i18n="faq4a">Across all of Egypt, one fee per order however many pieces it holds: Alexandria EGP 50 · Cairo &amp; Giza EGP 85 · Delta &amp; Canal EGP 95 · Upper Egypt EGP 110 · far Upper Egypt &amp; remote areas EGP 130. We also deliver across the Arab world — your country's fee is confirmed with your order, before you pay anything.</p></div>
+              <div class="faq-a"><p data-i18n="faq4a">Across all of Egypt, one fee per order however many pieces it holds: Alexandria EGP 50 · Cairo &amp; Giza EGP 110 · Delta &amp; Canal EGP 125 · Upper Egypt EGP 150 · far Upper Egypt &amp; remote areas EGP 180. We also deliver across the Arab world — your country's fee is confirmed with your order, before you pay anything.</p></div>
             </details>
             <details class="faq-item">
               <summary data-i18n="faq5q">How does the discount code 1512 work?</summary>
@@ -1890,8 +1890,8 @@ var PRODUCT_COLORS = {
    SHIPPING — the owner's approved fees in EGP, one flat fee
    per zone, grouped for the shipping table and the two
    governorate pickers in the order panels: Alexandria 50 ·
-   Cairo & Giza 85 · Delta & Canal 95 · Upper Egypt 110 ·
-   Far Upper Egypt & Remote 130. Edit a fee here and it
+   Cairo & Giza 110 · Delta & Canal 125 · Upper Egypt 150 ·
+   Far Upper Egypt & Remote 180. Edit a fee here and it
    updates everywhere — table, pickers and order totals.
    ============================================================ */
 var SHIP_ZONES = [
@@ -1903,32 +1903,32 @@ var SHIP_ZONES = [
 ];
 var GOVERNORATES = [
   { id: "alex",      zone: 0, fee: 50,  en: "Alexandria",        ar: "الإسكندرية" },
-  { id: "cairo",     zone: 1, fee: 85,  en: "Cairo",             ar: "القاهرة" },
-  { id: "giza",      zone: 1, fee: 85,  en: "Giza",              ar: "الجيزة" },
-  { id: "beheira",   zone: 2, fee: 95,  en: "Beheira",           ar: "البحيرة" },
-  { id: "gharbia",   zone: 2, fee: 95,  en: "Gharbia",           ar: "الغربية" },
-  { id: "monufia",   zone: 2, fee: 95,  en: "Monufia",           ar: "المنوفية" },
-  { id: "qalyubia",  zone: 2, fee: 95,  en: "Qalyubia",          ar: "القليوبية" },
-  { id: "dakahlia",  zone: 2, fee: 95,  en: "Dakahlia",          ar: "الدقهلية" },
-  { id: "sharqia",   zone: 2, fee: 95,  en: "Sharqia",           ar: "الشرقية" },
-  { id: "damietta",  zone: 2, fee: 95,  en: "Damietta",          ar: "دمياط" },
-  { id: "portsaid",  zone: 2, fee: 95,  en: "Port Said",         ar: "بورسعيد" },
-  { id: "ismailia",  zone: 2, fee: 95,  en: "Ismailia",          ar: "الإسماعيلية" },
-  { id: "suez",      zone: 2, fee: 95,  en: "Suez",              ar: "السويس" },
-  { id: "kafr",      zone: 2, fee: 95,  en: "Kafr El Sheikh",    ar: "كفر الشيخ" },
-  { id: "faiyum",    zone: 3, fee: 110, en: "Faiyum",            ar: "الفيوم" },
-  { id: "benisuef",  zone: 3, fee: 110, en: "Beni Suef",         ar: "بني سويف" },
-  { id: "minya",     zone: 3, fee: 110, en: "Minya",             ar: "المنيا" },
-  { id: "asyut",     zone: 3, fee: 110, en: "Asyut",             ar: "أسيوط" },
-  { id: "sohag",     zone: 3, fee: 110, en: "Sohag",             ar: "سوهاج" },
-  { id: "qena",      zone: 4, fee: 130, en: "Qena",              ar: "قنا" },
-  { id: "luxor",     zone: 4, fee: 130, en: "Luxor",             ar: "الأقصر" },
-  { id: "aswan",     zone: 4, fee: 130, en: "Aswan",             ar: "أسوان" },
-  { id: "redsea",    zone: 4, fee: 130, en: "Red Sea (Hurghada)", ar: "البحر الأحمر (الغردقة)" },
-  { id: "matrouh",   zone: 4, fee: 130, en: "Matrouh",           ar: "مطروح" },
-  { id: "nsinai",    zone: 4, fee: 130, en: "North Sinai",       ar: "شمال سيناء" },
-  { id: "ssinai",    zone: 4, fee: 130, en: "South Sinai",       ar: "جنوب سيناء" },
-  { id: "newvalley", zone: 4, fee: 130, en: "New Valley",        ar: "الوادي الجديد" }
+  { id: "cairo",     zone: 1, fee: 110,  en: "Cairo",             ar: "القاهرة" },
+  { id: "giza",      zone: 1, fee: 110,  en: "Giza",              ar: "الجيزة" },
+  { id: "beheira",   zone: 2, fee: 125,  en: "Beheira",           ar: "البحيرة" },
+  { id: "gharbia",   zone: 2, fee: 125,  en: "Gharbia",           ar: "الغربية" },
+  { id: "monufia",   zone: 2, fee: 125,  en: "Monufia",           ar: "المنوفية" },
+  { id: "qalyubia",  zone: 2, fee: 125,  en: "Qalyubia",          ar: "القليوبية" },
+  { id: "dakahlia",  zone: 2, fee: 125,  en: "Dakahlia",          ar: "الدقهلية" },
+  { id: "sharqia",   zone: 2, fee: 125,  en: "Sharqia",           ar: "الشرقية" },
+  { id: "damietta",  zone: 2, fee: 125,  en: "Damietta",          ar: "دمياط" },
+  { id: "portsaid",  zone: 2, fee: 125,  en: "Port Said",         ar: "بورسعيد" },
+  { id: "ismailia",  zone: 2, fee: 125,  en: "Ismailia",          ar: "الإسماعيلية" },
+  { id: "suez",      zone: 2, fee: 125,  en: "Suez",              ar: "السويس" },
+  { id: "kafr",      zone: 2, fee: 125,  en: "Kafr El Sheikh",    ar: "كفر الشيخ" },
+  { id: "faiyum",    zone: 3, fee: 150, en: "Faiyum",            ar: "الفيوم" },
+  { id: "benisuef",  zone: 3, fee: 150, en: "Beni Suef",         ar: "بني سويف" },
+  { id: "minya",     zone: 3, fee: 150, en: "Minya",             ar: "المنيا" },
+  { id: "asyut",     zone: 3, fee: 150, en: "Asyut",             ar: "أسيوط" },
+  { id: "sohag",     zone: 3, fee: 150, en: "Sohag",             ar: "سوهاج" },
+  { id: "qena",      zone: 4, fee: 180, en: "Qena",              ar: "قنا" },
+  { id: "luxor",     zone: 4, fee: 180, en: "Luxor",             ar: "الأقصر" },
+  { id: "aswan",     zone: 4, fee: 180, en: "Aswan",             ar: "أسوان" },
+  { id: "redsea",    zone: 4, fee: 180, en: "Red Sea (Hurghada)", ar: "البحر الأحمر (الغردقة)" },
+  { id: "matrouh",   zone: 4, fee: 180, en: "Matrouh",           ar: "مطروح" },
+  { id: "nsinai",    zone: 4, fee: 180, en: "North Sinai",       ar: "شمال سيناء" },
+  { id: "ssinai",    zone: 4, fee: 180, en: "South Sinai",       ar: "جنوب سيناء" },
+  { id: "newvalley", zone: 4, fee: 180, en: "New Valley",        ar: "الوادي الجديد" }
 ];
 function govById(id) {
   for (var i = 0; i < GOVERNORATES.length; i++) if (GOVERNORATES[i].id === id) return GOVERNORATES[i];
@@ -2246,7 +2246,7 @@ var I18N = {
     faq3q: "How can I pay?",
     faq3a: "By Visa, or cash on delivery — whichever suits you. Choose your way in the order form, or simply tell us on WhatsApp.",
     faq4q: "Where do you deliver — and what does shipping cost?",
-    faq4a: "Across all of Egypt, one fee per order however many pieces it holds: Alexandria EGP 50 · Cairo & Giza EGP 85 · Delta & Canal EGP 95 · Upper Egypt EGP 110 · far Upper Egypt & remote areas EGP 130. We also deliver across the Arab world — your country's fee is confirmed with your order, before you pay anything.",
+    faq4a: "Across all of Egypt, one fee per order however many pieces it holds: Alexandria EGP 50 · Cairo & Giza EGP 110 · Delta & Canal EGP 125 · Upper Egypt EGP 150 · far Upper Egypt & remote areas EGP 180. We also deliver across the Arab world — your country's fee is confirmed with your order, before you pay anything.",
     faq5q: "How does the discount code 1512 work?",
     faq5a: "Code 1512 takes 10% off your first order, until 29 December 2026. Type it into the order form, or mention it on WhatsApp, and the discount is applied when we confirm your order.",
     faq6q: "Can I order my dream bag in my own colours?",
@@ -2462,7 +2462,7 @@ var I18N = {
     faq3q: "إيه طرق الدفع؟",
     faq3a: "بالفيزا، أو كاش عند الاستلام — اللي يريّحك. اختاري طريقتك في فورم الطلب، أو قوليلنا على واتساب.",
     faq4q: "بتوصّلوا لفين؟ والشحن بكام؟",
-    faq4a: "لكل مصر، برسوم واحدة على الطلب كله مهما كان عدد قطعه: الإسكندرية ٥٠ جنيه · القاهرة والجيزة ٨٥ · الدلتا والقناة ٩٥ · الصعيد ١١٠ · الصعيد البعيد والمناطق النائية ١٣٠. وبنوصّل كمان لكل الوطن العربي — ورسوم دولتك بتتأكد مع طلبك، قبل ما تدفعي أي حاجة.",
+    faq4a: "لكل مصر، برسوم واحدة على الطلب كله مهما كان عدد قطعه: الإسكندرية ٥٠ جنيه · القاهرة والجيزة ١١٠ · الدلتا والقناة ١٢٥ · الصعيد ١٥٠ · الصعيد البعيد والمناطق النائية ١٨٠. وبنوصّل كمان لكل الوطن العربي — ورسوم دولتك بتتأكد مع طلبك، قبل ما تدفعي أي حاجة.",
     faq5q: "كود الخصم 1512 بيشتغل إزاي؟",
     faq5a: "كود 1512 بيديكي خصم ١٠٪ على أول طلب ليكي، لحد ٢٩ ديسمبر ٢٠٢٦. اكتبيه في فورم الطلب أو قوليه على واتساب، والخصم بيُطبق لما نأكد طلبك.",
     faq6q: "ينفع أطلب شنطة أحلامي بألواني؟",
