@@ -436,8 +436,14 @@
 
       /* Order */
       .order{padding-bottom:82px;background:linear-gradient(180deg,var(--ivory),var(--silk1))}
-      .order-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:26px;align-items:start}
-      @media (max-width:900px){ .order-grid{grid-template-columns:1fr} }
+      /* One main order form, full width: builder + live summary +
+         customer details + Send button in a single card. The WhatsApp
+         panel sits below it as the alternative door. The details block
+         inside the form is set off by a dashed rule, so the form still
+         reads as ONE continuous card, not two forms. */
+      .order-form-panel{scroll-margin-top:96px}
+      .form-details{border-top:1px dashed var(--champ);margin-top:26px;padding-top:24px}
+      .wa-panel{margin-top:26px}
       .panel{background:var(--pearl);border:1px solid var(--line);border-radius:12px;padding:28px;box-shadow:0 14px 34px rgba(93,74,48,.08)}
       .panel h3{font-family:var(--serif);font-size:1.6rem;font-weight:600;margin:0 0 6px;color:var(--cocoa)}
       .panel .sub{color:var(--body-text);margin:0 0 20px;font-size:.96rem}
@@ -683,6 +689,77 @@
       .bridal-example h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;margin:0 0 10px;color:var(--cocoa);text-align:center}
       .bridal-example .sum-row{font-size:.98rem}
       .bridal-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+
+      /* Bridal builder — ONE card for the whole set: the bride picks for
+         herself and her bridesmaids in a single place. Each group (Bride /
+         Bridesmaids) is clearly labelled, and every model choice is a
+         dropdown whose button and list rows carry a small photograph of
+         the bag beside its name, plus a quantity stepper and an
+         "add another model" option. The Order button copies these picks
+         into the order form below, already filled. */
+      .bridal-builder{background:rgba(255,250,240,.97);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;box-shadow:0 14px 34px rgba(93,74,48,.08)}
+      .bb-group + .bb-group{border-top:1px dashed var(--champ);margin-top:24px;padding-top:24px}
+      .bb-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+      .bb-tag{
+        flex:none;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+        color:#fffaf0;background:var(--tan);border-radius:999px;padding:6px 14px;
+      }
+      html[lang="ar"] .bb-tag{letter-spacing:0;font-size:.88rem}
+      .bb-tag.bm{background:var(--taupe)}
+      .bb-head h3{font-family:var(--serif);font-size:1.55rem;font-weight:600;margin:0;color:var(--cocoa)}
+      .bb-head p{margin:4px 0 0;color:var(--body-text);font-size:.95rem;flex-basis:100%}
+      .bb-row{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px;margin-top:14px}
+      .bag-dd{position:relative}
+      .bag-dd-btn{
+        width:100%;display:flex;align-items:center;gap:13px;text-align:start;cursor:pointer;
+        border:1px solid var(--beige);background:var(--pearl);border-radius:10px;
+        padding:9px 13px;min-height:64px;color:var(--ink);
+      }
+      .bag-dd-btn:hover{background:var(--beige-soft)}
+      .bag-dd-thumb{width:50px;height:50px;flex:none;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+      .bag-dd-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+      .bag-dd-main b{font-family:var(--serif);font-size:1.18rem;font-weight:600;color:var(--cocoa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .bag-dd-main .bag-dd-price{color:var(--tan);font-weight:500;font-size:.92rem}
+      .bag-dd-chev{width:14px;height:9px;flex:none;color:var(--taupe);transition:transform .2s}
+      .bag-dd.open .bag-dd-chev{transform:rotate(180deg)}
+      .bag-dd-list{
+        position:absolute;top:calc(100% + 8px);inset-inline:0;z-index:35;display:none;
+        background:var(--pearl);border:1px solid var(--line);border-radius:12px;
+        box-shadow:var(--shadow);padding:6px;max-height:330px;overflow-y:auto;
+      }
+      .bag-dd.open .bag-dd-list{display:block}
+      .bag-dd-opt{
+        display:flex;align-items:center;gap:12px;width:100%;text-align:start;cursor:pointer;
+        background:none;border:0;border-radius:9px;padding:8px 10px;min-height:58px;color:var(--ink);font-family:inherit;
+      }
+      .bag-dd-opt:hover{background:var(--beige-soft)}
+      .bag-dd-opt[aria-selected="true"]{background:var(--silk1)}
+      .bag-dd-opt img{width:44px;height:44px;flex:none;object-fit:cover;border-radius:7px;border:1px solid var(--line)}
+      .bag-dd-opt .opt-name{flex:1;min-width:0;font-family:var(--serif);font-size:1.08rem;font-weight:600;color:var(--cocoa);line-height:1.25}
+      .bag-dd-opt .opt-price{color:var(--tan);font-weight:500;font-size:.9rem;white-space:nowrap}
+      .bag-dd-opt .opt-tick{color:var(--tan);font-weight:600;visibility:hidden;flex:none}
+      .bag-dd-opt[aria-selected="true"] .opt-tick{visibility:visible}
+      .bb-row-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:13px}
+      .bb-line-total{margin-inline-start:auto;font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--cocoa);white-space:nowrap}
+      .bb-add{margin-top:14px}
+      .bb-foot{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+      .bb-total-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px}
+      .bb-total-row span{font-weight:500;color:var(--cocoa)}
+      .bb-total-row b{font-family:var(--serif);font-size:1.4rem;color:var(--cocoa);white-space:nowrap}
+      .bb-perk-hint{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+      .bb-order-btns{display:grid;gap:10px}
+      @media (min-width:641px){ .bb-order-btns{grid-template-columns:1fr 1fr} }
+      .bb-note{margin:12px 0 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+      /* Thumbnails beside the model name in the order form below — in
+         each builder row (next to the model dropdown) and in the live
+         summary — so a client can see the bag she picked and be sure
+         it is the right one. */
+      .model-cell{display:flex;align-items:center;gap:11px}
+      .model-cell select{flex:1;min-width:0}
+      .it-thumb{width:52px;height:52px;flex:none;object-fit:cover;border-radius:9px;border:1px solid var(--line);box-shadow:0 6px 14px rgba(93,74,48,.12)}
+      .sum-label{display:inline-flex;align-items:center;gap:10px;min-width:0}
+      .sum-thumb{width:38px;height:38px;flex:none;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 
       /* Dress Embroidery & Restyling — the atelier's second craft:
          hand embroidery for occasion dresses, and restyling dresses a
@@ -969,24 +1046,35 @@
           </div>
           <div class="bridal-grid">
             <div class="bridal-fig"><img src="a5.jpg" alt="Ivory Perle — the white pearl baguette bag, a favourite for brides" width="896" height="1050" loading="lazy" decoding="async" /></div>
-            <div class="bridal-choices">
-              <div class="choice-card">
-                <h3 data-i18n="brideCardT">For the Bride</h3>
-                <p data-i18n="brideCardP">Her own piece — choose one of two bridal favourites. Tap to see her up close:</p>
-                <div class="pick-row">
-                  <button class="bridal-pick" type="button" data-open="baguette"><b>Ivory Perle</b><span class="bp-price" data-egp="850"></span><span class="bp-view" data-i18n="viewPiece">View the piece</span></button>
-                  <button class="bridal-pick" type="button" data-open="mermaid"><b>Pearl Mermaid</b><span class="bp-price" data-egp="2200"></span><span class="bp-view" data-i18n="viewPiece">View the piece</span></button>
+            <div class="bridal-builder" id="bridalBuilder">
+              <div class="bb-group">
+                <div class="bb-head">
+                  <span class="bb-tag" data-i18n="bbTagBride">The Bride</span>
+                  <h3 data-i18n="brideCardT">For the Bride</h3>
+                  <p data-i18n="brideCardP">Tap the arrow and the full list opens — every bag with her photo and price. Choose hers, set how many pieces, or add another model.</p>
                 </div>
+                <div id="bbBrideRows"></div>
+                <button class="btn btn-ghost bb-add" id="bbAddBride" type="button">+ <span data-i18n="bbAddBride">Add another model for the bride</span></button>
               </div>
-              <div class="choice-card">
-                <h3 data-i18n="bmCardT">For Her Bridesmaids</h3>
-                <p data-i18n="bmCardP">Three or more matching pieces, in colours the bride chooses. Tap to see each one:</p>
-                <div class="pick-row">
-                  <button class="bridal-pick" type="button" data-open="pearl"><b>Petite Perle</b><span class="bp-price" data-egp="650"></span><span class="bp-view" data-i18n="viewPiece">View the piece</span></button>
-                  <button class="bridal-pick" type="button" data-open="rouge"><b>Petite Cerise</b><span class="bp-price" data-egp="550"></span><span class="bp-view" data-i18n="viewPiece">View the piece</span></button>
+              <div class="bb-group">
+                <div class="bb-head">
+                  <span class="bb-tag bm" data-i18n="bbTagBm">The Bridesmaids</span>
+                  <h3 data-i18n="bmCardT">For Her Bridesmaids</h3>
+                  <p data-i18n="bmCardP">The same list, in the same place — the bride chooses her bridesmaids' bags here too, with the photo beside every name and the number of pieces for each model.</p>
                 </div>
+                <div id="bbBmRows"></div>
+                <button class="btn btn-ghost bb-add" id="bbAddBm" type="button">+ <span data-i18n="bbAddBm">Add another model for the bridesmaids</span></button>
               </div>
               <p class="bridal-min" data-i18n="bridalMin">A set is the bride's bag + 3 or more bridesmaids' bags — every piece made to order, bead by bead.</p>
+              <div class="bb-foot">
+                <div class="bb-total-row"><span data-i18n="bbTotalL">Set total (before shipping)</span><b id="bbTotal"></b></div>
+                <p class="bb-perk-hint" id="bbPerkHint"></p>
+                <div class="bb-order-btns">
+                  <button class="btn btn-solid" id="bbOrderBtn" type="button" data-i18n="bbOrderBtn">Order — Fill My Form Below</button>
+                  <button class="btn btn-wa" id="bbWaBtn" type="button" data-i18n="bbWaBtn">Order This Set on WhatsApp</button>
+                </div>
+                <p class="bb-note" data-i18n="bbNote">Tap Order and the form below fills itself with exactly these bags — you only add your name, number and address.</p>
+              </div>
             </div>
           </div>
           <div class="bridal-perks">
@@ -1002,10 +1090,6 @@
             <div class="sum-row"><span data-i18n="exTotal">Set total</span><b data-egp="2800"></b></div>
             <div class="sum-row saved"><span data-i18n="exAfter">With code 1512 (−10%)</span><b data-egp="2520"></b></div>
             <div class="sum-row"><span data-i18n="exShip">+ one shipping fee for the whole set, by governorate.</span></div>
-          </div>
-          <div class="bridal-ctas">
-            <a class="btn btn-wa" id="bridalWa" href="#" target="_blank" rel="noopener" data-i18n="bridalWaBtn">Build My Set on WhatsApp</a>
-            <button class="btn btn-solid" id="bridalForm" type="button" data-i18n="bridalFormBtn">Order the Set with the Form</button>
           </div>
         </div>
       </section>
@@ -1152,12 +1236,15 @@
           <div class="sec-head">
             <p class="kicker" data-i18n="ordKicker">Place Your Order</p>
             <h2 data-i18n="ordTitle">She's Almost Yours</h2>
-            <p data-i18n="ordSub">Two separate doors — pick the one you love. WhatsApp opens instantly with your piece already written; the form travels straight to our email.</p>
+            <p data-i18n="ordSub">One form holds everything — build your order, add your details, and send. Prefer to chat instead? WhatsApp waits just below, with your order already written.</p>
             <div class="rule"></div>
           </div>
-          <!-- Unified builder — one list of pieces and one live summary,
-               shared by both order doors below (WhatsApp + form). -->
-          <div class="panel builder-panel">
+          <!-- THE MAIN ORDER FORM — one single form in one card: the
+               builder (order type + pieces), the live summary, the
+               customer details and the Send button. The WhatsApp panel
+               below it is the alternative door, and it sends this same
+               built order. -->
+          <form class="panel builder-panel order-form-panel" id="orderForm" novalidate>
             <h3 data-i18n="builderTitle">Build Your Order</h3>
             <p class="sub" data-i18n="builderSub">Choose the order type first, then add every piece you want — any models, any colours, any quantities. One summary, one shipping fee for the whole order.</p>
             <label data-i18n="orderTypeL">Order type</label>
@@ -1220,20 +1307,12 @@
               </div>
             </div>
             <div class="sum-box show" id="oSummary"></div>
-          </div>
 
-          <div class="order-grid">
-            <!-- Path 1: WhatsApp (standalone, no form) -->
-            <div class="panel">
-              <h3 data-i18n="waTitle">Order via WhatsApp</h3>
-              <p class="sub" data-i18n="waSub">No forms, no waiting. Build your order above, tap the button, and WhatsApp opens with every piece and its quantity already written.</p>
-              <a class="btn btn-wa full-btn" id="waBtn" href="#" target="_blank" rel="noopener" data-i18n="waBtn">Order via WhatsApp</a>
-              <p class="soon-note" id="waNote" style="display:none" data-i18n="waSoon">WhatsApp ordering opens very soon — until then, the order form reaches us instantly.</p>
-            </div>
-            <!-- Path 2: Form -> email -->
-            <form class="panel" id="orderForm" novalidate>
-              <h3 data-i18n="formTitle">Order Form</h3>
-              <p class="sub" data-i18n="formSub">Add your details — the order you built above is sent to our inbox with every piece and quantity, and we reply to confirm.</p>
+            <!-- The same form, continued: the customer's details and
+                 the Send button that submits the whole order. -->
+            <div class="form-details">
+              <h3 data-i18n="formTitle">Your Details</h3>
+              <p class="sub" data-i18n="formSub">Add your details and press send — your order travels with them straight to our inbox, with every piece and quantity, and we reply to confirm.</p>
               <label for="fName" data-i18n="fNameL">Full name</label>
               <input type="text" id="fName" autocomplete="name" required />
               <label for="fPhone" data-i18n="fPhoneL">Mobile / WhatsApp number</label>
@@ -1251,7 +1330,16 @@
               <input type="text" id="fNotes" />
               <button class="btn btn-solid full-btn" type="submit" data-i18n="formBtn">Send My Order</button>
               <div class="form-done" id="formDone" role="status"></div>
-            </form>
+            </div>
+          </form>
+
+          <!-- The alternative door — WhatsApp, below the main form,
+               sending the same order built in the form above. -->
+          <div class="panel wa-panel">
+            <h3 data-i18n="waTitle">Order via WhatsApp</h3>
+            <p class="sub" data-i18n="waSub">No forms, no waiting. Build your order above, tap the button, and WhatsApp opens with every piece and its quantity already written.</p>
+            <a class="btn btn-wa full-btn" id="waBtn" href="#" target="_blank" rel="noopener" data-i18n="waBtn">Order via WhatsApp</a>
+            <p class="soon-note" id="waNote" style="display:none" data-i18n="waSoon">WhatsApp ordering opens very soon — until then, the order form reaches us instantly.</p>
           </div>
         </div>
       </section>
@@ -1676,9 +1764,9 @@ var PRODUCTS = [
     alt: "Perle Royale — ivory pearl bag with polished gold frame, kiss-lock ball clasp and gold handle"
   },
   {
-    id: "soleil", premium: false, cat: "crystal", price: 1100,
+    id: "soleil", premium: true, cat: "crystal", price: 1100,
     name: "Soleil d'Or",
-    kind: { en: "Champagne-Gold Crystal Bag", ar: "شنطة كريستال ذهبية شمبين" },
+    kind: { en: "Champagne-Gold Crystal Bag ★ Premium", ar: "شنطة كريستال ذهبية شمبين ★ بريميوم" },
     short: {
       en: "Champagne-gold crystals from body to beaded handle — a handful of sunlight.",
       ar: "كريستال ذهبي شمبين من الجسم لليد — حفنة من نور الشمس."
@@ -1714,9 +1802,9 @@ var PRODUCTS = [
     alt: "Écarlate — ruby-red crystal bag with silver kiss-lock frame, ornate handle and detachable silver chain"
   },
   {
-    id: "diagonale", premium: false, cat: "crystal", price: 1200,
+    id: "diagonale", premium: true, cat: "crystal", price: 1200,
     name: "Noir Diagonale",
-    kind: { en: "Black Crystal Bag with Silver Diagonal", ar: "شنطة كريستال سوداء بخط فضي مائل" },
+    kind: { en: "Black Crystal Bag with Silver Diagonal ★ Premium", ar: "شنطة كريستال سوداء بخط فضي مائل ★ بريميوم" },
     short: {
       en: "Jet-black crystals cut by a sweeping diagonal of clear silver crystals, crowned with a crystal handle.",
       ar: "كريستال أسود فاحم يشقّه خط مائل من الكريستال الفضي الشفاف، يتوّجه يد من الكريستال."
@@ -2037,6 +2125,7 @@ function setCountry(id) {
   fillGovSelects();
   renderShipping();
   refreshBuilder();
+  renderBridalBuilder();
   renderBridalPrices();
   if (currentProduct && byId("overlay").classList.contains("open")) {
     byId("mPrice").innerHTML = formatPrice(currentProduct);
@@ -2073,11 +2162,11 @@ var I18N = {
     s2t: "WhatsApp or form", s2p: "Tap WhatsApp for an instant message — or fill the order form and it lands straight in our inbox.",
     s3t: "We craft & deliver", s3p: "We confirm your order, handcraft your piece, and deliver it to your door.",
     ordKicker: "Place Your Order", ordTitle: "She's Almost Yours",
-    ordSub: "Two separate doors — pick the one you love. WhatsApp opens instantly with your piece already written; the form travels straight to our email.",
+    ordSub: "One form holds everything — build your order, add your details, and send. Prefer to chat instead? WhatsApp waits just below, with your order already written.",
     waTitle: "Order via WhatsApp", waSub: "No forms, no waiting. Build your order above, tap the button, and WhatsApp opens with every piece and its quantity already written.",
     waPick: "Choose your piece", waBtn: "Order via WhatsApp",
     waSoon: "WhatsApp ordering opens very soon — until then, the order form reaches us instantly.",
-    formTitle: "Order Form", formSub: "Add your details — the order you built above is sent to our inbox with every piece and quantity, and we reply to confirm.",
+    formTitle: "Your Details", formSub: "Add your details and press send — your order travels with them straight to our inbox, with every piece and quantity, and we reply to confirm.",
     fProductL: "Piece", fSizeL: "Size (Grande Ruby)", fNameL: "Full name", fPhoneL: "Mobile / WhatsApp number",
     fCountryL: "Country", fAddressL: "City & full address", fPayL: "Payment",
     payCash: "Cash", payCashSub: "On delivery", payVisaSub: "Secure link on confirmation",
@@ -2105,9 +2194,15 @@ var I18N = {
     bridalKicker: "The Bridal Set ★", bridalTitle: "The Bride & Her Bridesmaids",
     bridalSub: "One wedding, one palette, one story — the bride's bag and her bridesmaids' bags, handmade to order in colours coordinated together.",
     brideCardT: "For the Bride",
-    brideCardP: "Her own piece — choose one of two bridal favourites. Tap to see her up close:",
+    brideCardP: "Tap the arrow and the full list opens — every bag with her photo and price. Choose hers, set how many pieces, or add another model.",
     bmCardT: "For Her Bridesmaids",
-    bmCardP: "Three or more matching pieces, in colours the bride chooses. Tap to see each one:",
+    bmCardP: "The same list, in the same place — the bride chooses her bridesmaids' bags here too, with the photo beside every name and the number of pieces for each model.",
+    bbTagBride: "The Bride", bbTagBm: "The Bridesmaids",
+    bbAddBride: "Add another model for the bride",
+    bbAddBm: "Add another model for the bridesmaids",
+    bbTotalL: "Set total (before shipping)",
+    bbOrderBtn: "Order — Fill My Form Below", bbWaBtn: "Order This Set on WhatsApp",
+    bbNote: "Tap Order and the form below fills itself with exactly these bags — you only add your name, number and address.",
     bridalMin: "A set is the bride's bag + 3 or more bridesmaids' bags — every piece made to order, bead by bead.",
     perk1t: "Colours, Coordinated Personally", perk1p: "We match the whole set's colours with you, one by one — to your dresses and your palette.",
     perk2t: "One Shipment, One Fee", perk2p: "The complete set travels together in a single shipment — one shipping fee for the whole set.",
@@ -2289,11 +2384,11 @@ var I18N = {
     s2t: "واتساب أو فورم", s2p: "دوسي واتساب لرسالة فورية — أو املأي فورم الطلب ويوصلنا على الإيميل على طول.",
     s3t: "بنصنع ونوصّل", s3p: "بنأكد طلبك، ونصنع قطعتك يدوياً، ونوصلها لباب بيتك.",
     ordKicker: "اطلبي دلوقتي", ordTitle: "خلاص بقت قريبة منك",
-    ordSub: "بابين منفصلين — اختاري اللي يريّحك. الواتساب بيفتح فوراً وقطعتك مكتوبة في الرسالة؛ والفورم بيروح لإيميلنا مباشرة.",
+    ordSub: "فورم واحدة فيها كل حاجة — ركّبي طلبك، ضيفي بياناتك، وابعت. تحبي تطلبي بالمحادثة؟ الواتساب تحتها على طول، وطلبك مكتوب في الرسالة جاهز.",
     waTitle: "اطلبي عبر واتساب", waSub: "من غير فورم ولا انتظار. ركّبي طلبك فوق، دوسي الزرار، وهيفتح واتساب وكل قطعة وعددها مكتوبين في الرسالة جاهزين.",
     waPick: "اختاري قطعتك", waBtn: "اطلبي عبر واتساب",
     waSoon: "طلب الواتساب هيتفعّل قريب جداً — لحد ساعتها، فورم الطلب بيوصلنا فوراً.",
-    formTitle: "فورم الطلب", formSub: "ضيفي بياناتك — والطلب اللي ركّبتيه فوق بيتبعت لإيميلنا بكل قطعة وعددها، وبنرد عليكي للتأكيد.",
+    formTitle: "بياناتك", formSub: "ضيفي بياناتك ودوسي إرسال — طلبك بيتبعت معاها لإيميلنا بكل قطعة وعددها، وبنرد عليكي للتأكيد.",
     fProductL: "القطعة", fSizeL: "مقاس (جراند روبي)", fNameL: "الاسم بالكامل", fPhoneL: "رقم الموبايل / واتساب",
     fCountryL: "الدولة", fAddressL: "المحافظة والعنوان بالكامل", fPayL: "طريقة الدفع",
     payCash: "كاش", payCashSub: "عند الاستلام", payVisaSub: "لينك دفع آمن عند التأكيد",
@@ -2321,9 +2416,15 @@ var I18N = {
     bridalKicker: "طقم العروسة ★", bridalTitle: "العروسة ووصيفاتها",
     bridalSub: "فرح واحد، ولوحة ألوان واحدة، وحكاية واحدة — شنطة العروسة وشنط وصيفاتها، هاند ميد بالطلب وبألوان متناسقة مع بعض.",
     brideCardT: "للعروسة",
-    brideCardP: "قطعتها هي — اختاري واحدة من قطعتين مفضلتين للعرائس. دوسي عليها عشان تشوفيها من قريب:",
+    brideCardP: "دوسي على السهم وهتتفتح لك القايمة كاملة — كل الشنط بصورتها وسعرها. اختاري شنطتها، وحددي عدد القطع، أو ضيفي موديل تاني.",
     bmCardT: "لوصيفاتها",
-    bmCardP: "ثلاث قطع متناسقة أو أكتر، بألوان تختارها العروسة. دوسي على أي واحدة عشان تشوفيها:",
+    bmCardP: "نفس القايمة وفي نفس المكان — العروسة بتختار شنط وصيفاتها من هنا كمان، بصورة كل شنطة جنب اسمها وعدد القطع لكل موديل.",
+    bbTagBride: "العروسة", bbTagBm: "الوصيفات",
+    bbAddBride: "أضيفي موديل تاني للعروسة",
+    bbAddBm: "أضيفي موديل تاني للوصيفات",
+    bbTotalL: "إجمالي الطقم (قبل الشحن)",
+    bbOrderBtn: "اطلبي — املأي الفورم تحت", bbWaBtn: "اطلبي الطقم على واتساب",
+    bbNote: "دوسي «اطلبي» والفورم اللي تحت هيتملى لوحده بنفس الشنط دي بالظبط — انتي بس هتضيفي اسمك ورقمك وعنوانك.",
     bridalMin: "الطقم = شنطة العروسة + ٣ شنط وصيفات أو أكتر — وكل قطعة بتتعمل بالطلب، خرزة خرزة.",
     perk1t: "تنسيق ألوان شخصي", perk1p: "بنظبط ألوان الطقم كله معاكي واحدة واحدة — على فساتينكم ولوحة ألوان فرحك.",
     perk2t: "شحنة واحدة، ورسوم واحدة", perk2p: "الطقم كامل بيسافر مع بعض في شحنة واحدة — رسوم شحن واحدة للطقم كله.",
@@ -2624,6 +2725,20 @@ function bagProducts() {
   return out;
 }
 function itemProduct(item) { return productById(item.productId); }
+/* The small photograph shown beside a model's name everywhere a bag
+   is picked (bridal builder dropdowns, order-form rows, the live
+   summary): a lightweight resized thumbnail derivative of each model's
+   first collection photo (assets/thumbs/thumb-<id>.jpg, ~120px on the
+   long side, a few KB each) — never the full-size photo — lazy-loaded
+   exactly like the site's other photographs. Models without a photo
+   (the custom-order door) use the small fallback thumbnail. */
+function thumbSrc(p) { var T = {azure:"a59.jpg",baguette:"a60.jpg",diagonale:"a61.jpg",duo:"a62.jpg",ecarlate:"a63.jpg",eclat:"a64.jpg",halo:"a66.jpg",mermaid:"a67.jpg",noir:"a68.jpg",noirpouch:"a69.jpg",nuit:"a70.jpg",pearl:"a71.jpg",rouge:"a72.jpg",royale:"a73.jpg",ruby:"a74.jpg",soleil:"a75.jpg"}; return (p && p.images && p.images.length && p.id && T[p.id]) ? T[p.id] : "a65.jpg"; }
+function thumbTag(p, cls) {
+  var src = thumbSrc(p);
+  var d = (typeof IMG_DIMS !== "undefined" && IMG_DIMS[src]) ? IMG_DIMS[src] : null;
+  return '<img class="' + cls + '" src="' + src + '" alt="" loading="lazy" decoding="async"' +
+    (d ? ' width="' + d[0] + '" height="' + d[1] + '"' : '') + ' />';
+}
 function itemColors(item) { return PRODUCT_COLORS[item.productId] || []; }
 function itemColorName(item) {
   var list = itemColors(item);
@@ -2672,11 +2787,11 @@ function renderItems() {
         '<option value="bride"' + (item.role === "bride" ? " selected" : "") + '>' + t("roleBride") + '</option>' +
         '<option value="bridesmaid"' + (item.role === "bridesmaid" ? " selected" : "") + '>' + t("roleBridesmaid") + '</option></select></div>';
     }
-    h += '<div><label>' + t("itemModelL") + '</label><select class="it-model">';
+    h += '<div><label>' + t("itemModelL") + '</label><div class="model-cell">' + thumbTag(p, "it-thumb") + '<select class="it-model">';
     prods.forEach(function (pr) {
       h += '<option value="' + pr.id + '"' + (pr.id === item.productId ? " selected" : "") + '>' + pr.name + '</option>';
     });
-    h += '</select></div>';
+    h += '</select></div></div>';
     var cols = itemColors(item);
     h += '<div><label>' + t("itemColorL") + '</label><select class="it-color">';
     if (!cols.length) h += '<option value="0">' + t("asShownColour") + '</option>';
@@ -2752,7 +2867,7 @@ function renderSummary() {
     if (p.sizes) label += ' · ' + (item.size === "Petite — Small" ? t("sizePetite") : t("sizeGrand"));
     if (orderType === "bridal") label = (item.role === "bride" ? t("roleBride") : t("roleBridesmaid")) + ' · ' + label;
     label += ' × ' + item.qty;
-    h += '<div class="sum-row"><span>' + label + '</span><b>' + (n === null ? t("quotedShort") : fmtMoney(n * item.qty)) + '</b></div>';
+    h += '<div class="sum-row"><span class="sum-label">' + thumbTag(p, "sum-thumb") + '<span>' + label + '</span></span><b>' + (n === null ? t("quotedShort") : fmtMoney(n * item.qty)) + '</b></div>';
   });
   var tt = computeTotals();
   h += '<div class="sum-row"><span>' + t("sumSubtotal") + '</span><b>' + fmtMoney(tt.subtotal) + '</b></div>';
@@ -2784,6 +2899,123 @@ function renderPerks() {
     var need = 3 - bridesmaidQty();
     box.innerHTML = t("perksLocked").replace("{n}", String(need));
   }
+}
+
+/* ============================================================
+   BRIDAL BUILDER — the one card in the Bridal section where the
+   bride picks for herself AND her bridesmaids. Each pick is a
+   dropdown (arrow button) listing ALL 16 models with a small
+   lazy-loaded photo beside every name, a quantity stepper, and
+   room to add another model. "Order" copies the picks into the
+   unified order builder below (order type = bridal) and scrolls
+   to the form, already filled.
+   ============================================================ */
+var bbPicks = { bride: [], bridesmaid: [] };
+var bbUid = 0;
+var bbOpenUid = null;
+function bbNewPick(productId, qty) {
+  bbUid += 1;
+  return { uid: bbUid, productId: productId, qty: qty || 1 };
+}
+function bbProducts() {
+  var out = [];
+  PRODUCTS.forEach(function (p) { if (!p.bridalSet && !p.dressService && !p.custom && p.images && p.images.length) out.push(p); });
+  return out;
+}
+function bbGroupQty(role) {
+  var n = 0;
+  bbPicks[role].forEach(function (pk) { n += pk.qty; });
+  return n;
+}
+function bbTotal() {
+  var sum = 0;
+  ["bride", "bridesmaid"].forEach(function (role) {
+    bbPicks[role].forEach(function (pk) {
+      var n = priceNumber(productById(pk.productId));
+      if (n !== null) sum += n * pk.qty;
+    });
+  });
+  return sum;
+}
+function bbRenderGroup(role, mountId) {
+  var mount = byId(mountId);
+  if (!mount) return;
+  mount.innerHTML = "";
+  var prods = bbProducts();
+  bbPicks[role].forEach(function (pk) {
+    var p = productById(pk.productId);
+    var n = priceNumber(p);
+    var row = document.createElement("div");
+    row.className = "bb-row";
+    var h = '<div class="bag-dd' + (bbOpenUid === pk.uid ? " open" : "") + '">' +
+      '<button type="button" class="bag-dd-btn" aria-haspopup="listbox" aria-expanded="' + (bbOpenUid === pk.uid ? "true" : "false") + '">' +
+      thumbTag(p, "bag-dd-thumb") +
+      '<span class="bag-dd-main"><b>' + p.name + '</b><span class="bag-dd-price">' + (n === null ? t("quotedShort") : fmtMoney(n)) + '</span></span>' +
+      '<svg class="bag-dd-chev" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>' +
+      '</button><div class="bag-dd-list" role="listbox">';
+    prods.forEach(function (pr) {
+      var pn = priceNumber(pr);
+      h += '<button type="button" class="bag-dd-opt" role="option" data-bb-pick="' + pr.id + '" aria-selected="' + (pr.id === pk.productId ? "true" : "false") + '">' +
+        thumbTag(pr, "") +
+        '<span class="opt-name">' + pr.name + '</span>' +
+        '<span class="opt-price">' + (pn === null ? "" : fmtMoney(pn)) + '</span>' +
+        '<span class="opt-tick" aria-hidden="true">✓</span></button>';
+    });
+    h += '</div></div>';
+    h += '<div class="bb-row-foot"><span class="qty-wrap"><span class="qty-label">' + t("itemQtyL") + '</span>' +
+      '<button type="button" class="qty-btn bb-minus" aria-label="−">−</button>' +
+      '<span class="qty-box" aria-live="polite">' + pk.qty + '</span>' +
+      '<button type="button" class="qty-btn bb-plus" aria-label="+">+</button></span>' +
+      '<button type="button" class="remove-btn bb-remove"' + (bbPicks[role].length <= 1 ? " disabled" : "") + '>' + t("removeItem") + '</button>' +
+      '<span class="bb-line-total">' + (n === null ? t("quotedShort") : fmtMoney(n * pk.qty)) + '</span></div>';
+    row.innerHTML = h;
+    row.querySelector(".bag-dd-btn").addEventListener("click", function (e) {
+      e.stopPropagation();
+      bbOpenUid = (bbOpenUid === pk.uid) ? null : pk.uid;
+      renderBridalBuilder();
+    });
+    var opts = row.querySelectorAll("[data-bb-pick]");
+    for (var oi = 0; oi < opts.length; oi++) {
+      opts[oi].addEventListener("click", function () {
+        pk.productId = this.getAttribute("data-bb-pick");
+        bbOpenUid = null;
+        renderBridalBuilder();
+      });
+    }
+    row.querySelector(".bb-minus").addEventListener("click", function () { if (pk.qty > 1) { pk.qty -= 1; renderBridalBuilder(); } });
+    row.querySelector(".bb-plus").addEventListener("click", function () { if (pk.qty < 20) { pk.qty += 1; renderBridalBuilder(); } });
+    row.querySelector(".bb-remove").addEventListener("click", function () {
+      bbPicks[role] = bbPicks[role].filter(function (x) { return x.uid !== pk.uid; });
+      if (!bbPicks[role].length) bbPicks[role].push(bbNewPick(role === "bride" ? "baguette" : "pearl", role === "bride" ? 1 : 3));
+      renderBridalBuilder();
+    });
+    mount.appendChild(row);
+  });
+}
+function renderBridalBuilder() {
+  if (!byId("bridalBuilder")) return;
+  if (!bbPicks.bride.length) bbPicks.bride.push(bbNewPick("baguette", 1));
+  if (!bbPicks.bridesmaid.length) bbPicks.bridesmaid.push(bbNewPick("pearl", 3));
+  bbRenderGroup("bride", "bbBrideRows");
+  bbRenderGroup("bridesmaid", "bbBmRows");
+  var tot = byId("bbTotal");
+  if (tot) tot.textContent = fmtMoney(bbTotal());
+  var hint = byId("bbPerkHint");
+  if (hint) {
+    var need = 3 - bbGroupQty("bridesmaid");
+    hint.textContent = need > 0 ? t("perksLocked").replace("{n}", String(need)) : t("perksActiveP");
+  }
+}
+/* Copy the bridal picks into the unified order builder below —
+   bride's rows first (role: bride), then the bridesmaids' rows —
+   and scroll to the form, which is now filled automatically. */
+function applyBridalPicks() {
+  setOrderType("bridal");
+  orderItems = [];
+  bbPicks.bride.forEach(function (pk) { var it = newItem(pk.productId, "bride"); it.qty = pk.qty; orderItems.push(it); });
+  bbPicks.bridesmaid.forEach(function (pk) { var it = newItem(pk.productId, "bridesmaid"); it.qty = pk.qty; orderItems.push(it); });
+  if (!orderItems.length) orderItems.push(newItem("baguette", "bride"));
+  refreshBuilder();
 }
 
 /* Plain-text version of the whole order — travels inside the WhatsApp
@@ -3270,6 +3502,7 @@ function applyLang() {
   renderShipping();
   setOrderType(orderType, true);
   refreshBuilder();
+  renderBridalBuilder();
   paintCustomWa();
   paintBridalWa();
   paintDressWa();
@@ -3321,6 +3554,7 @@ function init() {
   renderGrid();
   setOrderType("regular", true);
   refreshBuilder();
+  renderBridalBuilder();
   paintCustomWa();
   paintBridalWa();
   paintDressWa();
@@ -3384,29 +3618,42 @@ function init() {
   byId("dressOccasion").addEventListener("input", paintUnifiedWa);
   byId("fCountry").addEventListener("change", refreshBuilder);
 
-  /* Bridal section: the choice pills open each piece's own modal, and
-     the form door preselects the Bridal Party Set in the order form. */
-  var picks = document.querySelectorAll("[data-open]");
-  for (var pi = 0; pi < picks.length; pi++) {
-    picks[pi].addEventListener("click", function () { openProduct(this.getAttribute("data-open")); });
-  }
-  byId("bridalForm").addEventListener("click", function () {
-    setOrderType("bridal");
-    /* Seed a starter set: one bride's bag + three bridesmaids' bags,
-       every row free to change model, colour and quantity. */
-    orderItems = [newItem("baguette", "bride")];
-    var bm = newItem("pearl", "bridesmaid"); bm.qty = 3; orderItems.push(bm);
-    refreshBuilder();
-    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+  /* Bridal section: ONE builder card — the bride picks her own bag
+     and her bridesmaids' bags in a single place. "Add another model"
+     adds a pick row to that group; the Order button copies the picks
+     into the order form below (auto-filled) and scrolls to it; the
+     WhatsApp button sends the same set as a ready WhatsApp message. */
+  byId("bbAddBride").addEventListener("click", function () {
+    bbPicks.bride.push(bbNewPick("mermaid", 1));
+    renderBridalBuilder();
   });
-  /* The bridal WhatsApp door lands on the same builder too. */
-  byId("bridalWa").addEventListener("click", function (e) {
-    e.preventDefault();
-    setOrderType("bridal");
-    orderItems = [newItem("baguette", "bride")];
-    var bm2 = newItem("pearl", "bridesmaid"); bm2.qty = 3; orderItems.push(bm2);
-    refreshBuilder();
-    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+  byId("bbAddBm").addEventListener("click", function () {
+    bbPicks.bridesmaid.push(bbNewPick("rouge", 1));
+    renderBridalBuilder();
+  });
+  byId("bbOrderBtn").addEventListener("click", function () {
+    applyBridalPicks();
+    /* Land at the very top of the one main order form — the bridal
+       picks are already filled into it, and the form's scroll-margin
+       keeps its top clear of the sticky header. No focus jump: the
+       customer starts reading the form from its beginning. */
+    byId("orderForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  byId("bbWaBtn").addEventListener("click", function () {
+    applyBridalPicks();
+    var a = byId("waBtn");
+    if (CONFIG.WHATSAPP_NUMBER && a && a.getAttribute("href") && a.getAttribute("href") !== "#") {
+      window.open(a.getAttribute("href"), "_blank", "noopener");
+    } else {
+      byId("orderForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+  /* A tap anywhere outside an open bag dropdown closes it. */
+  document.addEventListener("click", function (e) {
+    if (bbOpenUid !== null && !(e.target.closest && e.target.closest(".bag-dd"))) {
+      bbOpenUid = null;
+      renderBridalBuilder();
+    }
   });
 
   byId("customForm").addEventListener("click", function () {
@@ -3497,7 +3744,7 @@ function init() {
     var href = "mailto:" + CONFIG.ORDER_EMAIL +
       "?subject=" + encodeURIComponent(t("mailSubject") + subjectPiece + " — " + name) +
       "&body=" + encodeURIComponent(lines.join("\n"));
-    window.location.href = href;
+    window.location.assign(href);
     done.style.display = "block";
     done.textContent = t("formDoneMsg").replace("{name}", name.split(" ")[0]);
   });
