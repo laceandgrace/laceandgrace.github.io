@@ -931,6 +931,9 @@
       .color-dd .bag-dd-btn{min-height:52px}
       .color-dd .bag-dd-opt{min-height:50px}
       .bb-row-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:13px}
+      .bb-color-row{margin-top:12px}
+      .bb-color-row>label{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cocoa);margin:0 0 6px}
+      html[lang="ar"] .bb-color-row>label{letter-spacing:0;text-transform:none;font-size:.92rem}
       .bb-line-total{margin-inline-start:auto;font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--cocoa);white-space:nowrap}
       .bb-add{margin-top:14px}
       .bb-foot{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
@@ -4166,9 +4169,10 @@ function renderPerks() {
 var bbPicks = { bride: [], bridesmaid: [] };
 var bbUid = 0;
 var bbOpenUid = null;
+var bbOpenColorUid = null;
 function bbNewPick(productId, qty) {
   bbUid += 1;
-  return { uid: bbUid, productId: productId, qty: qty || 1 };
+  return { uid: bbUid, productId: productId, qty: qty || 1, colorIndex: 0 };
 }
 function bbProducts() {
   var out = [];
@@ -4215,6 +4219,24 @@ function bbRenderGroup(role, mountId) {
         '<span class="opt-tick" aria-hidden="true">✓</span></button>';
     });
     h += '</div></div>';
+    /* The pick's colour — the same in-page colour list the main form
+       uses (never a native select), so the bride chooses each bag's
+       colour right here, exactly like the main form below. */
+    var cols = PRODUCT_COLORS[pk.productId] || [];
+    var curCi = Math.min(pk.colorIndex || 0, Math.max(cols.length - 1, 0));
+    var curC = cols.length ? cols[curCi] : null;
+    h += '<div class="bb-color-row"><label>' + t("itemColorL") + '</label>' +
+      '<div class="bag-dd color-dd bb-color-dd' + (bbOpenColorUid === pk.uid ? " open" : "") + '">' +
+      '<button type="button" class="bag-dd-btn color-dd-btn bb-color-btn" aria-haspopup="listbox" aria-expanded="' + (bbOpenColorUid === pk.uid ? "true" : "false") + '">' +
+      '<span class="color-dot"' + (curC ? ' style="background:' + curC[2] + '"' : "") + '></span>' +
+      '<span class="bag-dd-main"><b class="color-dd-name">' + (curC ? curC[lang === "ar" ? 1 : 0] : t("asShownColour")) + '</b></span>' +
+      '<svg class="bag-dd-chev" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>' +
+      '</button><div class="bag-dd-list" role="listbox">';
+    if (!cols.length) h += colorDdOpt("0", t("asShownColour"), "", true, false);
+    cols.forEach(function (c, ci) {
+      h += colorDdOpt(String(ci), c[lang === "ar" ? 1 : 0], c[2], ci === curCi, false);
+    });
+    h += '</div></div></div>';
     h += '<div class="bb-row-foot"><span class="qty-wrap"><span class="qty-label">' + t("itemQtyL") + '</span>' +
       '<button type="button" class="qty-btn bb-minus" aria-label="−">−</button>' +
       '<span class="qty-box" aria-live="polite">' + pk.qty + '</span>' +
@@ -4225,15 +4247,37 @@ function bbRenderGroup(role, mountId) {
     row.querySelector(".bag-dd-btn").addEventListener("click", function (e) {
       e.stopPropagation();
       bbOpenUid = (bbOpenUid === pk.uid) ? null : pk.uid;
+      bbOpenColorUid = null;
       renderBridalBuilder();
     });
     var opts = row.querySelectorAll("[data-bb-pick]");
     for (var oi = 0; oi < opts.length; oi++) {
       opts[oi].addEventListener("click", function () {
         pk.productId = this.getAttribute("data-bb-pick");
+        pk.colorIndex = 0;
         bbOpenUid = null;
         renderBridalBuilder();
       });
+    }
+    var bbColorBtn = row.querySelector(".bb-color-btn");
+    if (bbColorBtn) {
+      /* Same no-focus rule as the form's colour list: a tap must
+         never focus the button, or the phone scrolls to it. */
+      bbColorBtn.addEventListener("pointerdown", function (e) { e.preventDefault(); });
+      bbColorBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        bbOpenColorUid = (bbOpenColorUid === pk.uid) ? null : pk.uid;
+        bbOpenUid = null;
+        renderBridalBuilder();
+      });
+      var cOpts = row.querySelectorAll(".bb-color-dd .color-dd-opt");
+      for (var coi = 0; coi < cOpts.length; coi++) {
+        cOpts[coi].addEventListener("click", function () {
+          pk.colorIndex = parseInt(this.getAttribute("data-color-val"), 10) || 0;
+          bbOpenColorUid = null;
+          renderBridalBuilder();
+        });
+      }
     }
     row.querySelector(".bb-minus").addEventListener("click", function () { if (pk.qty > 1) { pk.qty -= 1; renderBridalBuilder(); } });
     row.querySelector(".bb-plus").addEventListener("click", function () { if (pk.qty < 20) { pk.qty += 1; renderBridalBuilder(); } });
@@ -4265,8 +4309,8 @@ function renderBridalBuilder() {
 function applyBridalPicks() {
   setOrderType("bridal");
   orderItems = [];
-  bbPicks.bride.forEach(function (pk) { var it = newItem(pk.productId, "bride"); it.qty = pk.qty; orderItems.push(it); });
-  bbPicks.bridesmaid.forEach(function (pk) { var it = newItem(pk.productId, "bridesmaid"); it.qty = pk.qty; orderItems.push(it); });
+  bbPicks.bride.forEach(function (pk) { var it = newItem(pk.productId, "bride"); it.qty = pk.qty; it.colorIndex = pk.colorIndex || 0; orderItems.push(it); });
+  bbPicks.bridesmaid.forEach(function (pk) { var it = newItem(pk.productId, "bridesmaid"); it.qty = pk.qty; it.colorIndex = pk.colorIndex || 0; orderItems.push(it); });
   if (!orderItems.length) orderItems.push(newItem("baguette", "bride"));
   refreshBuilder();
 }
@@ -5166,8 +5210,15 @@ function init() {
     /* Land at the very top of the one main order form — the bridal
        picks are already filled into it, and the form's scroll-margin
        keeps its top clear of the sticky header. No focus jump: the
-       customer starts reading the form from its beginning. */
-    byId("orderForm").scrollIntoView({ behavior: "smooth", block: "start" });
+       customer starts reading the form from its beginning.
+       The scroll waits out the form rebuild's scroll hold
+       (lgHoldScroll pins the page for ~700ms after every refresh —
+       a scroll started inside that window is pinned back to the
+       bridal section, which is why this button once looked dead);
+       at 780ms the hold has released and the scroll runs free. */
+    setTimeout(function () {
+      byId("orderForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 780);
   });
   byId("bbWaBtn").addEventListener("click", function () {
     applyBridalPicks();
@@ -5175,13 +5226,16 @@ function init() {
     if (CONFIG.WHATSAPP_NUMBER && a && a.getAttribute("href") && a.getAttribute("href") !== "#") {
       window.open(a.getAttribute("href"), "_blank", "noopener");
     } else {
-      byId("orderForm").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () {
+        byId("orderForm").scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 780);
     }
   });
   /* A tap anywhere outside an open bag dropdown closes it. */
   document.addEventListener("click", function (e) {
-    if (bbOpenUid !== null && !(e.target.closest && e.target.closest(".bag-dd"))) {
+    if ((bbOpenUid !== null || bbOpenColorUid !== null) && !(e.target.closest && e.target.closest(".bag-dd"))) {
       bbOpenUid = null;
+      bbOpenColorUid = null;
       renderBridalBuilder();
     }
   });
