@@ -1491,7 +1491,7 @@
            Atelier", right after the trust strip and still well
            below the hero. -->
       <div class="craft-video">
-        <video id="craftVideo" muted playsinline controls preload="metadata" poster="a76.jpg" aria-label="Inside the atelier — crystals falling into a tray of pearls, hands beading a bag, and the finished crystal bag revealed at the end">
+        <video id="craftVideo" muted loop playsinline controls preload="metadata" poster="a76.jpg" aria-label="Inside the atelier — crystals falling into a tray of pearls, hands beading a bag, and the finished crystal bag revealed at the end">
           <source src="a77.mp4" type="video/mp4" />
         </video>
       </div>
@@ -3149,6 +3149,7 @@ var I18N = {
     cartShipNote: "Shipping is added in the form, by your governorate — one fee for the whole order.",
     addToBag: "Add to Bag",
     colorOther: "Other colour / custom colour",
+    doneBtn: "Done",
     colorCustomPh: "Write the colour you dream of…",
     colorAnyNote: "Any model can be handmade in any colour — even a colour that isn't in the collection. Write yours here and we will make her in it.",
     colorPickLabel: "Pick your exact shade",
@@ -3440,6 +3441,7 @@ var I18N = {
     cartShipNote: "الشحن بيُضاف في الفورم حسب محافظتك — رسوم واحدة على الطلب كله.",
     addToBag: "أضيفي إلى السلة",
     colorOther: "لون تاني / لون مخصص",
+    doneBtn: "تم",
     colorCustomPh: "اكتبي اللون اللي بتحلمي بيه…",
     colorAnyNote: "أي موديل ممكن يتنفّذ يدويًا بأي لون — حتى لو اللون مش موجود في الكولكشن أصلًا. اكتبي لونك هنا وهنعمله لك بيه.",
     colorPickLabel: "اختاري درجتك بالظبط",
@@ -3858,7 +3860,7 @@ function renderItems() {
        the handler was never the mover. Buttons in a list never
        leave the page, so the page cannot move. */
     var curC = (!item.useCustom && cols.length) ? cols[item.colorIndex] : null;
-    var curName = item.useCustom ? t("colorOther") : (curC ? curC[lang === "ar" ? 1 : 0] : t("asShownColour"));
+    var curName = item.useCustom ? (item.customHex ? pickerNameText(item) : (item.customColor ? item.customColor : t("colorOther"))) : (curC ? curC[lang === "ar" ? 1 : 0] : t("asShownColour"));
     var curBg = item.useCustom ? (item.customHex || "") : (curC ? curC[2] : "");
     h += '<div><label>' + t("itemColorL") + '</label>' +
       '<div class="bag-dd color-dd">' +
@@ -3885,7 +3887,8 @@ function renderItems() {
       '</div>' +
       '<p class="code-hint">' + t("colorPickHint") + '</p>' +
       '<input type="text" class="it-custom-color" value="' + escAttr(item.customColor || "") + '" placeholder="' + t("colorCustomPh") + '" autocomplete="off" />' +
-      '<p class="code-hint">' + t("colorAnyNote") + '</p></div>';
+      '<p class="code-hint">' + t("colorAnyNote") + '</p>' +
+      '<button type="button" class="btn btn-ghost custom-done">' + t("doneBtn") + '</button></div>';
     h += '</div>';
     if (p.sizes) {
       h += '<div><label>' + t("itemSizeL") + '</label><select class="it-size">' +
@@ -3985,6 +3988,18 @@ function renderItems() {
         if (nmB) nmB.textContent = pickerNameText(item);
         var hxB = row.querySelector(".it-picker-hex");
         if (hxB) hxB.textContent = item.customHex.toUpperCase();
+        /* The shade is chosen: the colour button takes its name,
+           and the palette area closes so she can carry on with
+           the rest of the form (owner's request — the colours
+           used to stay open after choosing). */
+        if (dd) {
+          var nmF = dd.querySelector(".color-dd-name");
+          if (nmF) nmF.textContent = pickerNameText(item);
+          var dtF = ddBtn.querySelector(".color-dot");
+          if (dtF) { dtF.style.background = item.customHex; dtF.classList.remove("rainbow"); }
+        }
+        var wrapF = row.querySelector(".custom-color-wrap");
+        if (wrapF) wrapF.style.display = "none";
         renderSummary();
         paintUnifiedWa();
         if (typeof updateCartUI === "function") updateCartUI();
@@ -4011,6 +4026,19 @@ function renderItems() {
       paintUnifiedWa();
       if (typeof updateCartUI === "function") updateCartUI();
     });
+    if (pkInp) pkInp.addEventListener("change", function () {
+      /* The exact-shade picker has closed with a shade committed:
+         the colour button takes its name and the custom area
+         closes, like a bead tap. */
+      if (dd) {
+        var nmC = dd.querySelector(".color-dd-name");
+        if (nmC) nmC.textContent = pickerNameText(item);
+        var dtC = ddBtn.querySelector(".color-dot");
+        if (dtC) { dtC.style.background = item.customHex; dtC.classList.remove("rainbow"); }
+      }
+      var wrapC = row.querySelector(".custom-color-wrap");
+      if (wrapC) wrapC.style.display = "none";
+    });
     var ccInp = row.querySelector(".it-custom-color");
     if (ccInp) ccInp.addEventListener("input", function () {
       /* Typing updates the stored colour and every place it shows —
@@ -4020,6 +4048,17 @@ function renderItems() {
       renderSummary();
       paintUnifiedWa();
       if (typeof updateCartUI === "function") updateCartUI();
+    });
+    var doneB = row.querySelector(".custom-done");
+    if (doneB) doneB.addEventListener("click", function () {
+      /* "Done" closes the custom-colour area; the colour button
+         keeps the chosen shade's name (or her written colour). */
+      var wrapD = row.querySelector(".custom-color-wrap");
+      if (wrapD) wrapD.style.display = "none";
+      if (dd && item.useCustom) {
+        var nmD = dd.querySelector(".color-dd-name");
+        if (nmD) nmD.textContent = item.customHex ? pickerNameText(item) : (item.customColor ? item.customColor : t("colorOther"));
+      }
     });
     var rSel = row.querySelector(".it-role");
     if (rSel) rSel.addEventListener("change", function () { item.role = this.value; refreshBuilder(); });
@@ -4233,7 +4272,7 @@ function bbRenderGroup(role, mountId) {
     var cols = PRODUCT_COLORS[pk.productId] || [];
     var curCi = Math.min(pk.colorIndex || 0, Math.max(cols.length - 1, 0));
     var curC = (!pk.useCustom && cols.length) ? cols[curCi] : null;
-    var curName = pk.useCustom ? t("colorOther") : (curC ? curC[lang === "ar" ? 1 : 0] : t("asShownColour"));
+    var curName = pk.useCustom ? (pk.customHex ? pickerNameText(pk) : (pk.customColor ? pk.customColor : t("colorOther"))) : (curC ? curC[lang === "ar" ? 1 : 0] : t("asShownColour"));
     var curBg = pk.useCustom ? (pk.customHex || "") : (curC ? curC[2] : "");
     h += '<div class="bb-color-row"><label>' + t("itemColorL") + '</label>' +
       '<div class="bag-dd color-dd bb-color-dd' + (bbOpenColorUid === pk.uid ? " open" : "") + '">' +
@@ -4260,7 +4299,8 @@ function bbRenderGroup(role, mountId) {
       '</div>' +
       '<p class="code-hint">' + t("colorPickHint") + '</p>' +
       '<input type="text" class="bb-custom-color" value="' + escAttr(pk.customColor || "") + '" placeholder="' + t("colorCustomPh") + '" autocomplete="off" />' +
-      '<p class="code-hint">' + t("colorAnyNote") + '</p></div>';
+      '<p class="code-hint">' + t("colorAnyNote") + '</p>' +
+      '<button type="button" class="btn btn-ghost custom-done">' + t("doneBtn") + '</button></div>';
     h += '</div>';
     h += '<div class="bb-row-foot"><span class="qty-wrap"><span class="qty-label">' + t("itemQtyL") + '</span>' +
       '<button type="button" class="qty-btn bb-minus" aria-label="−">−</button>' +
@@ -4362,6 +4402,11 @@ function bbRenderGroup(role, mountId) {
           if (hxB) hxB.textContent = pk.customHex.toUpperCase();
           var dtB = bbBtn.querySelector(".color-dot");
           if (dtB) { dtB.style.background = pk.customHex; dtB.classList.remove("rainbow"); }
+          /* Shade chosen: the button takes its name and the
+             palette area closes — same as the main form. */
+          var nmF2 = bbDd.querySelector(".color-dd-name");
+          if (nmF2) nmF2.textContent = pickerNameText(pk);
+          if (bbWrap) bbWrap.style.display = "none";
         });
       }
       var bbPkInp = row.querySelector(".bb-color-picker");
@@ -4379,8 +4424,23 @@ function bbRenderGroup(role, mountId) {
         var dtP = bbBtn.querySelector(".color-dot");
         if (dtP) { dtP.style.background = this.value; dtP.classList.remove("rainbow"); }
       });
+      if (bbPkInp) bbPkInp.addEventListener("change", function () {
+        var nmC2 = bbDd.querySelector(".color-dd-name");
+        if (nmC2) nmC2.textContent = pickerNameText(pk);
+        var dtC2 = bbBtn.querySelector(".color-dot");
+        if (dtC2) { dtC2.style.background = pk.customHex; dtC2.classList.remove("rainbow"); }
+        if (bbWrap) bbWrap.style.display = "none";
+      });
       var bbCcInp = row.querySelector(".bb-custom-color");
       if (bbCcInp) bbCcInp.addEventListener("input", function () { pk.customColor = this.value; });
+      var bbDone = row.querySelector(".custom-done");
+      if (bbDone) bbDone.addEventListener("click", function () {
+        if (bbWrap) bbWrap.style.display = "none";
+        if (pk.useCustom) {
+          var nmD2 = bbDd.querySelector(".color-dd-name");
+          if (nmD2) nmD2.textContent = pk.customHex ? pickerNameText(pk) : (pk.customColor ? pk.customColor : t("colorOther"));
+        }
+      });
     }
     row.querySelector(".bb-minus").addEventListener("click", function () { if (pk.qty > 1) { pk.qty -= 1; renderBridalBuilder(); } });
     row.querySelector(".bb-plus").addEventListener("click", function () { if (pk.qty < 20) { pk.qty += 1; renderBridalBuilder(); } });
@@ -5208,27 +5268,23 @@ function init() {
   fitHero();
   window.addEventListener("resize", fitHero);
   window.addEventListener("scroll", fitHero, { passive: true });
-  /* The atelier film starts only when the visitor reaches it,
-     plays through once, and then rests on its final frame — it
-     never loops while the site sits open (owner's request).
-     Scrolling away pauses it; the controls stay available for a
-     manual replay. A reduced-motion system gets the poster and
-     the controls only. */
+  /* The atelier film plays only while it is on screen (owner's
+     spec): it starts when the visitor reaches it and loops for
+     as long as it stays in view; the moment it leaves the screen
+     it pauses and rewinds to the beginning, ready to play again
+     the next time she scrolls back to it. A reduced-motion
+     system gets the poster and the controls only. */
   var craftVid = byId("craftVideo");
   if (craftVid) {
     var craftReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     if (!craftReduced && "IntersectionObserver" in window) {
-      var craftPlayed = false;
       var craftObs = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (en.isIntersecting) {
-            if (!craftPlayed) {
-              craftPlayed = true;
-              var pr = craftVid.play();
-              if (pr && pr.catch) pr.catch(function () { /* muted play refused — the poster stays */ });
-            }
-          } else if (!craftVid.ended) {
-            try { craftVid.pause(); } catch (e) { /* not playing — fine */ }
+            var pr = craftVid.play();
+            if (pr && pr.catch) pr.catch(function () { /* muted play refused — the poster stays */ });
+          } else {
+            try { craftVid.pause(); craftVid.currentTime = 0; } catch (e) { /* not ready — fine */ }
           }
         });
       }, { threshold: 0.35 });
