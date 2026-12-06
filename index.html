@@ -1491,7 +1491,7 @@
            Atelier", right after the trust strip and still well
            below the hero. -->
       <div class="craft-video">
-        <video id="craftVideo" muted loop playsinline controls preload="metadata" poster="a76.jpg" aria-label="Inside the atelier — crystals falling into a tray of pearls, hands beading a bag, and the finished crystal bag revealed at the end">
+        <video id="craftVideo" muted loop playsinline preload="metadata" poster="a76.jpg" aria-label="Inside the atelier — crystals falling into a tray of pearls, hands beading a bag, and the finished crystal bag revealed at the end">
           <source src="a77.mp4" type="video/mp4" />
         </video>
       </div>
@@ -5070,7 +5070,7 @@ function restartPremTimer() {
   if (premTimer) { clearInterval(premTimer); premTimer = null; }
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || premCount < 2) return;
-  premTimer = setInterval(function () { goPrem(premIndex + 1, 1); }, 4800);
+  premTimer = setInterval(function () { goPrem(premIndex + 1, 1); }, 3800);
 }
 function pausePremTimer() {
   if (premTimer) { clearInterval(premTimer); premTimer = null; }
@@ -5960,7 +5960,10 @@ function restartSlideTimer() {
   if (reduce) return;
   slideTimer = setInterval(function () {
     goSlide(slideIndex >= slideMax() ? 0 : slideIndex + 1);
-  }, 5200);
+  }, 3800);
+}
+function pauseSlideTimer() {
+  if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
 }
 /* The Explore slider always comes back to its beginning too —
    The Collection card — on page re-entry and whenever it is
@@ -6099,16 +6102,22 @@ function initShopUI() {
     if (!document.hidden) { resetPrem(); resetSlide(); }
   });
   if ("IntersectionObserver" in window) {
-    var premSeen = false, slideSeen = false;
+    /* A card turns only while it is being watched: entering the
+       screen always lands it on its beginning (the Premium card
+       on Cœur — the old wiring skipped the reset on the very
+       first entry, so the timer had often wandered to Soleil
+       d'Or or beyond by the time the owner scrolled to it), and
+       leaving the screen pauses its timer so it cannot drift
+       while nobody is looking. */
     var cardObs = new IntersectionObserver(function (entries) {
       for (var ei = 0; ei < entries.length; ei++) {
         var en = entries[ei];
         if (en.target === premEl) {
-          if (en.isIntersecting && premSeen) resetPrem();
-          if (en.isIntersecting) premSeen = true;
+          if (en.isIntersecting) resetPrem();
+          else pausePremTimer();
         } else if (en.target === sliderEl) {
-          if (en.isIntersecting && slideSeen) resetSlide();
-          if (en.isIntersecting) slideSeen = true;
+          if (en.isIntersecting) resetSlide();
+          else pauseSlideTimer();
         }
       }
     }, { threshold: 0.3 });
