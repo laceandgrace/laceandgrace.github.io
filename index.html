@@ -930,6 +930,12 @@
       .bag-dd-opt .color-dot{width:22px;height:22px}
       .color-dd .bag-dd-btn{min-height:52px}
       .color-dd .bag-dd-opt{min-height:50px}
+      /* Compact colour lists (owner's request): the colours open as
+         a tight two-column grid of chips, not a tall stack of rows,
+         in the main form and the bridal builder alike. */
+      .color-dd.open .bag-dd-list{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:228px;padding:6px}
+      .color-dd .color-dd-opt{min-height:42px;padding:6px 8px;gap:8px}
+      .color-dd .color-dd-opt .opt-name{font-size:.98rem}
       .bb-row-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:13px}
       .bb-color-row{margin-top:12px}
       .bb-color-row>label{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cocoa);margin:0 0 6px}
@@ -1485,7 +1491,7 @@
            Atelier", right after the trust strip and still well
            below the hero. -->
       <div class="craft-video">
-        <video id="craftVideo" autoplay muted loop playsinline preload="metadata" poster="a76.jpg" aria-label="Inside the atelier — crystals falling into a tray of pearls, hands beading a bag, and the finished crystal bag revealed at the end">
+        <video id="craftVideo" muted playsinline controls preload="metadata" poster="a76.jpg" aria-label="Inside the atelier — crystals falling into a tray of pearls, hands beading a bag, and the finished crystal bag revealed at the end">
           <source src="a77.mp4" type="video/mp4" />
         </video>
       </div>
@@ -4172,7 +4178,7 @@ var bbOpenUid = null;
 var bbOpenColorUid = null;
 function bbNewPick(productId, qty) {
   bbUid += 1;
-  return { uid: bbUid, productId: productId, qty: qty || 1, colorIndex: 0 };
+  return { uid: bbUid, productId: productId, qty: qty || 1, colorIndex: 0, useCustom: false, customColor: "", customHex: "", shadeNameEn: "", shadeNameAr: "" };
 }
 function bbProducts() {
   var out = [];
@@ -4219,24 +4225,43 @@ function bbRenderGroup(role, mountId) {
         '<span class="opt-tick" aria-hidden="true">✓</span></button>';
     });
     h += '</div></div>';
-    /* The pick's colour — the same in-page colour list the main form
-       uses (never a native select), so the bride chooses each bag's
-       colour right here, exactly like the main form below. */
+    /* The pick's colour — the same colour choice as the main form:
+       the model's colours in an in-page list (never a native
+       select), plus "any other colour" with the bead palette, the
+       exact-shade picker and a free-text field. Everything updates
+       in place, exactly like the form's own rows. */
     var cols = PRODUCT_COLORS[pk.productId] || [];
     var curCi = Math.min(pk.colorIndex || 0, Math.max(cols.length - 1, 0));
-    var curC = cols.length ? cols[curCi] : null;
+    var curC = (!pk.useCustom && cols.length) ? cols[curCi] : null;
+    var curName = pk.useCustom ? t("colorOther") : (curC ? curC[lang === "ar" ? 1 : 0] : t("asShownColour"));
+    var curBg = pk.useCustom ? (pk.customHex || "") : (curC ? curC[2] : "");
     h += '<div class="bb-color-row"><label>' + t("itemColorL") + '</label>' +
       '<div class="bag-dd color-dd bb-color-dd' + (bbOpenColorUid === pk.uid ? " open" : "") + '">' +
       '<button type="button" class="bag-dd-btn color-dd-btn bb-color-btn" aria-haspopup="listbox" aria-expanded="' + (bbOpenColorUid === pk.uid ? "true" : "false") + '">' +
-      '<span class="color-dot"' + (curC ? ' style="background:' + curC[2] + '"' : "") + '></span>' +
-      '<span class="bag-dd-main"><b class="color-dd-name">' + (curC ? curC[lang === "ar" ? 1 : 0] : t("asShownColour")) + '</b></span>' +
+      '<span class="color-dot' + (pk.useCustom && !pk.customHex ? " rainbow" : "") + '"' + (curBg ? ' style="background:' + curBg + '"' : "") + '></span>' +
+      '<span class="bag-dd-main"><b class="color-dd-name">' + curName + '</b></span>' +
       '<svg class="bag-dd-chev" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>' +
       '</button><div class="bag-dd-list" role="listbox">';
-    if (!cols.length) h += colorDdOpt("0", t("asShownColour"), "", true, false);
+    if (!cols.length) h += colorDdOpt("0", t("asShownColour"), "", !pk.useCustom, false);
     cols.forEach(function (c, ci) {
-      h += colorDdOpt(String(ci), c[lang === "ar" ? 1 : 0], c[2], ci === curCi, false);
+      h += colorDdOpt(String(ci), c[lang === "ar" ? 1 : 0], c[2], !pk.useCustom && ci === curCi, false);
     });
-    h += '</div></div></div>';
+    h += colorDdOpt("custom", t("colorOther"), pk.customHex || "", !!pk.useCustom, !pk.customHex);
+    h += '</div></div>';
+    h += '<div class="custom-color-wrap bb-custom-wrap" style="display:' + (pk.useCustom ? "block" : "none") + '">' +
+      '<span class="picker-label">' + t("colorPaletteLabel") + '</span>' +
+      beadPaletteHtml(pk) +
+      '<span class="picker-label">' + t("colorPickLabel") + '</span>' +
+      '<div class="picker-row">' +
+        '<span class="picker-swatch' + (pk.customHex ? "" : " unpicked") + '"' + (pk.customHex ? ' style="background:' + pk.customHex + '"' : "") + '>' +
+          '<input type="color" class="bb-color-picker" value="' + (pk.customHex || "#c9a97e") + '" aria-label="' + t("colorPickLabel") + '" /></span>' +
+        '<span class="picker-info"><span class="picker-name bb-picker-name">' + pickerNameText(pk) + '</span>' +
+        '<span class="picker-hex bb-picker-hex">' + (pk.customHex ? pk.customHex.toUpperCase() : "") + '</span></span>' +
+      '</div>' +
+      '<p class="code-hint">' + t("colorPickHint") + '</p>' +
+      '<input type="text" class="bb-custom-color" value="' + escAttr(pk.customColor || "") + '" placeholder="' + t("colorCustomPh") + '" autocomplete="off" />' +
+      '<p class="code-hint">' + t("colorAnyNote") + '</p></div>';
+    h += '</div>';
     h += '<div class="bb-row-foot"><span class="qty-wrap"><span class="qty-label">' + t("itemQtyL") + '</span>' +
       '<button type="button" class="qty-btn bb-minus" aria-label="−">−</button>' +
       '<span class="qty-box" aria-live="polite">' + pk.qty + '</span>' +
@@ -4248,6 +4273,8 @@ function bbRenderGroup(role, mountId) {
       e.stopPropagation();
       bbOpenUid = (bbOpenUid === pk.uid) ? null : pk.uid;
       bbOpenColorUid = null;
+      var cdd0 = row.querySelector(".bb-color-dd");
+      if (cdd0) { cdd0.classList.remove("open"); var cb0 = cdd0.querySelector(".bb-color-btn"); if (cb0) cb0.setAttribute("aria-expanded", "false"); }
       renderBridalBuilder();
     });
     var opts = row.querySelectorAll("[data-bb-pick]");
@@ -4255,29 +4282,105 @@ function bbRenderGroup(role, mountId) {
       opts[oi].addEventListener("click", function () {
         pk.productId = this.getAttribute("data-bb-pick");
         pk.colorIndex = 0;
+        pk.useCustom = false;
+        pk.customColor = "";
+        pk.customHex = "";
+        pk.shadeNameEn = "";
+        pk.shadeNameAr = "";
         bbOpenUid = null;
         renderBridalBuilder();
       });
     }
-    var bbColorBtn = row.querySelector(".bb-color-btn");
-    if (bbColorBtn) {
-      /* Same no-focus rule as the form's colour list: a tap must
-         never focus the button, or the phone scrolls to it. */
-      bbColorBtn.addEventListener("pointerdown", function (e) { e.preventDefault(); });
-      bbColorBtn.addEventListener("click", function (e) {
+    var bbDd = row.querySelector(".bb-color-dd");
+    if (bbDd) {
+      var bbBtn = bbDd.querySelector(".bb-color-btn");
+      var bbWrap = row.querySelector(".bb-custom-wrap");
+      /* Neither the list's button nor its options ever take focus —
+         the same rule that keeps the main form's colour list from
+         throwing the page on a phone. */
+      bbBtn.addEventListener("pointerdown", function (e) { e.preventDefault(); });
+      bbBtn.addEventListener("click", function (e) {
         e.stopPropagation();
-        bbOpenColorUid = (bbOpenColorUid === pk.uid) ? null : pk.uid;
+        var willOpen = !bbDd.classList.contains("open");
+        bbOpenColorUid = willOpen ? pk.uid : null;
         bbOpenUid = null;
-        renderBridalBuilder();
+        var bagDd0 = row.querySelector(".bag-dd");
+        if (bagDd0 && bagDd0 !== bbDd) { bagDd0.classList.remove("open"); var bb0 = bagDd0.querySelector(".bag-dd-btn"); if (bb0) bb0.setAttribute("aria-expanded", "false"); }
+        bbDd.classList.toggle("open", willOpen);
+        bbBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
       });
-      var cOpts = row.querySelectorAll(".bb-color-dd .color-dd-opt");
-      for (var coi = 0; coi < cOpts.length; coi++) {
-        cOpts[coi].addEventListener("click", function () {
-          pk.colorIndex = parseInt(this.getAttribute("data-color-val"), 10) || 0;
+      var bbOpts = bbDd.querySelectorAll(".color-dd-opt");
+      for (var boi = 0; boi < bbOpts.length; boi++) {
+        bbOpts[boi].addEventListener("pointerdown", function (e) { e.preventDefault(); });
+        bbOpts[boi].addEventListener("click", function () {
+          /* In place, exactly like the main form: set the pick,
+             repaint the button, close the list — nothing on the
+             page is rebuilt, so the list always closes. */
+          var v = this.getAttribute("data-color-val");
+          if (v === "custom") {
+            pk.useCustom = true;
+            if (bbWrap) bbWrap.style.display = "block";
+          } else {
+            pk.useCustom = false;
+            pk.colorIndex = parseInt(v, 10) || 0;
+            if (bbWrap) bbWrap.style.display = "none";
+          }
+          for (var boj = 0; boj < bbOpts.length; boj++) bbOpts[boj].setAttribute("aria-selected", bbOpts[boj] === this ? "true" : "false");
+          var nm = bbDd.querySelector(".color-dd-name");
+          var onm = this.querySelector(".opt-name");
+          if (nm && onm) nm.textContent = onm.textContent;
+          var dt = bbBtn.querySelector(".color-dot");
+          var od = this.querySelector(".color-dot");
+          if (dt && od) {
+            dt.style.background = od.style.background || "";
+            dt.classList.toggle("rainbow", od.classList.contains("rainbow"));
+          }
+          if (this.blur) this.blur();
+          bbDd.classList.remove("open");
+          bbBtn.setAttribute("aria-expanded", "false");
           bbOpenColorUid = null;
-          renderBridalBuilder();
+          if (v === "custom") {
+            var cc = row.querySelector(".bb-custom-color");
+            if (cc) cc.focus({ preventScroll: true });
+          }
         });
       }
+      var bbSws = row.querySelectorAll(".bb-custom-wrap .bead-sw");
+      for (var bsi = 0; bsi < bbSws.length; bsi++) {
+        bbSws[bsi].addEventListener("click", function () {
+          pk.customHex = this.getAttribute("data-hex");
+          pk.shadeNameEn = this.getAttribute("data-en");
+          pk.shadeNameAr = this.getAttribute("data-ar");
+          for (var b2 = 0; b2 < bbSws.length; b2++) bbSws[b2].setAttribute("aria-pressed", bbSws[b2] === this ? "true" : "false");
+          var swB = row.querySelector(".bb-custom-wrap .picker-swatch");
+          if (swB) { swB.style.background = pk.customHex; swB.classList.remove("unpicked"); }
+          var pkB = row.querySelector(".bb-color-picker");
+          if (pkB) pkB.value = pk.customHex;
+          var nmB = row.querySelector(".bb-picker-name");
+          if (nmB) nmB.textContent = pickerNameText(pk);
+          var hxB = row.querySelector(".bb-picker-hex");
+          if (hxB) hxB.textContent = pk.customHex.toUpperCase();
+          var dtB = bbBtn.querySelector(".color-dot");
+          if (dtB) { dtB.style.background = pk.customHex; dtB.classList.remove("rainbow"); }
+        });
+      }
+      var bbPkInp = row.querySelector(".bb-color-picker");
+      if (bbPkInp) bbPkInp.addEventListener("input", function () {
+        pk.customHex = this.value;
+        pk.shadeNameEn = ""; pk.shadeNameAr = "";
+        var allB = row.querySelectorAll(".bb-custom-wrap .bead-sw");
+        for (var ab = 0; ab < allB.length; ab++) allB[ab].setAttribute("aria-pressed", "false");
+        var sw = row.querySelector(".bb-custom-wrap .picker-swatch");
+        if (sw) { sw.style.background = this.value; sw.classList.remove("unpicked"); }
+        var nmEl = row.querySelector(".bb-picker-name");
+        if (nmEl) nmEl.textContent = pickerNameText(pk);
+        var hxEl = row.querySelector(".bb-picker-hex");
+        if (hxEl) hxEl.textContent = this.value.toUpperCase();
+        var dtP = bbBtn.querySelector(".color-dot");
+        if (dtP) { dtP.style.background = this.value; dtP.classList.remove("rainbow"); }
+      });
+      var bbCcInp = row.querySelector(".bb-custom-color");
+      if (bbCcInp) bbCcInp.addEventListener("input", function () { pk.customColor = this.value; });
     }
     row.querySelector(".bb-minus").addEventListener("click", function () { if (pk.qty > 1) { pk.qty -= 1; renderBridalBuilder(); } });
     row.querySelector(".bb-plus").addEventListener("click", function () { if (pk.qty < 20) { pk.qty += 1; renderBridalBuilder(); } });
@@ -4309,8 +4412,8 @@ function renderBridalBuilder() {
 function applyBridalPicks() {
   setOrderType("bridal");
   orderItems = [];
-  bbPicks.bride.forEach(function (pk) { var it = newItem(pk.productId, "bride"); it.qty = pk.qty; it.colorIndex = pk.colorIndex || 0; orderItems.push(it); });
-  bbPicks.bridesmaid.forEach(function (pk) { var it = newItem(pk.productId, "bridesmaid"); it.qty = pk.qty; it.colorIndex = pk.colorIndex || 0; orderItems.push(it); });
+  bbPicks.bride.forEach(function (pk) { var it = newItem(pk.productId, "bride"); it.qty = pk.qty; it.colorIndex = pk.colorIndex || 0; it.useCustom = !!pk.useCustom; it.customColor = pk.customColor || ""; it.customHex = pk.customHex || ""; it.shadeNameEn = pk.shadeNameEn || ""; it.shadeNameAr = pk.shadeNameAr || ""; orderItems.push(it); });
+  bbPicks.bridesmaid.forEach(function (pk) { var it = newItem(pk.productId, "bridesmaid"); it.qty = pk.qty; it.colorIndex = pk.colorIndex || 0; it.useCustom = !!pk.useCustom; it.customColor = pk.customColor || ""; it.customHex = pk.customHex || ""; it.shadeNameEn = pk.shadeNameEn || ""; it.shadeNameAr = pk.shadeNameAr || ""; orderItems.push(it); });
   if (!orderItems.length) orderItems.push(newItem("baguette", "bride"));
   refreshBuilder();
 }
@@ -5105,14 +5208,32 @@ function init() {
   fitHero();
   window.addEventListener("resize", fitHero);
   window.addEventListener("scroll", fitHero, { passive: true });
-  /* The atelier film plays itself, muted and looping — unless the
-     visitor's system asks for reduced motion, in which case it
-     waits, poster showing, with its own controls offered. */
+  /* The atelier film starts only when the visitor reaches it,
+     plays through once, and then rests on its final frame — it
+     never loops while the site sits open (owner's request).
+     Scrolling away pauses it; the controls stay available for a
+     manual replay. A reduced-motion system gets the poster and
+     the controls only. */
   var craftVid = byId("craftVideo");
-  if (craftVid && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    craftVid.removeAttribute("autoplay");
-    craftVid.setAttribute("controls", "");
-    try { craftVid.pause(); } catch (e) { /* not playing yet — fine */ }
+  if (craftVid) {
+    var craftReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (!craftReduced && "IntersectionObserver" in window) {
+      var craftPlayed = false;
+      var craftObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            if (!craftPlayed) {
+              craftPlayed = true;
+              var pr = craftVid.play();
+              if (pr && pr.catch) pr.catch(function () { /* muted play refused — the poster stays */ });
+            }
+          } else if (!craftVid.ended) {
+            try { craftVid.pause(); } catch (e) { /* not playing — fine */ }
+          }
+        });
+      }, { threshold: 0.35 });
+      craftObs.observe(craftVid);
+    }
   }
   if (!orderItems.length) orderItems.push(newItem("baguette", "bride"));
   fillCountries();
