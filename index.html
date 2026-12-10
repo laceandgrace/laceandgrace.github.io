@@ -2597,9 +2597,11 @@ var CONFIG = {
     var q = new URLSearchParams(location.search);
     var src = "";
     var us = q.get("utm_source");
+    var shortSrc = q.get("src");
+    if (!us && shortSrc) us = ({ig:"instagram", fb:"facebook", wa:"whatsapp"})[shortSrc] || shortSrc;
     if (us) {
       src = us;
-      var um = q.get("utm_medium"); if (um) src += " / " + um;
+      var um = q.get("utm_medium") || (shortSrc==="ig" ? "bio" : shortSrc==="fb" ? "page" : ""); if (um) src += " / " + um;
       var uc = q.get("utm_campaign"); if (uc) src += " / " + uc;
     } else if (document.referrer) {
       try { src = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch (e) { src = ""; }
