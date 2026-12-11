@@ -3,7 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com https://www.google-analytics.com https://region1.google-analytics.com; media-src 'self'; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://region1.google-analytics.com https://www.facebook.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';" />
     <script>
+      /* Anti-clickjacking: GitHub Pages cannot send an X-Frame-Options
+         header, so the page refuses to stay inside anyone else's frame.
+         If framed, it breaks out to the top window; if the browser
+         blocks that, it hides itself instead of rendering framed. */
+      if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = "none"; } }
       /* Entering the site always starts at the very top. The browser
          is told here — before anything renders — never to restore the
          scroll position of a previous visit, and the pageshow hook in
@@ -2274,6 +2280,9 @@
                below it is the alternative door, and it sends this same
                built order. -->
           <form class="panel builder-panel order-form-panel" id="orderForm" novalidate>
+            <!-- Honeypot: invisible to humans, bots fill it — FormSubmit
+                 discards any submission where it is non-empty. -->
+            <input type="text" name="_honeypot" id="hpField" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" />
             <h3 data-i18n="builderTitle">Build Your Order</h3>
             <p class="sub" data-i18n="builderSub">Choose the order type first, then add every piece you want — any models, any colours, any quantities. One summary, one shipping fee for the whole order.</p>
             <label data-i18n="orderTypeL">Order type</label>
@@ -5145,11 +5154,12 @@ var lastConfirmation = null;
    snapshot of the live summary the customer just saw. Dress-service
    orders have no fixed price, so they get the quote message instead
    of deposit amounts. */
+function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 function showConfirmation(data, noScroll) {
   lastConfirmation = data;
   var h = "";
   h += '<p class="conf-swan" aria-hidden="true">🦢</p>';
-  h += "<h3>" + t("confTitle").replace("{name}", data.name.split(" ")[0]) + "</h3>";
+  h += "<h3>" + t("confTitle").replace("{name}", escHtml(data.name.split(" ")[0])) + "</h3>";
   h += '<p class="conf-ref-wrap"><span class="conf-ref"><span>' + t("confRefL") + "</span>" + data.ref + "</span></p>";
   h += '<p class="conf-sec-t">' + t("confSummaryT") + "</p>";
   h += '<div class="sum-box show">' + data.summaryHtml + "</div>";
@@ -6193,6 +6203,7 @@ function init() {
       _subject: "New Lace & Grace order — " + subjectPiece + " — " + name + " (" + ref + ")",
       _template: "table",
       _captcha: "false",
+      _honeypot: byId("hpField") ? byId("hpField").value : "",
       /* The customer receives a copy of this same order-details email,
          and replies to it land in her inbox address, not a no-reply. */
       _cc: email,
