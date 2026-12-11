@@ -3600,6 +3600,8 @@ var I18N = {
     confDepOf: "of your pieces",
     confDepBalance: "Balance on delivery",
     confPayBy: "Pay your deposit by:",
+    confReceiptNote: "After you send the deposit, tap the button below and send us a screenshot of the transfer receipt on WhatsApp — that confirms your order and starts production.",
+    confReceiptBtn: "Send the receipt on WhatsApp",
     confPaySoon: "We will send you the payment details to confirm your order.",
     confProduction: "Made in 2–4 days, plus delivery time.",
     confDepositConfirmed: "Your order is confirmed once your deposit arrives — production starts right after it.",
@@ -3897,6 +3899,8 @@ var I18N = {
     confDepOf: "من تمن القطع",
     confDepBalance: "الباقي عند الاستلام",
     confPayBy: "ادفعي المقدم عن طريق:",
+    confReceiptNote: "بعد ما تحوّلي المقدم، دوسي على الزرار اللي تحت وابعتي لنا سكرين شوت من إيصال التحويل على واتساب — كده طلبك بيتأكد والإنتاج بيبدأ.",
+    confReceiptBtn: "ابعتي صورة الإيصال على واتساب",
     confPaySoon: "هنبعتلك بيانات الدفع عشان تأكدي طلبك.",
     confProduction: "التنفيذ من ٢–٤ أيام + مدة الشحن",
     confDepositConfirmed: "طلبك بيتأكد أول ما يوصل المقدم — والإنتاج بيبدأ على طول بعده.",
@@ -5172,6 +5176,16 @@ function showConfirmation(data, noScroll) {
     if (ip) h += '<p class="conf-pay">InstaPay · <span class="conf-addr">' + ip + "</span></p>";
     if (vc) h += '<p class="conf-pay">Vodafone Cash · <span class="conf-addr">' + vc + "</span></p>";
     if (!ip || !vc) h += '<p class="conf-pay">' + t("confPaySoon") + "</p>";
+    /* Receipt proof, only when the customer chose a transfer method:
+       InstaPay or Vodafone Cash. The button opens WhatsApp with a
+       prefilled message carrying the order reference, so the customer
+       just attaches the receipt screenshot in the chat. No swan emoji
+       in the message (WhatsApp's redirect corrupts it). */
+    if ((data.pay === "InstaPay" || data.pay === "Vodafone Cash") && CONFIG.WHATSAPP_NUMBER) {
+      var rmsg = (lang === "ar" ? "أهلاً Lace & Grace\nبعت المقدم لطلبي " : "Hello Lace & Grace\nI sent the deposit for my order ") + data.ref + (lang === "ar" ? " — ودي صورة إيصال التحويل." : " — here is the transfer receipt.");
+      h += '<p class="conf-note">' + t("confReceiptNote") + "</p>";
+      h += '<p style="margin:12px 0 4px"><a class="btn btn-wa" href="https://wa.me/' + CONFIG.WHATSAPP_NUMBER + "?text=" + waEncode(rmsg) + '" target="_blank" rel="noopener">' + t("confReceiptBtn") + "</a></p>";
+    }
     if (data.dep.urgent) {
       h += '<p class="conf-note">' + t("confUrgentNote") + "</p>";
       h += '<p class="conf-note">' + t("confUrgentProduction") + "</p>";
@@ -6218,7 +6232,7 @@ function init() {
       btn.textContent = btnLabel;
       lgTrackPurchase(dep, ref);
       showConfirmation({
-        name: name, ref: ref, isDress: isDress, dep: dep,
+        name: name, ref: ref, isDress: isDress, dep: dep, pay: pay,
         summaryHtml: byId("oSummary").innerHTML
       });
     }).catch(function () {
