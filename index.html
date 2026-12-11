@@ -721,19 +721,20 @@
         font-size:clamp(3.1rem,6.9vw,5.5rem);line-height:1.02;margin:0 0 8px;
         text-shadow:0 1px 0 rgba(255,250,240,.35);
       }
-      /* The words under the name stay LIGHT, as the owner asked — a soft
-         warm sand tone with only a whisper of ivory glow behind them, so
-         they float gently over the pale silk of the photograph. */
+      /* The words under the name stay a soft warm sand tone — a
+         deeper bronze-brown, with a whisper of ivory glow behind
+         them, so they read clearly over the pale silk (the earlier
+         pale-gold tone was nearly illegible on the photograph). */
       .hero-tag{
-        font-family:var(--serif);font-style:italic;font-weight:500;color:#b39a6d;
+        font-family:var(--serif);font-style:italic;font-weight:500;color:#7a5c33;
         font-size:clamp(1.4rem,2.1vw,1.65rem);line-height:1.35;margin:0 0 14px;max-width:22rem;
-        text-shadow:0 1px 10px rgba(255,253,248,.75);
+        text-shadow:0 1px 12px rgba(255,253,248,.9);
       }
       html[lang="ar"] .hero-tag{font-style:normal}
       .hero-lede{
-        color:#bfa87e;font-weight:300;font-size:1.02rem;line-height:1.6;
+        color:#8a6d3f;font-weight:300;font-size:1.02rem;line-height:1.6;
         margin:0 0 26px;max-width:30rem;
-        text-shadow:0 1px 10px rgba(255,253,248,.75);
+        text-shadow:0 1px 12px rgba(255,253,248,.9);
       }
       .btn.btn-hero{
         background:rgba(255,250,240,.92);color:var(--ink);
@@ -992,6 +993,9 @@
          inside the form is set off by a dashed rule, so the form still
          reads as ONE continuous card, not two forms. */
       .order-form-panel{scroll-margin-top:96px}
+      /* Every section keeps its heading clear of the sticky header
+         when a nav link jumps to it. */
+      section.block{scroll-margin-top:96px}
       .form-details{border-top:1px dashed var(--champ);margin-top:26px;padding-top:24px}
       .wa-panel{margin-top:26px}
       .panel{background:var(--pearl);border:1px solid var(--line);border-radius:12px;padding:28px;box-shadow:0 14px 34px rgba(93,74,48,.08)}
@@ -1479,8 +1483,7 @@
       .ship-note{text-align:center;color:var(--body-text);margin:24px auto 0;max-width:42rem}
 
       /* Client words — the reviews section reads CONFIG.TESTIMONIALS;
-         while the array is empty it shows one graceful invitation line
-         instead of cards. */
+         while the array is empty the whole section stays hidden. */
       .reviews{padding-bottom:78px}
       .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
       @media (max-width:900px){ .reviews-grid{grid-template-columns:1fr} }
@@ -1882,7 +1885,7 @@
           <input type="search" id="searchInput" data-i18n-ph="searchPh" placeholder="Search the collection — a name, a colour, a material…" autocomplete="off" />
           <button class="search-close" id="searchClose" type="button" aria-label="Close">✕</button>
         </div>
-        <p class="search-hint" data-i18n="searchHint">Type a bag's name — or try “pearl”, “crystal”, “red”… Your premium pieces are waiting below.</p>
+        <p class="search-hint" data-i18n="searchHint">Type a bag's name — or try “pearl”, “crystal”, “red”… Your pieces are waiting below.</p>
         <div class="search-results" id="searchResults"></div>
       </div>
     </div>
@@ -2104,7 +2107,7 @@
             <div class="step"><h3 data-i18n="perk1t">Colours, Coordinated Personally</h3><p data-i18n="perk1p">We match the whole set's colours with you, one by one — to your dresses and your palette.</p></div>
             <div class="step"><h3 data-i18n="perk2t">One Shipment, One Fee</h3><p data-i18n="perk2p">The complete set travels together in a single shipment — one shipping fee for the whole set.</p></div>
             <div class="step"><h3 data-i18n="perk3t">Priority in the Atelier</h3><p data-i18n="perk3p">Bridal sets take priority in our production slots, so your set is ready well before the big day.</p></div>
-            <div class="step"><h3 data-i18n="perk4t">Code 1512, on the Whole Set</h3><p data-i18n="perk4p">Your invitation voucher applies once to the entire set — 10% off the full set price until 15 January.</p></div>
+            <div class="step"><h3 data-i18n="perk4t">Code 1512, on the Whole Set</h3><p data-i18n="perk4p">Your invitation voucher applies once to the entire set — 10% off the full set price until 15 January 2027.</p></div>
           </div>
           <div class="bridal-example">
             <h3 data-i18n="exT">An Example Set</h3>
@@ -2155,7 +2158,7 @@
             <div class="dress-path">
               <p class="dp-tag" data-i18n="dressPathATag">For a new dress</p>
               <h3 data-i18n="dressPathAT">Embroider Your Occasion Dress</h3>
-              <p data-i18n="dressPathAP">A new or plain dress, hand-embroidered for your night — evening soirées, birthdays, Qerat Fatha, engagements, Katb Ketab, weddings… any occasion worth shining at.</p>
+              <p data-i18n="dressPathAP">A new or plain dress, hand-embroidered for your night — evening soirées, birthdays, Qira'at al-Fatiha, engagements, Katb Ketab, weddings… any occasion worth shining at.</p>
             </div>
             <div class="dress-path">
               <p class="dp-tag" data-i18n="dressPathBTag">For a dress you own</p>
@@ -2168,6 +2171,7 @@
             <div class="step"><div class="num">II</div><h3 data-i18n="ds2t">We choose the design together</h3><p data-i18n="ds2p">Have a vision? We follow it. Not sure? We suggest embroidery designs made for your dress — and you choose the one you love.</p></div>
             <div class="step"><div class="num">III</div><h3 data-i18n="ds3t">Hand-embroidered for your night</h3><p data-i18n="ds3p">Pearls, crystals and lace placed by hand, finished in time for your occasion.</p></div>
           </div>
+          <p class="code-hint" style="text-align:center" data-i18n="dressFeeNote">Dress pickup fee: EGP 60 — the embroidery itself is priced in your personal quote.</p>
           <div class="tech-head">
             <h3 data-i18n="techTitle">What We Can Add</h3>
             <p data-i18n="techSub">Mix them, or choose just one — every addition is placed and sewn by hand.</p>
@@ -2211,13 +2215,12 @@
           <div class="craft-fig"><img src="a17.jpg" alt="A swan resting beside white lace and a string of pearls" width="736" height="1308" loading="lazy" decoding="async" /></div>
           <div>
             <h2 data-i18n="craftTitle">Slow Hands, Honest Pearls</h2>
-            <p data-i18n="craftP1">Lace &amp; Grace was born in Egypt, inspired by the swan — calm on the surface, tireless underneath. Each bag takes one to two full days of handwork: every pearl threaded, every crystal set, every satin pouch sewn and lined by the same pair of hands.</p>
+            <p data-i18n="craftP1">Lace &amp; Grace was born in Egypt, inspired by the swan — calm on the surface, tireless underneath. Each bag takes two to four full days of handwork: every pearl threaded, every crystal set, every satin pouch sewn and lined by the same pair of hands.</p>
             <p data-i18n="craftP2">We make to order, never in bulk — so the bag that arrives at your door was made for you, and only you.</p>
             <ul>
               <li data-i18n="craftL1">Hand-beaded in Egypt</li>
-              <li data-i18n="craftL2">Made to order — 1–2 days of handwork per piece</li>
+              <li data-i18n="craftL2">Made to order — 2–4 days of handwork per piece</li>
               <li data-i18n="craftL3">Satin-lined, finished and checked by hand</li>
-              <li data-i18n="craftL4">A made-to-measure wool plaid skirt joins the atelier soon</li>
             </ul>
           </div>
         </div>
@@ -2225,7 +2228,7 @@
 
       <!-- CLIENT WORDS — rendered from CONFIG.TESTIMONIALS (empty for
            now): real client words will appear here as cards; until
-           then the section shows one invitation line. -->
+           then the whole section stays hidden. -->
       <section class="block reviews" id="reviews">
         <div class="wrap">
           <div class="sec-head">
@@ -2320,7 +2323,7 @@
             </div>
 
             <div class="builder-shared">
-              <div>
+              <div id="govWrap">
                 <label for="oGov" data-i18n="fGovL">Governorate (Egypt)</label>
                 <select id="oGov"></select>
               </div>
@@ -2352,7 +2355,9 @@
                 <label class="pay-opt"><input type="radio" name="pay" value="Cash on Delivery" checked /><span><b data-i18n="payCash">Cash</b><small data-i18n="payCashSub">On delivery</small></span></label>
                 <label class="pay-opt"><input type="radio" name="pay" value="Visa" /><span><b>Visa</b><small data-i18n="payVisaSub">Secure link on confirmation</small></span></label>
                 <label class="pay-opt"><input type="radio" name="pay" value="InstaPay" /><span><b data-i18n="payInsta">InstaPay</b><small data-i18n="payInstaSub">Instant transfer on confirmation</small></span></label>
+                <label class="pay-opt"><input type="radio" name="pay" value="Vodafone Cash" /><span><b data-i18n="payVoda">Vodafone Cash</b><small data-i18n="payVodaSub">Mobile wallet transfer on confirmation</small></span></label>
               </div>
+              <p class="code-hint" data-i18n="depositNote">Your order is confirmed with a deposit — 30% for collection pieces, 50% for custom designs and bridal sets — by InstaPay or Vodafone Cash. The balance is cash on delivery.</p>
               <label for="fNotes" data-i18n="fNotesL">Notes (optional)</label>
               <input type="text" id="fNotes" />
               <button class="btn btn-solid full-btn" type="submit" data-i18n="formBtn">Send My Order</button>
@@ -2404,7 +2409,7 @@
             </details>
             <details class="faq-item">
               <summary data-i18n="faq3q">How can I pay?</summary>
-              <div class="faq-a"><p data-i18n="faq3a">By Visa, or cash on delivery — whichever suits you. Choose your way in the order form, or simply tell us on WhatsApp.</p></div>
+              <div class="faq-a"><p data-i18n="faq3a">By Visa, InstaPay, Vodafone Cash, or cash on delivery — whichever suits you. Choose your way in the order form, or simply tell us on WhatsApp. Your order is confirmed with a deposit — 30% for collection pieces, 50% for custom designs and bridal sets — paid by InstaPay or Vodafone Cash; the balance is cash on delivery.</p></div>
             </details>
             <details class="faq-item">
               <summary data-i18n="faq4q">Where do you deliver — and what does shipping cost?</summary>
@@ -2420,7 +2425,7 @@
             </details>
             <details class="faq-item">
               <summary data-i18n="faq7q">How does the dress service work?</summary>
-              <div class="faq-a"><p data-i18n="faq7a">In five steps: 1) Send us clear photos of your dress on WhatsApp — plus a photo of the look you want, if you have one. 2) We agree the design with you and send your personal quote. 3) You send us the dress. 4) We embroider and restyle her by hand. 5) Your dress travels back to you, ready for your night. The dress pickup fee and the return shipping are separate, and both are confirmed with your order.</p></div>
+              <div class="faq-a"><p data-i18n="faq7a">In five steps: 1) Send us clear photos of your dress on WhatsApp — plus a photo of the look you want, if you have one. 2) We agree the design with you and send your personal quote. 3) You send us the dress. 4) We embroider and restyle her by hand. 5) Your dress travels back to you, ready for your night. The dress pickup fee is EGP 60, and the return shipping is charged at your governorate rate — both are shown as separate lines, and the embroidery itself is priced in your personal quote.</p></div>
             </details>
             <details class="faq-item">
               <summary data-i18n="faq8q">Can I return or exchange my piece?</summary>
@@ -2428,7 +2433,7 @@
             </details>
             <details class="faq-item">
               <summary data-i18n="faq9q">What happens to my deposit if I cancel — or refuse delivery?</summary>
-              <div class="faq-a"><p data-i18n="faq9a">Cancel before production starts and your deposit is refunded in full. Once production has started, the deposit is non-refundable — it covers your piece's materials and handwork. Shipping fees are due on delivery; if you refuse to receive your order without a defect or an error on our side, the delivery and return shipping costs are deducted from your deposit and the remainder is refunded to you.</p></div>
+              <div class="faq-a"><p data-i18n="faq9a">Your deposit confirms your order — 30% for collection pieces, 50% for custom designs and bridal sets, paid by InstaPay or Vodafone Cash. Cancel before production starts and your deposit is refunded in full. Once production has started, the deposit is non-refundable — it covers your piece's materials and handwork. Shipping fees are due on delivery; if you refuse to receive your order without a defect or an error on our side, the delivery and return shipping costs are deducted from your deposit and the remainder is refunded to you.</p></div>
             </details>
             <details class="faq-item">
               <summary data-i18n="faq10q">In a hurry? Urgent orders</summary>
@@ -2459,7 +2464,7 @@
           </div>
         </div>
         <p class="foot-line" data-i18n="footLine">Carry the Grace. — Handmade evening bags from Egypt.</p>
-        <p class="fineprint" data-i18n="footFine">Prices are announced at launch — every piece is made to order, so yours is crafted after you order.</p>
+        <p class="fineprint" data-i18n="footFine">Every piece is made to order, so yours is crafted after you order. Prices include your choice of colour — and custom designs are made from your photo, in exactly your size.</p>
       </div>
     </footer>
 
@@ -2568,7 +2573,7 @@ var CONFIG = {
   DRESS_PICKUP_FEE: 60,
   /* Facebook Page link — paste the Page URL here when ready; the
      Facebook icon at the top of the page switches on automatically. */
-  FACEBOOK_PAGE: "https://www.facebook.com/share/19tXTe7g26/",
+  FACEBOOK_PAGE: "https://www.facebook.com/61596719207032/",
   INSTAGRAM: "https://www.instagram.com/lace_grace.eg/",
   /* The site's public address — used by the per-model share buttons
      (WhatsApp share / copy link), which must never read the address
@@ -2576,7 +2581,7 @@ var CONFIG = {
   SITE_URL: "https://laceandgrace.github.io/",
   /* Client reviews — THE one central list the "Words From Our
      Clients" section renders from. Empty for now: while it is empty
-     the section shows its invitation line and NO review cards, so
+     the section stays hidden and NO review cards are shown, so
      nothing is ever invented. To publish a real review, add one entry:
        { name: "Client's name",
          piece: "Model name (optional)",
@@ -2662,8 +2667,8 @@ var PRODUCTS = [
       ar: "باوتش من الساتان الأزرق الملكي مجمّع داخل إطار أكريليك شفاف مثقّب — هالة زخرفية، وليس يداً أبداً. تنساب حبات الخرز المتلألئة فوق الساتان كضوء على ماء بحيرة، وتُحمل بسلسلتها الذهبية المنتهية بجزء من الساتان الأزرق. جوهرة سهرة حقيقية، ومن أندر القطع في مصر."
     },
     specs: {
-      en: [["Materials", "Royal-blue satin, iridescent crystal beads, acrylic disc frame"], ["Carry", "Gold chain strap with a satin section — shoulder or hand"], ["Dimensions", "Round — Ø 20 cm circle, 9 cm deep"], ["Weight", "Approx. 450–470 g"], ["Closure", "Drawstring satin pouch with a magnetic snap"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "ساتان أزرق ملكي، خرز كريستال متلألئ، إطار قرص أكريليك"], ["الحمل", "سلسلة ذهبية بجزء من الساتان — على الكتف أو باليد"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٩ سم"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "باوتش برباط ساتان وقفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Royal-blue satin, iridescent crystal beads, acrylic disc frame"], ["Carry", "Gold chain strap with a satin section — shoulder or hand"], ["Dimensions", "Round — Ø 20 cm circle, 9 cm deep"], ["Weight", "Approx. 450–470 g"], ["Closure", "Drawstring satin pouch with a magnetic snap"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "ساتان أزرق ملكي، خرز كريستال متلألئ، إطار قرص أكريليك"], ["الحمل", "سلسلة ذهبية بجزء من الساتان — على الكتف أو باليد"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٩ سم"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "باوتش برباط ساتان وقفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a81.jpg", "a19.jpg", "a20.jpg"],
     alt: "Azure Royale — royal-blue satin pouch bag with iridescent beads and gold chain"
@@ -2681,8 +2686,8 @@ var PRODUCTS = [
       ar: "قلب تقدري تحمليه: كريستالات شفافة قزحية منسوجة يدوياً في قلب كامل، منحنياته السفلية بتذوب في شراشيب متدلية من سلاسل الخرز بتتحرك مع كل خطوة وبتتجمع في نقطة واحدة لامعة. بتتعلق من سلسلة فضية — على الكتف أو في الإيد — وببساطة مفيش زيها: لا في مصر ولا في أي حتة. ومن الداخل، مبطّنة بستان ناعم عالي الجودة. مقاساتها ووزنها تقديريان من صورها ويتم تأكيدهما عند الطلب."
     },
     specs: {
-      en: [["Materials", "Clear iridescent crystal beads"], ["Detail", "Hand-strung bead-chain fringes"], ["Carry", "Silver chain — shoulder or hand"], ["Dimensions", "Heart body approx. 19 × 15 cm, plus approx. 12 cm of fringes — estimated from photos"], ["Weight", "Approx. 600 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال شفاف قزحي"], ["التفاصيل", "شراشيب سلاسل خرز ملضومة يدوياً"], ["الحمل", "سلسلة فضية — على الكتف أو باليد"], ["المقاسات", "جسم القلب تقريباً ١٩ × ١٥ سم + شراشيب تقريباً ١٢ سم — مقدّرة من الصور"], ["الوزن", "تقريباً ٦٠٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Clear iridescent crystal beads"], ["Detail", "Hand-strung bead-chain fringes"], ["Carry", "Silver chain — shoulder or hand"], ["Dimensions", "Heart body approx. 19 × 15 cm, plus approx. 12 cm of fringes — estimated from photos"], ["Weight", "Approx. 600 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال شفاف قزحي"], ["التفاصيل", "شراشيب سلاسل خرز ملضومة يدوياً"], ["الحمل", "سلسلة فضية — على الكتف أو باليد"], ["المقاسات", "جسم القلب تقريباً ١٩ × ١٥ سم + شراشيب تقريباً ١٢ سم — مقدّرة من الصور"], ["الوزن", "تقريباً ٦٠٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a79.jpg"],
     alt: "Cœur — heart-shaped clear iridescent crystal bag with bead-chain fringes and silver chain"
@@ -2700,8 +2705,8 @@ var PRODUCTS = [
       ar: "مئات حبات اللؤلؤ الأبيض اللامع منسوجة يدوياً في شكل مستطيل أنيق ومتوّجة بيد من اللؤلؤ. صُنعت للعرائس والخطوبة والسهرات التي تستحق أن تُروى — شنطة لا مثيل لها في السوق المصري."
     },
     specs: {
-      en: [["Materials", "Hand-woven lustrous pearls"], ["Carry", "Pearl top handle"], ["Dimensions", "16 × 10 × 3 cm (W × H × D)"], ["Weight", "Approx. 450–470 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "لؤلؤ لامع منسوج يدوياً"], ["الحمل", "يد علوية من اللؤلؤ"], ["المقاسات", "١٦ × ١٠ × ٣ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Hand-woven lustrous pearls"], ["Carry", "Pearl top handle"], ["Dimensions", "16 × 10 × 3 cm (W × H × D)"], ["Weight", "Approx. 450–470 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "لؤلؤ لامع منسوج يدوياً"], ["الحمل", "يد علوية من اللؤلؤ"], ["المقاسات", "١٦ × ١٠ × ٣ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a5.jpg", "a23.jpg", "a24.jpg", "a82.jpg", "a83.jpg"],
     alt: "Ivory Perle — white pearl rectangular baguette bag with pearl handle"
@@ -2719,8 +2724,8 @@ var PRODUCTS = [
       ar: "كريستالات حمراء عميقة مرصّعة خرزة خرزة على هيكل مستطيل ثابت، بيد من الخرز وسلسلة ذهبية رفيعة. «جراند روبي» هي قلب أول إصدار من Lace & Grace — وتأتي بمقاسين، الكبير والصغير، لتناسب كل يد وكل سهرة."
     },
     specs: {
-      en: [["Materials", "Deep-red faceted crystal beads"], ["Carry", "Beaded top handle + fine gold chain"], ["Dimensions", "Grand: 23 × 14 × 7 cm (W × H × D) — Petite size also available"], ["Weight", "Approx. 620–640 g (Grand)"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال أحمر عميق متعدد الأوجه"], ["الحمل", "يد علوية من الخرز + سلسلة ذهبية رفيعة"], ["المقاسات", "الكبير: ٢٣ × ١٤ × ٧ سم (العرض × الارتفاع × العمق) — والمقاس الصغير متوفر أيضاً"], ["الوزن", "تقريباً ٦٢٠–٦٤٠ جرام (المقاس الكبير)"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Deep-red faceted crystal beads"], ["Carry", "Beaded top handle + fine gold chain"], ["Dimensions", "Grand: 23 × 14 × 7 cm (W × H × D) — Petite size also available"], ["Weight", "Approx. 620–640 g (Grand)"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال أحمر عميق متعدد الأوجه"], ["الحمل", "يد علوية من الخرز + سلسلة ذهبية رفيعة"], ["المقاسات", "الكبير: ٢٣ × ١٤ × ٧ سم (العرض × الارتفاع × العمق) — والمقاس الصغير متوفر أيضاً"], ["الوزن", "تقريباً ٦٢٠–٦٤٠ جرام (المقاس الكبير)"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a25.jpg", "a26.jpg", "a27.jpg"],
     alt: "Grande Ruby — red crystal beaded bag with beaded handle"
@@ -2738,8 +2743,8 @@ var PRODUCTS = [
       ar: "جوهرة صغيرة بمعنى الكلمة: كريستالات حمراء عميقة متعددة الأوجه منسوجة يدوياً على هيكل مدمج، بيد علوية من الخرز الأحمر وسلسلة خرز حمراء طويلة تسمح بلبسها كروس أو على الكتف. صغيرة في الحجم، مستحيل ما تتلاحظش — «بيتيت سيريز» هي اللمعة اللي أي فستان سادة كان مستنيها."
     },
     specs: {
-      en: [["Materials", "Deep-red faceted crystal beads"], ["Carry", "Beaded top handle + long red beaded cross-body strap"], ["Dimensions", "14 × 10 × 5 cm (W × H × D)"], ["Weight", "Approx. 390–410 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال أحمر عميق متعدد الأوجه"], ["الحمل", "يد علوية من الخرز + سلسلة خرز حمراء طويلة للبس الكروس"], ["المقاسات", "١٤ × ١٠ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٣٩٠–٤١٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Deep-red faceted crystal beads"], ["Carry", "Beaded top handle + long red beaded cross-body strap"], ["Dimensions", "14 × 10 × 5 cm (W × H × D)"], ["Weight", "Approx. 390–410 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال أحمر عميق متعدد الأوجه"], ["الحمل", "يد علوية من الخرز + سلسلة خرز حمراء طويلة للبس الكروس"], ["المقاسات", "١٤ × ١٠ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٣٩٠–٤١٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a28.jpg", "a29.png"],
     alt: "Petite Cerise — small red crystal beaded bag with long red beaded cross-body strap"
@@ -2757,8 +2762,8 @@ var PRODUCTS = [
       ar: "آلاف حبات الكريستال الأسود الفاحم متعدد الأوجه، مرصّعة خرزة خرزة ومتوّجة بإطار فضي لامع وقفل معدني كلاسيكي (kiss-lock) يقفل بصوت يطمن. احمليها من يدها العلوية من الخرز الأسود، أو سيبي السلسلة الفضية القابلة للفصل تلبسها كروس — «نوار إيكلا» هي أناقة السهرات الرسمية في كف إيدك."
     },
     specs: {
-      en: [["Materials", "Jet-black faceted crystal beads, silver-tone metal frame"], ["Closure", "Kiss-lock clasp on a polished metal frame"], ["Carry", "Black beaded top handle + detachable silver cross-body chain"], ["Dimensions", "21 × 18 × 11 cm (W × H × D)"], ["Weight", "Approx. 830–850 g"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال أسود فاحم متعدد الأوجه، إطار معدني فضي"], ["الإغلاق", "قفل معدني (kiss-lock) على إطار لامع"], ["الحمل", "يد علوية من الخرز الأسود + سلسلة فضية قابلة للفصل للبس الكروس"], ["المقاسات", "٢١ × ١٨ × ١١ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٨٣٠–٨٥٠ جرام"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Jet-black faceted crystal beads, silver-tone metal frame"], ["Closure", "Kiss-lock clasp on a polished metal frame"], ["Carry", "Black beaded top handle + detachable silver cross-body chain"], ["Dimensions", "21 × 18 × 11 cm (W × H × D)"], ["Weight", "Approx. 830–850 g"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال أسود فاحم متعدد الأوجه، إطار معدني فضي"], ["الإغلاق", "قفل معدني (kiss-lock) على إطار لامع"], ["الحمل", "يد علوية من الخرز الأسود + سلسلة فضية قابلة للفصل للبس الكروس"], ["المقاسات", "٢١ × ١٨ × ١١ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٨٣٠–٨٥٠ جرام"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a30.png", "a31.png", "a32.jpg", "a33.png"],
     alt: "Noir Éclat — black crystal bag with silver kiss-lock frame, silver chain and beaded handle"
@@ -2776,8 +2781,8 @@ var PRODUCTS = [
       ar: "نفس شكل «جراند روبي» المحبوب لكن بكريستال أسود فاحم — نفس الهيكل الثابت واليد الخرزية والسلسلة الذهبية، باللون الذي يناسب كل شيء بعد حلول الليل. لو هتاخدي شنطة واحدة بس للسهرة، خدي دي."
     },
     specs: {
-      en: [["Materials", "Jet-black faceted crystal beads"], ["Carry", "Beaded top handle + fine gold chain"], ["Dimensions", "18 × 14 × 7 cm (W × H × D)"], ["Weight", "Approx. 450–470 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال أسود فاحم متعدد الأوجه"], ["الحمل", "يد علوية من الخرز + سلسلة ذهبية رفيعة"], ["المقاسات", "١٨ × ١٤ × ٧ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Jet-black faceted crystal beads"], ["Carry", "Beaded top handle + fine gold chain"], ["Dimensions", "18 × 14 × 7 cm (W × H × D)"], ["Weight", "Approx. 450–470 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال أسود فاحم متعدد الأوجه"], ["الحمل", "يد علوية من الخرز + سلسلة ذهبية رفيعة"], ["المقاسات", "١٨ × ١٤ × ٧ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a34.jpg", "a35.jpg", "a36.jpg"],
     alt: "Noir Cristal — black crystal beaded bag with beaded handle"
@@ -2795,8 +2800,8 @@ var PRODUCTS = [
       ar: "لونان من اللؤلؤ ونقشة واحدة ما تتنسيش: لؤلؤ أبيض لامع ولؤلؤ أسود براق منسوجان يدوياً في شرائط وكتل متناوبة، واليد مموّجة باللونين، وردة لؤلؤ صغيرة مزهرة على جنبها. «ديو بيرل» هي الأبيض والأسود في أرقّ صورة — الشنطة اللي تحوّل الفستان الأسود لتصريح أناقة."
     },
     specs: {
-      en: [["Materials", "Hand-woven white & black pearls"], ["Detail", "Hand-beaded pearl flower at the side"], ["Carry", "Mixed black & white pearl top handle"], ["Dimensions", "22 × 18 × 7 cm (W × H × D)"], ["Weight", "Approx. 1,000–1,020 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "لؤلؤ أبيض وأسود منسوج يدوياً"], ["التفاصيل", "وردة لؤلؤ مصنوعة يدوياً على الجنب"], ["الحمل", "يد علوية من اللؤلؤ الأبيض والأسود المختلط"], ["المقاسات", "٢٢ × ١٨ × ٧ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ١٠٠٠–١٠٢٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Hand-woven white & black pearls"], ["Detail", "Hand-beaded pearl flower at the side"], ["Carry", "Mixed black & white pearl top handle"], ["Dimensions", "22 × 18 × 7 cm (W × H × D)"], ["Weight", "Approx. 1,000–1,020 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "لؤلؤ أبيض وأسود منسوج يدوياً"], ["التفاصيل", "وردة لؤلؤ مصنوعة يدوياً على الجنب"], ["الحمل", "يد علوية من اللؤلؤ الأبيض والأسود المختلط"], ["المقاسات", "٢٢ × ١٨ × ٧ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ١٠٠٠–١٠٢٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a37.jpg", "a38.png", "a39.png"],
     alt: "Duo Perle — black and white pearl beaded bag with pearl flower detail and mixed pearl handle"
@@ -2814,8 +2819,8 @@ var PRODUCTS = [
       ar: "دائرة كاملة من خرز ذهبي بلون الشمبين وحبات اللؤلؤ، تُحمل بحلقتين ذهبيتين توأم. «هالو دور» تلتقط ضوء الشموع من كل زاوية — ليست مجرد شنطة، بل منحوتة صغيرة تحملينها."
     },
     specs: {
-      en: [["Materials", "Champagne-gold beads & pearls"], ["Carry", "Twin gold ring handles"], ["Dimensions", "Round — Ø 20 cm circle, 7 cm deep"], ["Weight", "Approx. 470–490 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز ذهبي شمبين ولؤلؤ"], ["الحمل", "حلقتان ذهبيتان توأم"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٧ سم"], ["الوزن", "تقريباً ٤٧٠–٤٩٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Champagne-gold beads & pearls"], ["Carry", "Twin gold ring handles"], ["Dimensions", "Round — Ø 20 cm circle, 7 cm deep"], ["Weight", "Approx. 470–490 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز ذهبي شمبين ولؤلؤ"], ["الحمل", "حلقتان ذهبيتان توأم"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٧ سم"], ["الوزن", "تقريباً ٤٧٠–٤٩٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a40.jpg", "a41.jpg"],
     alt: "Halo d'Or — round gold and pearl beaded circle bag with gold ring handles"
@@ -2833,8 +2838,8 @@ var PRODUCTS = [
       ar: "أصغر شنطة لؤلؤ في المجموعة: جسم أنيق من اللؤلؤ المنسوج يدوياً ويد من اللؤلؤ، مع حزام لؤلؤ طويل قابل للفصل عشان تلبسيها كروس. من قهوة الصبح لفرح نص الليل، «بيتيت بيرل» معاكي في كل حتة."
     },
     specs: {
-      en: [["Materials", "Hand-woven white pearls"], ["Carry", "Pearl handle + detachable long pearl cross-body strap"], ["Dimensions", "16 × 14 × 3 cm (W × H × D)"], ["Weight", "Approx. 350–370 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "لؤلؤ أبيض منسوج يدوياً"], ["الحمل", "يد لؤلؤ + حزام لؤلؤ طويل قابل للفصل"], ["المقاسات", "١٦ × ١٤ × ٣ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٣٥٠–٣٧٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Hand-woven white pearls"], ["Carry", "Pearl handle + detachable long pearl cross-body strap"], ["Dimensions", "16 × 14 × 3 cm (W × H × D)"], ["Weight", "Approx. 350–370 g"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "لؤلؤ أبيض منسوج يدوياً"], ["الحمل", "يد لؤلؤ + حزام لؤلؤ طويل قابل للفصل"], ["المقاسات", "١٦ × ١٤ × ٣ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٣٥٠–٣٧٠ جرام"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a42.jpg", "a43.jpg"],
     alt: "Petite Perle — small white pearl bag with pearl handle and cross-body strap"
@@ -2852,8 +2857,8 @@ var PRODUCTS = [
       ar: "التوأم الأسود لعائلة الباوتش الساتان: ساتان أسود مجمّع داخل إطار أكريليك شفاف، مغسول بخرز متلألئ ويُحمل بسلسلة ذهبية بجزء من الساتان. سهرة خالصة — فستان الشنط الأسود الصغير."
     },
     specs: {
-      en: [["Materials", "Black satin, iridescent beads, acrylic disc frame"], ["Carry", "Gold chain strap with a satin section"], ["Dimensions", "Round — Ø 20 cm circle, 9 cm deep"], ["Weight", "Approx. 450–470 g"], ["Closure", "Drawstring satin pouch with a magnetic snap"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "ساتان أسود، خرز متلألئ، إطار قرص أكريليك"], ["الحمل", "سلسلة ذهبية بجزء من الساتان"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٩ سم"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "باوتش برباط ساتان وقفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Black satin, iridescent beads, acrylic disc frame"], ["Carry", "Gold chain strap with a satin section"], ["Dimensions", "Round — Ø 20 cm circle, 9 cm deep"], ["Weight", "Approx. 450–470 g"], ["Closure", "Drawstring satin pouch with a magnetic snap"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "ساتان أسود، خرز متلألئ، إطار قرص أكريليك"], ["الحمل", "سلسلة ذهبية بجزء من الساتان"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٩ سم"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "باوتش برباط ساتان وقفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a44.jpg"],
     alt: "Noir Velours — black satin pouch bag with iridescent beads and gold chain"
@@ -2871,8 +2876,8 @@ var PRODUCTS = [
       ar: "سماء ليلية تقدري تحمليها: آلاف حبات الكريستال متعدد الأوجه مرصّعة يدوياً، تنساب من الأسود الفاحم عند قاعدتها وتتناثر صاعدة كالنجوم، ثم تذوب في نور فضي خالص عند أعلاها. يد فضية مزخرفة — محفورة ومرصّعة بوردات من الكريستال — تتوّج إطاراً فضياً لامعاً، وقفلها المعدني يقفل كأنه نهاية سر جميل. ومن الداخل، مبطّنة بستان ناعم عالي الجودة."
     },
     specs: {
-      en: [["Materials", "Black & clear faceted crystal beads, silver-tone metal frame"], ["Closure", "Kiss-lock clasp on a polished metal frame"], ["Carry", "Ornate silver top handle with crystal rosettes"], ["Dimensions", "21 × 13 × 5 cm (W × H × D)"], ["Weight", "Approx. 750–770 g"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال أسود وشفاف متعدد الأوجه، إطار معدني فضي"], ["الإغلاق", "قفل معدني (kiss-lock) على إطار لامع"], ["الحمل", "يد علوية فضية مزخرفة بوردات كريستال"], ["المقاسات", "٢١ × ١٣ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٧٥٠–٧٧٠ جرام"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Black & clear faceted crystal beads, silver-tone metal frame"], ["Closure", "Kiss-lock clasp on a polished metal frame"], ["Carry", "Ornate silver top handle with crystal rosettes"], ["Dimensions", "21 × 13 × 5 cm (W × H × D)"], ["Weight", "Approx. 750–770 g"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال أسود وشفاف متعدد الأوجه، إطار معدني فضي"], ["الإغلاق", "قفل معدني (kiss-lock) على إطار لامع"], ["الحمل", "يد علوية فضية مزخرفة بوردات كريستال"], ["المقاسات", "٢١ × ١٣ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٧٥٠–٧٧٠ جرام"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a45.png", "a46.png"],
     alt: "Nuit Étoilée — black-to-silver ombré crystal bag with ornate silver handle and kiss-lock frame"
@@ -2890,8 +2895,8 @@ var PRODUCTS = [
       ar: "اللؤلؤ في أكمل صوره: مئات حبات اللؤلؤ العاجي منسوجة يدوياً في جسم واحد متوهّج بلا فواصل، يتوّجه إطار ذهبي لامع وقفل كروي كلاسيكي ويد ذهبية أنيقة. افتحيها وهتلاقي بطانة ستان شمبين عالية الجودة. «بيرل رويال» هي الشنطة اللي اتعملت للعرائس — ولكل ليلة عايزة تبقى ملكية."
     },
     specs: {
-      en: [["Materials", "Hand-woven ivory pearls, gold-tone metal frame"], ["Closure", "Kiss-lock ball clasp on a polished gold frame"], ["Carry", "Gold metal top handle"], ["Dimensions", "21 × 14 × 5 cm (W × H × D)"], ["Weight", "Approx. 750–770 g"], ["Lining", "High-quality champagne satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "لؤلؤ عاجي منسوج يدوياً، إطار معدني ذهبي"], ["الإغلاق", "قفل كروي معدني (kiss-lock) على إطار ذهبي لامع"], ["الحمل", "يد علوية معدنية ذهبية"], ["المقاسات", "٢١ × ١٤ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٧٥٠–٧٧٠ جرام"], ["البطانة", "بطانة ستان شمبين عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Hand-woven ivory pearls, gold-tone metal frame"], ["Closure", "Kiss-lock ball clasp on a polished gold frame"], ["Carry", "Gold metal top handle"], ["Dimensions", "21 × 14 × 5 cm (W × H × D)"], ["Weight", "Approx. 750–770 g"], ["Lining", "High-quality champagne satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "لؤلؤ عاجي منسوج يدوياً، إطار معدني ذهبي"], ["الإغلاق", "قفل كروي معدني (kiss-lock) على إطار ذهبي لامع"], ["الحمل", "يد علوية معدنية ذهبية"], ["المقاسات", "٢١ × ١٤ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٧٥٠–٧٧٠ جرام"], ["البطانة", "بطانة ستان شمبين عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a47.png", "a48.jpg"],
     alt: "Perle Royale — ivory pearl bag with polished gold frame, kiss-lock ball clasp and gold handle"
@@ -2909,8 +2914,8 @@ var PRODUCTS = [
       ar: "حفنة من نور الشمس: خرز كريستال ذهبي شمبين متعدد الأوجه يغطيها من أولها لآخرها — الجسم واليد المنسوجة من نفس الكريستال — ويكمّلها قفل كروي ذهبي على إطار لامع. صغيرة في الحجم وكبيرة في اللمعان، «سوليي دور» معمولة للأفراح والسهرات اللي النور فيها بيلعب."
     },
     specs: {
-      en: [["Materials", "Champagne-gold faceted crystal beads"], ["Closure", "Kiss-lock ball clasp on a gold-tone frame"], ["Carry", "Crystal-beaded top handle"], ["Dimensions", "18 × 10 × 5 cm (W × H × D)"], ["Weight", "Approx. 650–670 g"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال ذهبي شمبين متعدد الأوجه"], ["الإغلاق", "قفل كروي معدني (kiss-lock) على إطار ذهبي"], ["الحمل", "يد علوية منسوجة من الكريستال"], ["المقاسات", "١٨ × ١٠ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٦٥٠–٦٧٠ جرام"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Champagne-gold faceted crystal beads"], ["Closure", "Kiss-lock ball clasp on a gold-tone frame"], ["Carry", "Crystal-beaded top handle"], ["Dimensions", "18 × 10 × 5 cm (W × H × D)"], ["Weight", "Approx. 650–670 g"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال ذهبي شمبين متعدد الأوجه"], ["الإغلاق", "قفل كروي معدني (kiss-lock) على إطار ذهبي"], ["الحمل", "يد علوية منسوجة من الكريستال"], ["المقاسات", "١٨ × ١٠ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٦٥٠–٦٧٠ جرام"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a49.png", "a50.png"],
     alt: "Soleil d'Or — champagne-gold crystal bag with beaded handle and gold kiss-lock clasp"
@@ -2928,8 +2933,8 @@ var PRODUCTS = [
       ar: "أحمر ياقوتي عميق، خرزة فوق خرزة: كريستالات حمراء متعددة الأوجه مرصّعة يدوياً بالكامل داخل إطار فضي لامع بقفل معدني، ويد فضية مزخرفة بعناقيد من الكريستال. احمليها من يدها، أو ركّبي السلسلة الفضية والبسيها كروس — «إيكارلات» هي الشرارة اللي فستانك الأسود كان مستنيها."
     },
     specs: {
-      en: [["Materials", "Deep ruby-red faceted crystal beads, silver-tone metal frame"], ["Closure", "Kiss-lock clasp on a polished metal frame"], ["Carry", "Ornate silver top handle + detachable silver cross-body chain"], ["Dimensions", "21 × 13 × 5 cm (W × H × D)"], ["Weight", "Approx. 750–770 g"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال أحمر ياقوتي متعدد الأوجه، إطار معدني فضي"], ["الإغلاق", "قفل معدني (kiss-lock) على إطار لامع"], ["الحمل", "يد علوية فضية مزخرفة + سلسلة فضية قابلة للفصل للبس الكروس"], ["المقاسات", "٢١ × ١٣ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٧٥٠–٧٧٠ جرام"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Deep ruby-red faceted crystal beads, silver-tone metal frame"], ["Closure", "Kiss-lock clasp on a polished metal frame"], ["Carry", "Ornate silver top handle + detachable silver cross-body chain"], ["Dimensions", "21 × 13 × 5 cm (W × H × D)"], ["Weight", "Approx. 750–770 g"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال أحمر ياقوتي متعدد الأوجه، إطار معدني فضي"], ["الإغلاق", "قفل معدني (kiss-lock) على إطار لامع"], ["الحمل", "يد علوية فضية مزخرفة + سلسلة فضية قابلة للفصل للبس الكروس"], ["المقاسات", "٢١ × ١٣ × ٥ سم (العرض × الارتفاع × العمق)"], ["الوزن", "تقريباً ٧٥٠–٧٧٠ جرام"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a51.png", "a52.png"],
     alt: "Écarlate — ruby-red crystal bag with silver kiss-lock frame, ornate handle and detachable silver chain"
@@ -2939,16 +2944,16 @@ var PRODUCTS = [
     name: "Noir Diagonale",
     kind: { en: "Black Crystal Bag with Silver Diagonal ★ Premium", ar: "شنطة كريستال سوداء بخط فضي مائل ★ بريميوم" },
     short: {
-      en: "Jet-black crystals cut by a sweeping diagonal of clear silver crystals, crowned with a crystal handle.",
-      ar: "كريستال أسود فاحم يشقّه خط مائل من الكريستال الفضي الشفاف، يتوّجه يد من الكريستال."
+      en: "Jet-black crystals cut by a diagonal of clear silver crystals.",
+      ar: "كريستال أسود يشقّه خط فضي مائل."
     },
     desc: {
       en: "One bold line of light across a sea of black: thousands of jet-black faceted crystals, woven entirely by hand, are cut by a sweeping diagonal band of clear, silver-bright crystals that rises into a matching crystal top handle. Graphic, modern and unmistakably evening — Noir Diagonale is the bag that turns a simple black dress into a look. Inside, she is lined in soft, high-quality satin. Her dimensions and weight are estimated from her photographs and confirmed at ordering.",
       ar: "خط واحد جريء من النور عبر بحر من الأسود: آلاف حبات الكريستال الأسود الفاحم متعدد الأوجه، منسوجة يدوياً بالكامل، يشقّها شريط مائل انسيابي من الكريستال الشفاف اللامع كالفضة يصعد ليتحوّل إلى يد علوية من نفس الكريستال. جريئة وعصرية وسهرة بامتياز — «نوار دياجونال» هي الشنطة اللي تحوّل الفستان الأسود البسيط لإطلالة كاملة. ومن الداخل، مبطّنة بستان ناعم عالي الجودة. مقاساتها ووزنها تقديريان من صورها ويتم تأكيدهما عند الطلب."
     },
     specs: {
-      en: [["Materials", "Jet-black & clear faceted crystal beads"], ["Carry", "Crystal top handle"], ["Dimensions", "21 × 13 × 5 cm (W × H × D) — approx., estimated from photos"], ["Weight", "Approx. 700–720 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال أسود فاحم وشفاف متعدد الأوجه"], ["الحمل", "يد علوية من الكريستال"], ["المقاسات", "٢١ × ١٣ × ٥ سم (العرض × الارتفاع × العمق) — تقريبياً، مقدّرة من الصور"], ["الوزن", "تقريباً ٧٠٠–٧٢٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Jet-black & clear faceted crystal beads"], ["Carry", "Crystal top handle"], ["Dimensions", "21 × 13 × 5 cm (W × H × D) — approx., estimated from photos"], ["Weight", "Approx. 700–720 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال أسود فاحم وشفاف متعدد الأوجه"], ["الحمل", "يد علوية من الكريستال"], ["المقاسات", "٢١ × ١٣ × ٥ سم (العرض × الارتفاع × العمق) — تقريبياً، مقدّرة من الصور"], ["الوزن", "تقريباً ٧٠٠–٧٢٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a53.png", "a54.png"],
     alt: "Noir Diagonale — black crystal bag with a diagonal band of clear crystals and a crystal top handle"
@@ -2966,8 +2971,8 @@ var PRODUCTS = [
       ar: "أسود، بس مش أسود وبس: آلاف حبات الكريستال الأسود القزحي بتتلوّن بين البنفسجي والأزرق والأخضر مع حركة النور، منسوجة يدوياً في جسم منحوت كتفه بيطلع قطرياً ليد إطار مربعة معمارية من نفس الكريستال. صغيرة ومقصودة، «إيريس» بتتمسك في الإيد أو بتتلبس كروس بسلسلتها الذهبية الطويلة القابلة للفصل. ومن الداخل، مبطّنة بستان ناعم عالي الجودة. مقاساتها ووزنها تقديريان من صورها ويتم تأكيدهما عند الطلب."
     },
     specs: {
-      en: [["Materials", "Iridescent black faceted crystal beads"], ["Carry", "Square crystal frame handle + detachable long gold cross-body chain"], ["Dimensions", "18 × 13 × 5 cm (W × H × D) — approx., estimated from photos"], ["Weight", "Approx. 550–600 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال أسود قزحي متعدد الأوجه"], ["الحمل", "يد إطار مربعة من الكريستال + سلسلة ذهبية طويلة قابلة للفصل للبس الكروس"], ["المقاسات", "١٨ × ١٣ × ٥ سم (العرض × الارتفاع × العمق) — تقريبياً، مقدّرة من الصور"], ["الوزن", "تقريباً ٥٥٠–٦٠٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Iridescent black faceted crystal beads"], ["Carry", "Square crystal frame handle + detachable long gold cross-body chain"], ["Dimensions", "18 × 13 × 5 cm (W × H × D) — approx., estimated from photos"], ["Weight", "Approx. 550–600 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال أسود قزحي متعدد الأوجه"], ["الحمل", "يد إطار مربعة من الكريستال + سلسلة ذهبية طويلة قابلة للفصل للبس الكروس"], ["المقاسات", "١٨ × ١٣ × ٥ سم (العرض × الارتفاع × العمق) — تقريبياً، مقدّرة من الصور"], ["الوزن", "تقريباً ٥٥٠–٦٠٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a84.jpg", "a85.jpg"],
     alt: "Iris — iridescent black crystal bag with square frame handle and detachable gold chain"
@@ -2977,16 +2982,16 @@ var PRODUCTS = [
     name: "Pearl Mermaid",
     kind: { en: "White Crystal Satin Pouch", ar: "باوتش ساتان أبيض بالكريستال" },
     short: {
-      en: "Azure Royale's white-crystal twin — ivory satin gathered in a crystal-beaded acrylic frame, carried by a gold chain.",
-      ar: "توأم «أزور رويال» بالكريستال الأبيض — ساتان عاجي داخل إطار أكريليك مرصّع بالكريستال، يُحمل بسلسلة ذهبية."
+      en: "Azure Royale's white-crystal twin, on a gold chain.",
+      ar: "توأم «أزور رويال» بالكريستال الأبيض، بسلسلة ذهبية."
     },
     desc: {
       en: "Azure Royale's sister, born in white: an ivory-white satin pouch gathered inside the same clear, perforated acrylic frame — a decorative halo, never a handle — while cascades of iridescent white crystal beads pour over the satin like foam on lake water. She is carried by her gold chain, finished with a section of matching white satin. The most precious piece in the collection, and the one that glows in every light.",
       ar: "أخت «أزور رويال» وُلدت بالأبيض: باوتش من الساتان الأبيض العاجي مجمّع داخل نفس الإطار الأكريليك الشفاف المثقّب — هالة زخرفية، وليس يداً أبداً — بينما تنساب شلالات من خرز الكريستال الأبيض المتلألئ فوق الساتان كرغوة على ماء بحيرة. تُحمل بسلسلتها الذهبية المنتهية بجزء من الساتان الأبيض. أثمن قطعة في المجموعة، واللي بتلمع في أي نور."
     },
     specs: {
-      en: [["Materials", "Ivory-white satin, iridescent white crystal beads, acrylic disc frame"], ["Carry", "Gold chain strap with a satin section — shoulder or hand"], ["Dimensions", "Round — Ø 20 cm circle, 9 cm deep"], ["Weight", "Approx. 450–470 g"], ["Closure", "Drawstring satin pouch with a magnetic snap"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "ساتان أبيض عاجي، خرز كريستال أبيض متلألئ، إطار قرص أكريليك"], ["الحمل", "سلسلة ذهبية بجزء من الساتان — على الكتف أو باليد"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٩ سم"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "باوتش برباط ساتان وقفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Ivory-white satin, iridescent white crystal beads, acrylic disc frame"], ["Carry", "Gold chain strap with a satin section — shoulder or hand"], ["Dimensions", "Round — Ø 20 cm circle, 9 cm deep"], ["Weight", "Approx. 450–470 g"], ["Closure", "Drawstring satin pouch with a magnetic snap"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "ساتان أبيض عاجي، خرز كريستال أبيض متلألئ، إطار قرص أكريليك"], ["الحمل", "سلسلة ذهبية بجزء من الساتان — على الكتف أو باليد"], ["المقاسات", "دائرية — دائرة ٢٠ سم، والعمق ٩ سم"], ["الوزن", "تقريباً ٤٥٠–٤٧٠ جرام"], ["الإغلاق", "باوتش برباط ساتان وقفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a21.png", "a22.png"],
     alt: "Pearl Mermaid — white satin pouch bag with iridescent white crystal beads and gold chain"
@@ -2996,16 +3001,16 @@ var PRODUCTS = [
     name: "Aria",
     kind: { en: "Crystal Fan Bag with Silk Fringes ★ Premium · Three Colours", ar: "شنطة مروحية كريستال بشراشيب حريرية ★ بريميوم · ثلاثة ألوان" },
     short: {
-      en: "A wide fan of faceted crystals above a waterfall of silk fringes — in black, chocolate brown or off-white.",
-      ar: "مروحة واسعة من الكريستال متعدد الأوجه فوق شلال من الشراشيب الحريرية — بالأسود أو البني الشوكولاتة أو الأوف وايت."
+      en: "A wide fan of crystals above silk fringes, in three colours.",
+      ar: "مروحة واسعة من الكريستال فوق شراشيب حريرية، بثلاثة ألوان."
     },
     desc: {
       en: "The most theatrical piece we have ever made: a wide fan panel of faceted crystals, crowned with a wrapped ring handle, pours into long, dense silk fringes that fall in a perfect U and sway like water when you walk. Aria comes in three colours — jet black, chocolate brown and off-white — each one a different mood of the same aria. Inside, she is lined in soft, high-quality satin. Her dimensions and weight are estimated from her photographs and confirmed at ordering.",
       ar: "أكثر قطعة مسرحية عملناها على الإطلاق: لوح مروحي واسع من الكريستال متعدد الأوجه، متوّج بيد حلقة ملفوفة، بينساب في شراشيب حريرية طويلة وكثيفة بتنزل على شكل U كامل وبتتمايل زي المية وانتي ماشية. «آريا» بتيجي بثلاثة ألوان — أسود فاحم وبني شوكولاتة وأوف وايت — وكل لون مزاج مختلف لنفس اللحن. ومن الداخل، مبطّنة بستان ناعم عالي الجودة. مقاساتها ووزنها تقديريان من صورها ويتم تأكيدهما عند الطلب."
     },
     specs: {
-      en: [["Materials", "Faceted crystal beads & silk-thread fringes"], ["Carry", "Wrapped ring top handle"], ["Dimensions", "Panel approx. 25 × 15 cm, plus approx. 22 cm of fringes (total length approx. 37 cm) — estimated from photos"], ["Weight", "Approx. 800 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال متعدد الأوجه وشراشيب خيوط حريرية"], ["الحمل", "يد علوية حلقة ملفوفة"], ["المقاسات", "اللوح تقريباً ٢٥ × ١٥ سم + شراشيب تقريباً ٢٢ سم (الطول الكلي تقريباً ٣٧ سم) — مقدّرة من الصور"], ["الوزن", "تقريباً ٨٠٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Faceted crystal beads & silk-thread fringes"], ["Carry", "Wrapped ring top handle"], ["Dimensions", "Panel approx. 25 × 15 cm, plus approx. 22 cm of fringes (total length approx. 37 cm) — estimated from photos"], ["Weight", "Approx. 800 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال متعدد الأوجه وشراشيب خيوط حريرية"], ["الحمل", "يد علوية حلقة ملفوفة"], ["المقاسات", "اللوح تقريباً ٢٥ × ١٥ سم + شراشيب تقريباً ٢٢ سم (الطول الكلي تقريباً ٣٧ سم) — مقدّرة من الصور"], ["الوزن", "تقريباً ٨٠٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a86.jpg", "a87.jpg", "a88.jpg"],
     alt: "Aria — crystal fan bag with wrapped ring handle and long silk fringes, in black, chocolate brown and off-white"
@@ -3023,8 +3028,8 @@ var PRODUCTS = [
       ar: "البرونز، خرزة خرزة: خرز كريستال كبير وسميك متعدد الأوجه بلون برونزي معدني عميق، منسوج يدوياً في توت ثابت الشكل، وإيديها القوس المربعين التوأم طالعين من نفس الخرز — من غير معدن ولا فريم، كريستال وبس. دافية زي شمس آخر النهار وتقيلة بالشغل اليدوي، «رامي» هي التوت اللي تحوّل اليوم العادي لمناسبة. ومن الداخل، مبطّنة بستان ناعم عالي الجودة. مقاساتها ووزنها تقديريان من صورها ويتم تأكيدهما عند الطلب."
     },
     specs: {
-      en: [["Materials", "Large bronze faceted crystal beads"], ["Carry", "Twin square-arch crystal handles"], ["Dimensions", "22 × 16 × 7 cm (W × H × D) — approx., estimated from photos"], ["Weight", "Approx. 900 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال برونزي كبير متعدد الأوجه"], ["الحمل", "إيدان قوس مربعان من الكريستال"], ["المقاسات", "٢٢ × ١٦ × ٧ سم (العرض × الارتفاع × العمق) — تقريبياً، مقدّرة من الصور"], ["الوزن", "تقريباً ٩٠٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Large bronze faceted crystal beads"], ["Carry", "Twin square-arch crystal handles"], ["Dimensions", "22 × 16 × 7 cm (W × H × D) — approx., estimated from photos"], ["Weight", "Approx. 900 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال برونزي كبير متعدد الأوجه"], ["الحمل", "إيدان قوس مربعان من الكريستال"], ["المقاسات", "٢٢ × ١٦ × ٧ سم (العرض × الارتفاع × العمق) — تقريبياً، مقدّرة من الصور"], ["الوزن", "تقريباً ٩٠٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a89.jpg"],
     alt: "Rame — bronze crystal bead tote with twin square-arch handles"
@@ -3042,8 +3047,8 @@ var PRODUCTS = [
       ar: "النقاء، بالأسود: كلاتش مستطيل ناعم منسوج بالكامل من خرز أسود كبير دائري متعدد الأوجه — من غير فريم ولا إيد علوية، ولا حاجة بين الكريستال والنور. بتتلبس كروس أو على الكتف بسلسلتها الفضية الطويلة، وتتمسك في الإيد لما السهرة تطلب كده. «أوبسيديين» هي أهدى شنطة في المجموعة، وبطريقة ما هي اللي الكل بيسأل عنها. ومن الداخل، مبطّنة بستان ناعم عالي الجودة. مقاساتها ووزنها تقديريان من صورها ويتم تأكيدهما عند الطلب."
     },
     specs: {
-      en: [["Materials", "Large round black faceted crystal beads"], ["Carry", "Long silver cross-body chain"], ["Dimensions", "20 × 12 × 4 cm (W × H × D) — approx., estimated from photos"], ["Weight", "Approx. 550 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 1–2 days of handwork"]],
-      ar: [["الخامات", "خرز كريستال أسود كبير دائري متعدد الأوجه"], ["الحمل", "سلسلة فضية طويلة للبس الكروس"], ["المقاسات", "٢٠ × ١٢ × ٤ سم (العرض × الارتفاع × العمق) — تقريبياً، مقدّرة من الصور"], ["الوزن", "تقريباً ٥٥٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — يوم إلى يومين من الشغل اليدوي"]]
+      en: [["Materials", "Large round black faceted crystal beads"], ["Carry", "Long silver cross-body chain"], ["Dimensions", "20 × 12 × 4 cm (W × H × D) — approx., estimated from photos"], ["Weight", "Approx. 550 g — estimated from photos"], ["Closure", "Magnetic snap clasp"], ["Lining", "High-quality satin lining"], ["Making", "Handmade to order — 2–4 days of handwork"]],
+      ar: [["الخامات", "خرز كريستال أسود كبير دائري متعدد الأوجه"], ["الحمل", "سلسلة فضية طويلة للبس الكروس"], ["المقاسات", "٢٠ × ١٢ × ٤ سم (العرض × الارتفاع × العمق) — تقريبياً، مقدّرة من الصور"], ["الوزن", "تقريباً ٥٥٠ جرام — مقدّر من الصور"], ["الإغلاق", "قفل مغناطيسي"], ["البطانة", "بطانة ستان عالية الجودة"], ["الصناعة", "يُصنع يدوياً عند الطلب — من ٢–٤ أيام من الشغل اليدوي"]]
     },
     images: ["a90.jpg", "a91.jpg"],
     alt: "Obsidienne — soft black beaded clutch with long silver chain"
@@ -3413,12 +3418,11 @@ var I18N = {
     colKicker: "The Collection", colTitle: "Twenty-One Pieces, One Lake of Pearls",
     colSub: "Every piece is handmade to order. Tap any bag for her full story, details and gallery.",
     craftTitle: "Slow Hands, Honest Pearls",
-    craftP1: "Lace & Grace was born in Egypt, inspired by the swan — calm on the surface, tireless underneath. Each bag takes one to two full days of handwork: every pearl threaded, every crystal set, every satin pouch sewn and lined by the same pair of hands.",
+    craftP1: "Lace & Grace was born in Egypt, inspired by the swan — calm on the surface, tireless underneath. Each bag takes two to four full days of handwork: every pearl threaded, every crystal set, every satin pouch sewn and lined by the same pair of hands.",
     craftP2: "We make to order, never in bulk — so the bag that arrives at your door was made for you, and only you.",
     craftL1: "Hand-beaded in Egypt",
-    craftL2: "Made to order — 1–2 days of handwork per piece",
+    craftL2: "Made to order — 2–4 days of handwork per piece",
     craftL3: "Satin-lined, finished and checked by hand",
-    craftL4: "A made-to-measure wool plaid skirt joins the atelier soon",
     craftVideoCap: "From loose crystals to the finished bag — one pair of hands, from the first bead to the last.",
     howKicker: "Ordering", howTitle: "Two Easy Ways to Order",
     s1t: "Choose your piece", s1p: "Browse the collection and pick the bag that feels like you.",
@@ -3435,9 +3439,11 @@ var I18N = {
     fCountryL: "Country", fAddressL: "City & full address", fPayL: "Payment",
     payCash: "Cash", payCashSub: "On delivery", payVisaSub: "Secure link on confirmation",
     payInsta: "InstaPay", payInstaSub: "Instant transfer on confirmation",
+    payVoda: "Vodafone Cash", payVodaSub: "Mobile wallet transfer on confirmation",
+    depositNote: "Your order is confirmed with a deposit — 30% for collection pieces, 50% for custom designs and bridal sets — by InstaPay or Vodafone Cash. The balance is cash on delivery.",
     fCodeL: "Discount code (optional)",
     fCodeHint: "Have an invitation voucher? Enter its code here — 10% off your first order.",
-    fCodeOk: "✓ Code accepted — 10% off your first order. It travels with your order and is applied when we confirm.",
+    fCodeOk: "✓ Code accepted — 10% off your first order, until 15 January 2027. It is already taken off your total below.",
     fCodeBad: "This code isn't part of our current campaign — your order still reaches us, and we'll confirm everything with you.",
     fNotesL: "Notes (optional)", formBtn: "Send My Order",
     d1t: "Across Egypt", d1p: "Wherever you are in Egypt — your piece travels safely, beautifully packed.",
@@ -3467,12 +3473,13 @@ var I18N = {
     bbAddBm: "Add another model for the bridesmaids",
     bbTotalL: "Set total (before shipping)",
     bbOrderBtn: "Order — Fill My Form Below", bbWaBtn: "Order This Set on WhatsApp",
+    bridalReplaceConfirm: "Your bag already holds pieces. Replace them with this bridal set?",
     bbNote: "Tap Order and the form below fills itself with exactly these bags — you only add your name, number and address.",
     bridalMin: "A set is the bride's bag + 3 or more bridesmaids' bags — every piece made to order, bead by bead.",
     perk1t: "Colours, Coordinated Personally", perk1p: "We match the whole set's colours with you, one by one — to your dresses and your palette.",
     perk2t: "One Shipment, One Fee", perk2p: "The complete set travels together in a single shipment — one shipping fee for the whole set.",
     perk3t: "Priority in the Atelier", perk3p: "Bridal sets take priority in our production slots, so your set is ready well before the big day.",
-    perk4t: "Code 1512, on the Whole Set", perk4p: "Your invitation voucher applies once to the entire set — 10% off the full set price until 15 January.",
+    perk4t: "Code 1512, on the Whole Set", perk4p: "Your invitation voucher applies once to the entire set — 10% off the full set price until 15 January 2027.",
     exT: "An Example Set",
     exBride: "The bride — Ivory Perle", exBm: "3 bridesmaids — Petite Perle × 3",
     exTotal: "Set total", exAfter: "With code 1512 (−10%)",
@@ -3484,7 +3491,7 @@ var I18N = {
     dressKicker: "A New Atelier Service ★", dressTitle: "Dress Embroidery & Restyling",
     dressSub: "The same hands that bead our bags now embroider dresses — turning a plain dress into an occasion piece, and giving a dress you already own a second life.",
     dressPathATag: "For a new dress", dressPathAT: "Embroider Your Occasion Dress",
-    dressPathAP: "A new or plain dress, hand-embroidered for your night — evening soirées, birthdays, Qerat Fatha, engagements, Katb Ketab, weddings… any occasion worth shining at.",
+    dressPathAP: "A new or plain dress, hand-embroidered for your night — evening soirées, birthdays, Qira'at al-Fatiha, engagements, Katb Ketab, weddings… any occasion worth shining at.",
     dressPathBTag: "For a dress you own", dressPathBT: "Restyle a Dress You Own",
     dressPathBP: "Tired of a dress hanging in your wardrobe? We redesign her with new hand embroidery and accessories, so she feels brand new — without buying another dress.",
     ds1t: "Send photos of your dress", ds1p: "Clear photos of your dress, on WhatsApp or in the form. If you have a photo of the look you want, send that too.",
@@ -3529,6 +3536,7 @@ var I18N = {
     dressDescPh: "Colour, fabric, the occasion look you dream of — and send its photo on WhatsApp or when we reply.",
     dressOccasionL: "Occasion & date (optional)",
     dressQuoteNote: "The service itself is priced in a personal quote once we see your dress photo — never a fixed price. The pickup fee and the return shipping below are separate, and known now.",
+    dressFeeNote: "Dress pickup fee: EGP 60 — the embroidery itself is priced in your personal quote.",
     dressTechsL: "What shall we add to your dress? Tick any — or all",
     dtech1: "Pearl & crystal embroidery", dtech2: "Embroidered waist belt",
     dtech3: "Beaded sleeve & shoulder additions", dtech4: "Lace",
@@ -3554,7 +3562,7 @@ var I18N = {
     feesTotal: "Fees total (pickup + return)",
     pickupTBD: "To be confirmed",
     perksActiveT: "Your bridal set perks are active",
-    perksActiveP: "Colours coordinated personally · one shipment, one fee · priority in the atelier · code 1512 applied once to the whole set (10% off, until 15 January).",
+    perksActiveP: "Colours coordinated personally · one shipment, one fee · priority in the atelier · code 1512 applied once to the whole set (10% off, until 15 January 2027).",
     perksLocked: "Add {n} more bridesmaids' bag(s) to unlock the set perks — personal colour coordination, one shipment with one fee, priority in the atelier, and code 1512 once on the whole set.",
     bridalCodeLocked: "Code 1512 applies to the set once it unlocks (3+ bridesmaids' bags).",
     mailOrderType: "Order type",
@@ -3628,7 +3636,7 @@ var I18N = {
     faq2q: "How long does my bag take?",
     faq2a: "Every bag is handmade to order, bead by bead — made in 2–4 days, plus delivery time.",
     faq3q: "How can I pay?",
-    faq3a: "By Visa, or cash on delivery — whichever suits you. Choose your way in the order form, or simply tell us on WhatsApp.",
+    faq3a: "By Visa, InstaPay, Vodafone Cash, or cash on delivery — whichever suits you. Choose your way in the order form, or simply tell us on WhatsApp. Your order is confirmed with a deposit — 30% for collection pieces, 50% for custom designs and bridal sets — paid by InstaPay or Vodafone Cash; the balance is cash on delivery.",
     faq4q: "Where do you deliver — and what does shipping cost?",
     faq4a: "Across all of Egypt, one fee per order however many pieces it holds: Alexandria EGP 50 · Cairo & Giza EGP 110 · Delta & Canal EGP 125 · Upper Egypt EGP 150 · far Upper Egypt & remote areas EGP 180. We also deliver across the Arab world — your country's fee is confirmed with your order, before you pay anything.",
     faq5q: "How does the discount code 1512 work?",
@@ -3636,11 +3644,11 @@ var I18N = {
     faq6q: "Can I order my dream bag in my own colours?",
     faq6a: "Yes — that is our Custom Order. Send us a photo of the bag you dream of on WhatsApp, choose your colours and your exact size, and we handcraft her for you: one piece, made only for you.",
     faq7q: "How does the dress service work?",
-    faq7a: "In five steps: 1) Send us clear photos of your dress on WhatsApp — plus a photo of the look you want, if you have one. 2) We agree the design with you and send your personal quote. 3) You send us the dress. 4) We embroider and restyle her by hand. 5) Your dress travels back to you, ready for your night. The dress pickup fee and the return shipping are separate, and both are confirmed with your order.",
+    faq7a: "In five steps: 1) Send us clear photos of your dress on WhatsApp — plus a photo of the look you want, if you have one. 2) We agree the design with you and send your personal quote. 3) You send us the dress. 4) We embroider and restyle her by hand. 5) Your dress travels back to you, ready for your night. The dress pickup fee is EGP 60, and the return shipping is charged at your governorate rate — both are shown as separate lines, and the embroidery itself is priced in your personal quote.",
     faq8q: "Can I return or exchange my piece?",
     faq8a: "Every piece is handmade to order, just for you — so we can't accept returns or exchanges for a change of mind. If your piece arrives with a manufacturing defect, in the wrong model or colour, or damaged in shipping, send us photos within 48 hours of delivery and we will repair it, replace it, or refund you in full — shipping included — at our cost. Slight colour differences from the photos (lighting and screens) and the natural character of handmade work are not defects, and pieces made in a special size or colour are exchanged only for a manufacturing defect.",
     faq9q: "What happens to my deposit if I cancel — or refuse delivery?",
-    faq9a: "Cancel before production starts and your deposit is refunded in full. Once production has started, the deposit is non-refundable — it covers your piece's materials and handwork. Shipping fees are due on delivery; if you refuse to receive your order without a defect or an error on our side, the delivery and return shipping costs are deducted from your deposit and the remainder is refunded to you.",
+    faq9a: "Your deposit confirms your order — 30% for collection pieces, 50% for custom designs and bridal sets, paid by InstaPay or Vodafone Cash. Cancel before production starts and your deposit is refunded in full. Once production has started, the deposit is non-refundable — it covers your piece's materials and handwork. Shipping fees are due on delivery; if you refuse to receive your order without a defect or an error on our side, the delivery and return shipping costs are deducted from your deposit and the remainder is refunded to you.",
     faq10q: "In a hurry? Urgent orders",
     faq10a: "Yes — tick “Urgent order” in the order form and your piece is made in 1–2 days, plus delivery time. Because of the time pressure, urgent orders carry a +30% rush fee on the pieces' total, and the full amount — pieces, rush fee and shipping — is paid upfront by InstaPay or Vodafone Cash, with no balance on delivery.",
     shareLine: "share her", shareWa: "Share on WhatsApp", shareBtn: "Share This Piece",
@@ -3649,7 +3657,7 @@ var I18N = {
     waFloatLabel: "Chat with us on WhatsApp",
     waFloatMsg: "Hello Lace & Grace 🦢 I have a question about your bags.",
     searchPh: "Search the collection — a name, a colour, a material…",
-    searchHint: "Type a bag's name — or try “pearl”, “crystal”, “red”… Your premium pieces are waiting below.",
+    searchHint: "Type a bag's name — or try “pearl”, “crystal”, “red”… Your pieces are waiting below.",
     searchNone: "Nothing matches that yet — try a name like “Perle”, or a word like “crystal”.",
     exploreKicker: "Start Here", exploreTitle: "Explore the Atelier",
     exploreSub: "Every corner of Lace & Grace, one card away — tap a picture and go straight there.",
@@ -3675,7 +3683,9 @@ var I18N = {
     cartDressNote: "Your dress-service request lives in the order form below — one tap takes you straight to it.",
     cartCheckout: "Checkout — Complete My Order in the Form",
     cartWhatsApp: "Order This Bag on WhatsApp",
-    cartShipNote: "Shipping is added in the form, by your governorate — one fee for the whole order.",
+    cartWhatsAppSet: "Order This Set on WhatsApp",
+    cartShipNote: "Total includes shipping for the selected governorate — one fee for the whole order.",
+    cartShipNoteIntl: "Shipping is confirmed with your order — one fee for the whole order.",
     addToBag: "Add to Bag",
     colorOther: "Other colour / custom colour",
     doneBtn: "Done",
@@ -3705,12 +3715,11 @@ var I18N = {
     colKicker: "المجموعة", colTitle: "واحد وعشرون قطعة، وبحيرة لؤلؤ واحدة",
     colSub: "كل قطعة تُصنع يدوياً عند الطلب. دوسي على أي شنطة عشان تشوفي حكايتها وتفاصيلها وصورها.",
     craftTitle: "أيادٍ صبورة، ولؤلؤ صادق",
-    craftP1: "اتولدت Lace & Grace في مصر، ملهمتها البجعة — هادية على السطح، ومجتهدة تحته. كل شنطة بتاخد من يوم ليومين شغل يدوي كامل: كل لؤلؤة بتتلضم، وكل كريستالة بتتركب، وكل باوتش ساتان بيتخيط ويتبطّن بنفس الإيدين.",
+    craftP1: "اتولدت Lace & Grace في مصر، ملهمتها البجعة — هادية على السطح، ومجتهدة تحته. كل شنطة بتاخد من يومين لأربعة أيام شغل يدوي كامل: كل لؤلؤة بتتلضم، وكل كريستالة بتتركب، وكل باوتش ساتان بيتخيط ويتبطّن بنفس الإيدين.",
     craftP2: "بنصنع عند الطلب، مش بكميات — فالشنطة اللي توصلك اتعملت عشانك انتي، وبس.",
     craftL1: "مرصّعة يدوياً في مصر",
-    craftL2: "تُصنع عند الطلب — من يوم ليومين شغل يدوي للقطعة",
+    craftL2: "تُصنع عند الطلب — من ٢–٤ أيام شغل يدوي للقطعة",
     craftL3: "بطانة ساتان، وتشطيب وفحص يدوي",
-    craftL4: "جيبة صوف كاروهات بتتفصّل على مقاسك هتنضم للأتيليه قريب",
     craftVideoCap: "من الكريستال السايب للشنطة الجاهزة — إيدين واحدة، من أول خرزة لآخر خرزة.",
     howKicker: "الطلب", howTitle: "طريقتان سهلتان للطلب",
     s1t: "اختاري قطعتك", s1p: "اتفرجي على المجموعة واختاري الشنطة اللي شبهك.",
@@ -3727,9 +3736,11 @@ var I18N = {
     fCountryL: "الدولة", fAddressL: "المحافظة والعنوان بالكامل", fPayL: "طريقة الدفع",
     payCash: "كاش", payCashSub: "عند الاستلام", payVisaSub: "لينك دفع آمن عند التأكيد",
     payInsta: "إنستاباي", payInstaSub: "تحويل فوري عند التأكيد",
+    payVoda: "فودافون كاش", payVodaSub: "تحويل من محفظة الموبايل عند التأكيد",
+    depositNote: "طلبك بيتأكد بمقدم — ٣٠٪ لقطع الكولكشن، و٥٠٪ للتصميمات الخاصة وطقم العروسة — بإنستاباي أو فودافون كاش. والباقي كاش عند الاستلام.",
     fCodeL: "كود الخصم (اختياري)",
     fCodeHint: "معاكي فاوتشر دعوة؟ اكتبي الكود هنا — خصم ١٠٪ على أول أوردر ليكي.",
-    fCodeOk: "✓ الكود مقبول — خصم ١٠٪ على أول أوردر. الكود بيسافر مع طلبك وبيتطبّق لما نأكده معاكي.",
+    fCodeOk: "✓ الكود مقبول — خصم ١٠٪ على أول أوردر لحد ١٥ يناير ٢٠٢٧. واتخصم من إجمالي طلبك تحت خلاص.",
     fCodeBad: "الكود ده مش ضمن حملتنا الحالية — طلبك هيوصلنا برضه، وهنأكد كل التفاصيل معاكي.",
     fNotesL: "ملحوظات (اختياري)", formBtn: "ابعتِ طلبي",
     d1t: "لكل مصر", d1p: "لأي مكان في مصر — قطعتك بتسافر بأمان ومتغلفة بشكل يليق بيها.",
@@ -3759,12 +3770,13 @@ var I18N = {
     bbAddBm: "أضيفي موديل تاني للوصيفات",
     bbTotalL: "إجمالي الطقم (قبل الشحن)",
     bbOrderBtn: "اطلبي — املأي الفورم تحت", bbWaBtn: "اطلبي الطقم على واتساب",
+    bridalReplaceConfirm: "سلتك فيها قطع بالفعل. استبدليها بطقم العروسة ده؟",
     bbNote: "دوسي «اطلبي» والفورم اللي تحت هيتملى لوحده بنفس الشنط دي بالظبط — انتي بس هتضيفي اسمك ورقمك وعنوانك.",
     bridalMin: "الطقم = شنطة العروسة + ٣ شنط وصيفات أو أكتر — وكل قطعة بتتعمل بالطلب، خرزة خرزة.",
     perk1t: "تنسيق ألوان شخصي", perk1p: "بنظبط ألوان الطقم كله معاكي واحدة واحدة — على فساتينكم ولوحة ألوان فرحك.",
     perk2t: "شحنة واحدة، ورسوم واحدة", perk2p: "الطقم كامل بيسافر مع بعض في شحنة واحدة — رسوم شحن واحدة للطقم كله.",
     perk3t: "أولوية في الأتيليه", perk3p: "أطقم العرائس ليها أولوية في خانات الإنتاج، عشان طقمك يجهز قبل يوم الفرح بوقت كافي.",
-    perk4t: "كود 1512 على الطقم كله", perk4p: "فاوتشر الدعوة بيُطبق مرة واحدة على الطقم بأكمله — خصم ١٠٪ من سعر الطقم كله لحد ١٥ يناير.",
+    perk4t: "كود 1512 على الطقم كله", perk4p: "فاوتشر الدعوة بيُطبق مرة واحدة على الطقم بأكمله — خصم ١٠٪ من سعر الطقم كله لحد ١٥ يناير ٢٠٢٧.",
     exT: "مثال على طقم",
     exBride: "العروسة — Ivory Perle", exBm: "٣ وصيفات — Petite Perle × ٣",
     exTotal: "إجمالي الطقم", exAfter: "بكود 1512 (خصم ١٠٪)",
@@ -3821,6 +3833,7 @@ var I18N = {
     dressDescPh: "اللون والقماش والشكل اللي بتحلمي بيه لمناسبتك — وابعتي صورته على واتساب أو لما نرد عليكي.",
     dressOccasionL: "المناسبة وتاريخها (اختياري)",
     dressQuoteNote: "سعر الخدمة نفسها بيُحدد بعرض سعر شخصي بعد ما نشوف صورة فستانك — مش سعر ثابت أبداً. رسوم الاستلام وشحن الإرجاع اللي تحت منفصلين ومعروفين من دلوقتي.",
+    dressFeeNote: "رسوم استلام الفستان: ٦٠ جنيه — والتطريز نفسه بيتسعّر في عرض السعر الخاص بيكي.",
     dressTechsL: "إيه اللي نضيفه لفستانك؟ اختاري أي عدد — أو الكل",
     dtech1: "تطريز باللؤلؤ والكريستال", dtech2: "حزام خصر مطرز",
     dtech3: "إضافات أكمام وأكتاف مطرزة", dtech4: "دانتيل",
@@ -3846,7 +3859,7 @@ var I18N = {
     feesTotal: "إجمالي الرسوم (استلام + إرجاع)",
     pickupTBD: "تُأكَّد عند التأكيد",
     perksActiveT: "مزايا طقم العروسة مفعّلة",
-    perksActiveP: "تنسيق ألوان شخصي · شحنة واحدة برسوم واحدة · أولوية تنفيذ في الأتيليه · كود 1512 مرة واحدة على الطقم كله (خصم ١٠٪، لحد ١٥ يناير).",
+    perksActiveP: "تنسيق ألوان شخصي · شحنة واحدة برسوم واحدة · أولوية تنفيذ في الأتيليه · كود 1512 مرة واحدة على الطقم كله (خصم ١٠٪، لحد ١٥ يناير ٢٠٢٧).",
     perksLocked: "ضيفي {n} شنطة وصيفات كمان عشان تفتحي مزايا الطقم — تنسيق ألوان شخصي، شحنة واحدة برسوم واحدة، أولوية تنفيذ، وكود 1512 مرة واحدة على الطقم كله.",
     bridalCodeLocked: "كود 1512 بيُطبق على الطقم أول ما يتفعّل (٣ شنط وصيفات أو أكتر).",
     mailOrderType: "نوع الطلب",
@@ -3920,7 +3933,7 @@ var I18N = {
     faq2q: "شنطتي بتاخد وقت قد إيه؟",
     faq2a: "كل شنطة هاند ميد بتتعمل بالطلب، خرزة خرزة — التنفيذ من ٢–٤ أيام + مدة الشحن.",
     faq3q: "إيه طرق الدفع؟",
-    faq3a: "بالفيزا، أو كاش عند الاستلام — اللي يريّحك. اختاري طريقتك في فورم الطلب، أو قوليلنا على واتساب.",
+    faq3a: "بالفيزا أو إنستاباي أو فودافون كاش أو كاش عند الاستلام — اللي يريّحك. اختاري طريقتك في فورم الطلب، أو قوليلنا على واتساب. طلبك بيتأكد بمقدم — ٣٠٪ لقطع الكولكشن، و٥٠٪ للتصميمات الخاصة وطقم العروسة — بيتدفع بإنستاباي أو فودافون كاش، والباقي كاش عند الاستلام.",
     faq4q: "بتوصّلوا لفين؟ والشحن بكام؟",
     faq4a: "لكل مصر، برسوم واحدة على الطلب كله مهما كان عدد قطعه: الإسكندرية ٥٠ جنيه · القاهرة والجيزة ١١٠ · الدلتا والقناة ١٢٥ · الصعيد ١٥٠ · الصعيد البعيد والمناطق النائية ١٨٠. وبنوصّل كمان لكل الوطن العربي — ورسوم دولتك بتتأكد مع طلبك، قبل ما تدفعي أي حاجة.",
     faq5q: "كود الخصم 1512 بيشتغل إزاي؟",
@@ -3928,11 +3941,11 @@ var I18N = {
     faq6q: "ينفع أطلب شنطة أحلامي بألواني؟",
     faq6a: "أيوه — ده هو الطلب الخاص عندنا. ابعتيلنا صورة الشنطة اللي بتحلمي بيها على واتساب، واختاري ألوانك ومقاسك بالظبط، وهننفّذها لك يدوياً: قطعة واحدة، معمولة ليكي انتي بس.",
     faq7q: "خدمة الفساتين بتشتغل إزاي؟",
-    faq7a: "في خمس خطوات: ١) ابعتيلنا صور واضحة لفستانك على واتساب — وصورة للشكل اللي عايزاه لو معاكي. ٢) نتفق معاكي على التصميم ونبعتلك عرض السعر الخاص بيكي. ٣) تبعتي لنا الفستان. ٤) بنطرّزه ونجدّده يدوياً. ٥) الفستان يرجع لك جاهز لمناسبتك. رسوم استلام الفستان وشحن الإرجاع منفصلين، وبيتأكدوا مع طلبك.",
+    faq7a: "في خمس خطوات: ١) ابعتيلنا صور واضحة لفستانك على واتساب — وصورة للشكل اللي عايزاه لو معاكي. ٢) نتفق معاكي على التصميم ونبعتلك عرض السعر الخاص بيكي. ٣) تبعتي لنا الفستان. ٤) بنطرّزه ونجدّده يدوياً. ٥) الفستان يرجع لك جاهز لمناسبتك. رسوم استلام الفستان ٦٠ جنيه، وشحن الإرجاع بيتحسب حسب محافظتك — الاتنين بيظهروا في سطور منفصلة، والتطريز نفسه بيتسعّر في عرض السعر الخاص بيكي.",
     faq8q: "ينفع أرجّع أو أبدّل قطعتي؟",
     faq8a: "كل قطعة عندنا هاند ميد وبتتعمل بالطلب مخصوص ليكي — فمفيش استرجاع أو استبدال عشان تغيير الرأي. لكن لو وصلتك القطعة وفيها عيب صناعة، أو موديل أو لون غلط، أو اتضررت في الشحن، ابعتيلنا صورها خلال ٤٨ ساعة من الاستلام، وهنصلّحها أو نبدّلها أو نرجّعلك فلوسك كاملة — الشحن كمان — على حسابنا. اختلافات اللون البسيطة عن الصور (بسبب الإضاءة والشاشات) وطابع الشغل اليدوي الطبيعي مش عيوب، والقطع اللي بتتعمل بمقاس أو لون خاص بتتبدّل بس في حالة عيب الصناعة.",
     faq9q: "إيه اللي بيحصل للمقدم لو كنسلت — أو رفضت الاستلام؟",
-    faq9a: "لو كنسلتي قبل ما الإنتاج يبدأ، المقدم بيرجعلك كامل. وأول ما الإنتاج يبدأ، المقدم مش بيترجع — لأنه بيغطي خامات قطعتك وشغلها اليدوي. مصاريف الشحن بتتدفع عند الاستلام؛ ولو رفضتي تستلمي طلبك من غير عيب أو غلطة من عندنا، مصاريف الشحن رايح وجاي بتتخصم من المقدم، والباقي بيرجعلك.",
+    faq9a: "المقدم هو اللي بيأكد طلبك — ٣٠٪ لقطع الكولكشن، و٥٠٪ للتصميمات الخاصة وطقم العروسة، وبيتدفع بإنستاباي أو فودافون كاش. لو كنسلتي قبل ما الإنتاج يبدأ، المقدم بيرجعلك كامل. وأول ما الإنتاج يبدأ، المقدم مش بيترجع — لأنه بيغطي خامات قطعتك وشغلها اليدوي. مصاريف الشحن بتتدفع عند الاستلام؛ ولو رفضتي تستلمي طلبك من غير عيب أو غلطة من عندنا، مصاريف الشحن رايح وجاي بتتخصم من المقدم، والباقي بيرجعلك.",
     faq10q: "مستعجلة؟ الطلبات المستعجلة",
     faq10a: "أيوه — اختاري «طلب مستعجل» في فورم الطلب وقطعتك هتتنفّذ في ١–٢ يوم + مدة الشحن. وبسبب ضغط الوقت، الطلبات المستعجلة عليها رسوم استعجال +٣٠٪ على إجمالي القطع، والمبلغ الكامل — القطع ورسوم الاستعجال والشحن — بيتدفع مقدماً بإنستاباي أو فودافون كاش، من غير باقي عند الاستلام.",
     shareLine: "شاركيها", shareWa: "شاركي على واتساب", shareBtn: "شاركي القطعة",
@@ -3941,7 +3954,7 @@ var I18N = {
     waFloatLabel: "كلمينا على واتساب",
     waFloatMsg: "أهلاً Lace & Grace 🦢 عندي استفسار عن شنطكم.",
     searchPh: "ابحثي في المجموعة — اسم، لون، خامة…",
-    searchHint: "اكتبي اسم شنطة — أو جرّبي «لؤلؤ» أو «كريستال» أو «أحمر»… قطع البريميوم مستنياكي تحت.",
+    searchHint: "اكتبي اسم شنطة — أو جرّبي «لؤلؤ» أو «كريستال» أو «أحمر»… قطعك مستنياكي تحت.",
     searchNone: "مفيش نتيجة مطابقة لسه — جرّبي اسم زي «Perle» أو كلمة زي «كريستال».",
     exploreKicker: "ابدئي من هنا", exploreTitle: "اكتشفي الأتيليه",
     exploreSub: "كل ركن في Lace & Grace على بُعد كارت واحد — دوسي على صورة وروحي لها على طول.",
@@ -3967,7 +3980,9 @@ var I18N = {
     cartDressNote: "طلب خدمة الفستان موجود في فورم الطلب تحت — دوسة واحدة توصّلك له على طول.",
     cartCheckout: "إتمام الطلب — كمّلي بياناتك في الفورم",
     cartWhatsApp: "اطلبي السلة دي على واتساب",
-    cartShipNote: "الشحن بيُضاف في الفورم حسب محافظتك — رسوم واحدة على الطلب كله.",
+    cartWhatsAppSet: "اطلبي الطقم ده على واتساب",
+    cartShipNote: "الإجمالي شامل الشحن لمحافظتك المختارة — رسوم واحدة على الطلب كله.",
+    cartShipNoteIntl: "الشحن بيتأكد مع طلبك — رسوم واحدة على الطلب كله.",
     addToBag: "أضيفي إلى السلة",
     colorOther: "لون تاني / لون مخصص",
     doneBtn: "تم",
@@ -3991,6 +4006,10 @@ function byId(id) { return document.getElementById(id); }
 function productById(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return PRODUCTS[0]; }
 
 /* ---------- WhatsApp links (two separate paths, no form) ---------- */
+/* WhatsApp links: encode exactly like the form's link does — and
+   normalise any stray U+FFFD (the broken-character mark) to the swan
+   before encoding, so a garbled byte can never travel as %EF%BF%BD. */
+function waEncode(msg) { return encodeURIComponent(String(msg).replace(/\uFFFD/g, "🦢")); }
 function waLink(product, extra) {
   if (!CONFIG.WHATSAPP_NUMBER) return null;
   var msg;
@@ -3999,7 +4018,7 @@ function waLink(product, extra) {
   else if (product.custom) msg = t("waMsgCustom");
   else msg = t("waMsg") + product.name + " (" + product.kind.en + ")";
   if (extra) msg += "\n" + extra;
-  return "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+  return "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + waEncode(msg);
 }
 function paintWaButton(a, note, product, extra) {
   var link = waLink(product, extra);
@@ -4140,6 +4159,22 @@ function thumbTag(p, cls) {
   var d = (typeof IMG_DIMS !== "undefined" && IMG_DIMS[src]) ? IMG_DIMS[src] : null;
   return '<img class="' + cls + '" src="' + src + '" alt="" loading="lazy" decoding="async"' +
     (d ? ' width="' + d[0] + '" height="' + d[1] + '"' : '') + ' />';
+}
+/* The thumbnail follows the chosen colour: when the item's colour
+   points at a photographed sibling variant, the form row, the live
+   summary and the bag all show that variant's thumbnail. A custom
+   colour (typed in by the customer) keeps the piece's own photo. */
+function thumbTagFor(item, cls) {
+  var p = itemProduct(item);
+  if (!item.useCustom) {
+    var cols = PRODUCT_COLORS[item.productId] || [];
+    var c = cols[Math.min(item.colorIndex || 0, cols.length - 1)];
+    if (c && c[3] && c[3] !== p.id) {
+      var sib = productById(c[3]);
+      if (sib && sib.id === c[3]) return thumbTag(sib, cls);
+    }
+  }
+  return thumbTag(p, cls);
 }
 function itemColors(item) { return PRODUCT_COLORS[item.productId] || []; }
 function itemColorName(item) {
@@ -4373,7 +4408,7 @@ function renderItems() {
         '<option value="bride"' + (item.role === "bride" ? " selected" : "") + '>' + t("roleBride") + '</option>' +
         '<option value="bridesmaid"' + (item.role === "bridesmaid" ? " selected" : "") + '>' + t("roleBridesmaid") + '</option></select></div>';
     }
-    h += '<div><label>' + t("itemModelL") + '</label><div class="model-cell">' + thumbTag(p, "it-thumb") + '<select class="it-model">';
+    h += '<div><label>' + t("itemModelL") + '</label><div class="model-cell">' + thumbTagFor(item, "it-thumb") + '<select class="it-model">';
     prods.forEach(function (pr) {
       h += '<option value="' + pr.id + '"' + (pr.id === item.productId ? " selected" : "") + '>' + pr.name + '</option>';
     });
@@ -4694,7 +4729,7 @@ function renderSummaryNow() {
     if (orderType === "bridal") label = (item.role === "bride" ? t("roleBride") : t("roleBridesmaid")) + ' · ' + label;
     label += ' × ' + item.qty;
     var swatch = (item.useCustom && item.customHex) ? '<span class="sum-swatch" style="background:' + item.customHex + '"></span>' : '';
-    h += '<div class="sum-row"><span class="sum-label">' + thumbTag(p, "sum-thumb") + swatch + '<span>' + label + '</span></span><b>' + (n === null ? t("quotedShort") : fmtMoney(n * item.qty)) + '</b></div>';
+    h += '<div class="sum-row"><span class="sum-label">' + thumbTagFor(item, "sum-thumb") + swatch + '<span>' + label + '</span></span><b>' + (n === null ? t("quotedShort") : fmtMoney(n * item.qty)) + '</b></div>';
   });
   var tt = computeTotals();
   h += '<div class="sum-row"><span>' + t("sumSubtotal") + '</span><b>' + fmtMoney(tt.subtotal) + '</b></div>';
@@ -5165,7 +5200,31 @@ function paintUnifiedWa() {
   if (note) note.style.display = "none";
   var greeting = lang === "ar" ? "أهلاً Lace & Grace 🦢\n" : "Hello Lace & Grace 🦢\n";
   var msg = greeting + orderBreakdownText("wa");
-  a.setAttribute("href", "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg));
+  a.setAttribute("href", "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + waEncode(msg));
+}
+
+/* Payment + governorate rules, repainted on every form refresh:
+   outside Egypt there is no governorate and no cash-on-delivery or
+   InstaPay; an urgent order must be paid upfront (InstaPay or
+   Vodafone Cash) — so those are the only options left enabled, and
+   a disabled choice is never kept selected. */
+function paintPayOptions() {
+  var intl = isIntlOrder();
+  var urg = isUrgent();
+  var gov = byId("govWrap");
+  if (gov) gov.style.display = intl ? "none" : "";
+  var opts = document.querySelectorAll(".pay-opt input[name=\"pay\"]");
+  var firstEnabled = null;
+  opts.forEach(function (input) {
+    var v = input.value;
+    var off = (intl && (v === "Cash on Delivery" || v === "InstaPay")) || (urg && (v === "Cash on Delivery" || v === "Visa"));
+    input.disabled = off;
+    var lab = input.closest(".pay-opt");
+    if (lab) lab.style.opacity = off ? ".45" : "";
+    if (!off && !firstEnabled) firstEnabled = input;
+  });
+  var checked = document.querySelector(".pay-opt input[name=\"pay\"]:checked");
+  if (checked && checked.disabled && firstEnabled) firstEnabled.checked = true;
 }
 
 function refreshBuilder() {
@@ -5179,6 +5238,7 @@ function refreshBuilder() {
     renderSummaryNow();
     renderPerks();
     paintUnifiedWa();
+    paintPayOptions();
     paintCodeHint(byId("oCode"), byId("oCodeHint"));
     if (typeof updateCartUI === "function") updateCartUI();
   });
@@ -5229,11 +5289,15 @@ function renderBridalPrices() {
 
 /* ---------- client reviews — rendered from CONFIG.TESTIMONIALS ----------
    The array is empty until real client words exist; while empty the
-   section shows its single invitation line and no cards at all. */
+   section stays hidden and no cards are shown at all. */
 function renderReviews() {
   var box = byId("reviewsBox");
   if (!box) return;
   var list = CONFIG.TESTIMONIALS || [];
+  /* No client words yet (pre-launch) — the whole section stays hidden
+     until the first testimonial is added to CONFIG.TESTIMONIALS. */
+  var sec = byId("reviews");
+  if (sec) sec.style.display = list.length ? "" : "none";
   if (!list.length) {
     box.innerHTML = '<p class="reviews-empty">' + t("revEmpty") + '</p>';
     return;
@@ -5257,7 +5321,7 @@ function paintWaFloat() {
   if (!a) return;
   a.setAttribute("aria-label", t("waFloatLabel"));
   if (CONFIG.WHATSAPP_NUMBER) {
-    a.setAttribute("href", "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(t("waFloatMsg")));
+    a.setAttribute("href", "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + waEncode(t("waFloatMsg")));
     a.style.display = "";
   } else {
     a.style.display = "none";
@@ -5273,7 +5337,7 @@ function paintWaFloat() {
 function shareTextFor(p) { return t("shareText") + p.name + "\n" + CONFIG.SITE_URL; }
 function paintShare(p) {
   var wa = byId("mShareWa");
-  if (wa) wa.setAttribute("href", "https://wa.me/?text=" + encodeURIComponent(shareTextFor(p)));
+  if (wa) wa.setAttribute("href", "https://wa.me/?text=" + waEncode(shareTextFor(p)));
   var note = byId("mShareNote");
   if (note) note.textContent = "";
 }
@@ -5448,6 +5512,20 @@ function renderSwatches(p, preselect) {
    has been photographed (in this model, or as its own sibling piece)
    the gallery simply shows that colour's photographs here; a colour
    with no photograph yet is recorded with the order instead. */
+/* The modal's words follow the chosen colour: when a colour points at
+   a sibling variant, the kind line, description and specs show that
+   variant's own words (the price stays the piece's own price). */
+function paintModalCopy(prod) {
+  byId("mKind").textContent = prod.kind[lang];
+  byId("mDesc").textContent = prod.desc[lang];
+  var specs = byId("mSpecs");
+  specs.innerHTML = "";
+  prod.specs[lang].forEach(function (s) {
+    var li = document.createElement("li");
+    li.innerHTML = "<b>" + s[0] + "</b><span>" + s[1] + "</span>";
+    specs.appendChild(li);
+  });
+}
 function activateSwatch(p, i) {
   var list = PRODUCT_COLORS[p.id] || [];
   var c = list[i];
@@ -5469,6 +5547,15 @@ function activateSwatch(p, i) {
     selectedColor = c[0];
     note.textContent = t("colorRequest").replace("{c}", c[lang === "ar" ? 1 : 0]);
   }
+  /* The words follow the colour too — a photographed sibling variant
+     lends its kind line, description and specs; the first dot (or a
+     colour with no sibling) restores the piece's own words. */
+  var sib = null;
+  if (i !== 0 && c[3] && c[3] !== p.id) {
+    var cand = productById(c[3]);
+    if (cand && cand.id === c[3]) sib = cand;
+  }
+  paintModalCopy(sib || p);
   paintWaButton(byId("mWa"), byId("mWaNote"), p, selectedColor ? ("Colour: " + selectedColor) : "");
 }
 
@@ -5642,7 +5729,10 @@ function renderGrid() {
   PRODUCTS.forEach(function (p) {
     if (p.custom || p.bridalSet || p.dressService) return;
     if (currentFilter === "premium" && !p.premium) return;
-    if (currentFilter !== "all" && currentFilter !== "premium" && p.cat !== currentFilter) return;
+    /* The PEARL filter is about the material, not the category: Pearl
+       Mermaid is a pouch by shape, but her beads are pearls. */
+    if (currentFilter === "pearl") { if (p.cat !== "pearl" && !/pearl/i.test(p.name)) return; }
+    else if (currentFilter !== "all" && currentFilter !== "premium" && p.cat !== currentFilter) return;
     var card = document.createElement("article");
     card.className = "card";
     /* The grid card stays clean, as the owner asked: ONE photograph
@@ -5916,7 +6006,13 @@ function init() {
     renderBridalBuilder();
   });
   byId("bbOrderBtn").addEventListener("click", function () {
+    /* Filling the form replaces the bag's contents — ask first when
+       the customer already has pieces in her bag. */
+    if (cartTouched && orderItems.length && !confirm(t("bridalReplaceConfirm"))) return;
     applyBridalPicks();
+    /* The bag's drawer repaints with the new set at once, even if it
+       is open on screen — no stale row survives the fill. */
+    if (typeof updateCartUI === "function") updateCartUI();
     /* Land at the very top of the one main order form — the bridal
        picks are already filled into it, and the form's scroll-margin
        keeps its top clear of the sticky header. No focus jump: the
@@ -6263,7 +6359,7 @@ function renderCart() {
     var meta = itemColorName(item);
     if (pr.sizes) meta += " · " + (item.size === "Petite — Small" ? t("sizePetite") : t("sizeGrand"));
     if (orderType === "bridal") meta = (item.role === "bride" ? t("roleBride") : t("roleBridesmaid")) + " · " + meta;
-    row.innerHTML = thumbTag(pr, "") +
+    row.innerHTML = thumbTagFor(item, "") +
       '<div><h4>' + pr.name + '</h4><p class="cr-meta">' + (item.useCustom && item.customHex ? '<span class="sum-swatch" style="background:' + item.customHex + '"></span>' : '') + meta + '</p>' +
       '<div class="cr-foot"><span class="qty-wrap">' +
       '<button type="button" class="qty-btn cr-minus" aria-label="−">−</button>' +
@@ -6285,9 +6381,9 @@ function renderCart() {
   if (tt.discApplies && tt.discount) fh += '<div class="sum-row saved"><span>' + t("sumSaved") + '</span><b>' + fmtMoney(tt.discount) + '</b></div>';
   if (tt.rush) fh += '<div class="sum-row"><span>' + t("sumRush") + '</span><b>' + fmtMoney(tt.rush) + '</b></div>';
   fh += '<div class="sum-row total"><span>' + t("sumTotal") + '</span><b>' + fmtMoney(tt.total) + '</b></div>';
-  fh += '<p class="code-hint" style="margin-top:8px">' + t("cartShipNote") + '</p>';
+  fh += '<p class="code-hint" style="margin-top:8px">' + t(isIntlOrder() ? "cartShipNoteIntl" : "cartShipNote") + '</p>';
   fh += '<button class="btn btn-solid" id="cartCheckoutBtn" type="button">' + t("cartCheckout") + '</button>';
-  fh += '<a class="btn btn-wa" id="cartWaBtn" href="#" target="_blank" rel="noopener">' + t("cartWhatsApp") + '</a>';
+  fh += '<a class="btn btn-wa" id="cartWaBtn" href="#" target="_blank" rel="noopener">' + t(orderType === "bridal" ? "cartWhatsAppSet" : "cartWhatsApp") + '</a>';
   foot.innerHTML = fh;
   byId("cartCheckoutBtn").addEventListener("click", function () {
     closeDrawers();
@@ -6297,7 +6393,7 @@ function renderCart() {
   var waA = byId("cartWaBtn");
   if (CONFIG.WHATSAPP_NUMBER) {
     var greeting = lang === "ar" ? "أهلاً Lace & Grace 🦢\n" : "Hello Lace & Grace 🦢\n";
-    waA.setAttribute("href", "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(greeting + orderBreakdownText("wa")));
+    waA.setAttribute("href", "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + waEncode(greeting + orderBreakdownText("wa")));
   } else {
     waA.classList.add("disabled");
     waA.setAttribute("aria-disabled", "true");
