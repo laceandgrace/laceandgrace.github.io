@@ -2081,35 +2081,9 @@
           </div>
           <div class="bridal-grid">
             <div class="bridal-fig"><img src="a5.jpg" alt="Ivory Perle — the white pearl baguette bag, a favourite for brides" width="896" height="1050" loading="lazy" decoding="async" /></div>
-            <div class="bridal-builder" id="bridalBuilder">
-              <div class="bb-group">
-                <div class="bb-head">
-                  <span class="bb-tag" data-i18n="bbTagBride">The Bride</span>
-                  <h3 data-i18n="brideCardT">For the Bride</h3>
-                  <p data-i18n="brideCardP">Tap the arrow and the full list opens — every bag with her photo and price. Choose hers, set how many pieces, or add another model.</p>
-                </div>
-                <div id="bbBrideRows"></div>
-                <button class="btn btn-ghost bb-add" id="bbAddBride" type="button">+ <span data-i18n="bbAddBride">Add another model for the bride</span></button>
-              </div>
-              <div class="bb-group">
-                <div class="bb-head">
-                  <span class="bb-tag bm" data-i18n="bbTagBm">The Bridesmaids</span>
-                  <h3 data-i18n="bmCardT">For Her Bridesmaids</h3>
-                  <p data-i18n="bmCardP">The same list, in the same place — the bride chooses her bridesmaids' bags here too, with the photo beside every name and the number of pieces for each model.</p>
-                </div>
-                <div id="bbBmRows"></div>
-                <button class="btn btn-ghost bb-add" id="bbAddBm" type="button">+ <span data-i18n="bbAddBm">Add another model for the bridesmaids</span></button>
-              </div>
+            <div class="bridal-builder bridal-simple">
               <p class="bridal-min" data-i18n="bridalMin">A set is the bride's bag + 3 or more bridesmaids' bags — every piece made to order, bead by bead.</p>
-              <div class="bb-foot">
-                <div class="bb-total-row"><span data-i18n="bbTotalL">Set total (before shipping)</span><b id="bbTotal"></b></div>
-                <p class="bb-perk-hint" id="bbPerkHint"></p>
-                <div class="bb-order-btns">
-                  <button class="btn btn-solid" id="bbOrderBtn" type="button" data-i18n="bbOrderBtn">Order — Fill My Form Below</button>
-                  <button class="btn btn-wa" id="bbWaBtn" type="button" data-i18n="bbWaBtn">Order This Set on WhatsApp</button>
-                </div>
-                <p class="bb-note" data-i18n="bbNote">Tap Order and the form below fills itself with exactly these bags — you only add your name, number and address.</p>
-              </div>
+              <button class="btn btn-solid" id="bbOrderBtn" type="button" data-i18n="bbOrderBtn">Order Bride &amp; Bridesmaids Set</button>
             </div>
           </div>
           <div class="bridal-perks">
@@ -2121,9 +2095,9 @@
           <div class="bridal-example">
             <h3 data-i18n="exT">An Example Set</h3>
             <div class="sum-row"><span data-i18n="exBride">The bride — Ivory Perle</span><b data-egp="900"></b></div>
-            <div class="sum-row"><span data-i18n="exBm">3 bridesmaids — Petite Perle × 3</span><b data-egp="1950"></b></div>
-            <div class="sum-row"><span data-i18n="exTotal">Set total</span><b data-egp="2850"></b></div>
-            <div class="sum-row saved"><span data-i18n="exAfter">With code 1512 (−10%)</span><b data-egp="2565"></b></div>
+            <div class="sum-row"><span data-i18n="exBm">3 bridesmaids — Petite Perle × 3</span><b data-egp="2400"></b></div>
+            <div class="sum-row"><span data-i18n="exTotal">Set total</span><b data-egp="3300"></b></div>
+            <div class="sum-row saved"><span data-i18n="exAfter">With code 1512 (−10%)</span><b data-egp="2970"></b></div>
             <div class="sum-row"><span data-i18n="exShip">+ one shipping fee for the whole set, by governorate.</span></div>
           </div>
         </div>
@@ -2838,7 +2812,7 @@ var PRODUCTS = [
     alt: "Halo d'Or — round gold and pearl beaded circle bag with gold ring handles"
   },
   {
-    id: "pearl", premium: false, cat: "pearl", price: 650,
+    id: "pearl", premium: false, cat: "pearl", price: 800,
     name: "Petite Perle",
     kind: { en: "Small White Pearl Bag", ar: "شنطة لؤلؤ بيضاء صغيرة" },
     short: {
@@ -3484,7 +3458,7 @@ var I18N = {
     bbAddBride: "Add another model for the bride",
     bbAddBm: "Add another model for the bridesmaids",
     bbTotalL: "Set total (before shipping)",
-    bbOrderBtn: "Order — Fill My Form Below", bbWaBtn: "Order This Set on WhatsApp",
+    bbOrderBtn: "Order Bride & Bridesmaids Set", bbWaBtn: "Order This Set on WhatsApp",
     bridalReplaceConfirm: "Your bag already holds pieces. Replace them with this bridal set?",
     bbNote: "Tap Order and the form below fills itself with exactly these bags — you only add your name, number and address.",
     bridalMin: "A set is the bride's bag + 3 or more bridesmaids' bags — every piece made to order, bead by bead.",
@@ -3783,7 +3757,7 @@ var I18N = {
     bbAddBride: "أضيفي موديل تاني للعروسة",
     bbAddBm: "أضيفي موديل تاني للوصيفات",
     bbTotalL: "إجمالي الطقم (قبل الشحن)",
-    bbOrderBtn: "اطلبي — املأي الفورم تحت", bbWaBtn: "اطلبي الطقم على واتساب",
+    bbOrderBtn: "اطلبي طقم العروسة والوصيفات", bbWaBtn: "اطلبي الطقم على واتساب",
     bridalReplaceConfirm: "سلتك فيها قطع بالفعل. استبدليها بطقم العروسة ده؟",
     bbNote: "دوسي «اطلبي» والفورم اللي تحت هيتملى لوحده بنفس الشنط دي بالظبط — انتي بس هتضيفي اسمك ورقمك وعنوانك.",
     bridalMin: "الطقم = شنطة العروسة + ٣ شنط وصيفات أو أكتر — وكل قطعة بتتعمل بالطلب، خرزة خرزة.",
@@ -6029,45 +6003,11 @@ function init() {
      adds a pick row to that group; the Order button copies the picks
      into the order form below (auto-filled) and scrolls to it; the
      WhatsApp button sends the same set as a ready WhatsApp message. */
-  byId("bbAddBride").addEventListener("click", function () {
-    bbPicks.bride.push(bbNewPick("mermaid", 1));
-    renderBridalBuilder();
-  });
-  byId("bbAddBm").addEventListener("click", function () {
-    bbPicks.bridesmaid.push(bbNewPick("rouge", 1));
-    renderBridalBuilder();
-  });
   byId("bbOrderBtn").addEventListener("click", function () {
-    /* Filling the form replaces the bag's contents — ask first when
-       the customer already has pieces in her bag. */
-    if (cartTouched && orderItems.length && !confirm(t("bridalReplaceConfirm"))) return;
-    applyBridalPicks();
-    /* The bag's drawer repaints with the new set at once, even if it
-       is open on screen — no stale row survives the fill. */
-    if (typeof updateCartUI === "function") updateCartUI();
-    /* Land at the very top of the one main order form — the bridal
-       picks are already filled into it, and the form's scroll-margin
-       keeps its top clear of the sticky header. No focus jump: the
-       customer starts reading the form from its beginning.
-       The scroll waits out the form rebuild's scroll hold
-       (lgHoldScroll pins the page for ~700ms after every refresh —
-       a scroll started inside that window is pinned back to the
-       bridal section, which is why this button once looked dead);
-       at 780ms the hold has released and the scroll runs free. */
+    setOrderType("bridal");
     setTimeout(function () {
       byId("orderForm").scrollIntoView({ behavior: "smooth", block: "start" });
     }, 780);
-  });
-  byId("bbWaBtn").addEventListener("click", function () {
-    applyBridalPicks();
-    var a = byId("waBtn");
-    if (CONFIG.WHATSAPP_NUMBER && a && a.getAttribute("href") && a.getAttribute("href") !== "#") {
-      window.open(a.getAttribute("href"), "_blank", "noopener");
-    } else {
-      setTimeout(function () {
-        byId("orderForm").scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 780);
-    }
   });
   /* A tap anywhere outside an open bag dropdown closes it. */
   document.addEventListener("click", function (e) {
