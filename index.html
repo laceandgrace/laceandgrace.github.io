@@ -756,8 +756,8 @@
          photograph while staying inside the beige / tan palette. */
       .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
       .btn.btn-how{
-        background:#c9a97e;color:var(--ink);
-        border:1px solid #b08d5c;border-radius:999px;
+        background:#dfc6b0;color:var(--ink);
+        border:1px solid #cda280;border-radius:999px;
       }
       .btn-how:hover{background:var(--tan);border-color:var(--tan);color:#fffaf0}
       @media (max-width:1250px) and (min-width:1081px){
@@ -768,14 +768,19 @@
         .btn-hero,.btn-how{padding:11px 22px;min-height:44px}
       }
       @media (max-width:1080px){
-        /* Phones & tablets: the photograph sits at the top at its full
-           width — grey sides and all, its lower edge fading into the silk
-           tone — and the title block flows beneath it on var(--silk2). */
-        .hero{display:block;aspect-ratio:auto;padding:0;background:var(--silk2);margin-top:0}
-        .hero-bg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1942/809}
-        .hero-in{padding:26px 0 36px}
-        .hero-copy{max-width:32rem}
-        .hero h1{font-size:clamp(2.9rem,13.5vw,3.8rem)}
+        /* Phones & tablets: copy stays ON the photograph, exactly as on
+           desktop — full-screen hero, text anchored to the lower left
+           over a soft ivory veil so it reads on the silk. */
+        .hero{display:flex;align-items:center;aspect-ratio:1942/809;min-height:0;padding:76px 0 0;margin-top:-76px;background:var(--ivory)}
+        .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;-webkit-mask-image:none;mask-image:none}
+        .hero-in{padding:0}
+        .hero-copy{max-width:58%}
+        .hero-eyebrow{font-size:.48rem;letter-spacing:.22em;margin-bottom:5px}
+        .hero h1{font-size:clamp(1.55rem,7.2vw,3.2rem);margin-bottom:2px}
+        .hero-tag{font-size:clamp(.82rem,3.4vw,1.25rem);margin-bottom:4px}
+        .hero-lede{font-size:clamp(.62rem,2.6vw,.92rem);line-height:1.35;margin-bottom:9px;max-width:24rem}
+        .hero-ctas{gap:6px;flex-wrap:nowrap}
+        .hero-ctas .btn{padding:7px 10px;min-height:32px;font-size:.52rem;letter-spacing:.08em;white-space:nowrap}
       }
       .btn{
         display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -1795,6 +1800,16 @@
       .slider-dot{width:9px;height:9px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--champ)}
       .slider-dot[aria-selected="true"]{background:var(--tan);transform:scale(1.25)}
       @media (prefers-reduced-motion: reduce){ .slide-media img{transition:none} }
+          .path-note{max-width:760px;margin:14px auto 0;color:var(--body-text);font-size:.96rem}
+      .order-confirm{display:none;margin:0 0 18px;padding:13px 16px;border:1px solid var(--champ);border-radius:12px;background:var(--pearl);color:var(--cocoa);font-weight:600}
+      .order-confirm.show{display:block}
+      .order-terms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}
+      @media(max-width:640px){.order-terms{grid-template-columns:1fr}}
+      .order-terms div{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,250,240,.9);color:var(--body-text);font-size:.93rem}
+      .order-terms b{display:block;color:var(--cocoa);margin-bottom:2px}
+          .card-meta{display:block;margin:4px 0 8px;color:var(--muted);font-size:.82rem}
+      .sticky-order{display:none}
+      @media(max-width:760px){.sticky-order{display:inline-flex;position:fixed;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:55;padding:13px 20px;border-radius:999px;background:var(--cocoa);color:#fffaf0;text-decoration:none;font-size:.86rem;letter-spacing:.08em;box-shadow:0 10px 26px rgba(65,53,31,.32)}}
     </style>
   </head>
   <body>
@@ -1956,7 +1971,7 @@
         <div class="wrap trust-in">
           <div><b data-i18n="t1b">100% Handmade</b><span data-i18n="t1s">Bead by bead</span></div>
           <div><b data-i18n="t2b">Made to Order</b><span data-i18n="t2s">Crafted for you</span></div>
-          <div><b data-i18n="t3b">Visa or Cash</b><span data-i18n="t3s">Pay your way</span></div>
+          <div><b data-i18n="t3b">InstaPay · Vodafone Cash · Cash</b><span data-i18n="t3s">Visa soon</span></div>
           <div><b data-i18n="t4b">Egypt &amp; Arab World</b><span data-i18n="t4s">Door-to-door delivery</span></div>
         </div>
       </div>
@@ -1987,6 +2002,7 @@
             <p class="kicker" data-i18n="exploreKicker">Start Here</p>
             <h2 data-i18n="exploreTitle">Explore the Atelier</h2>
             <p data-i18n="exploreSub">Every corner of Lace &amp; Grace, one card away — tap a picture and go straight there.</p>
+            <p class="path-note" data-i18n="pathNote">Explore is your map, Premium Six are our rarest pieces, and The Collection holds all 21 bags.</p>
             <div class="rule"></div>
           </div>
           <div class="slider" id="exploreSlider">
@@ -2080,7 +2096,7 @@
             <div class="rule"></div>
           </div>
           <div class="bridal-grid">
-            <div class="bridal-fig"><img src="bridal-collection.jpg" alt="Lace & Grace bridal and bridesmaids pearl and crystal bag collection" width="1280" height="1920" loading="lazy" decoding="async" /></div>
+            <div class="bridal-fig"><img src="bridal-collection.webp" alt="Lace & Grace bridal and bridesmaids pearl and crystal bag collection" width="1280" height="1920" loading="lazy" decoding="async" /></div>
             <div class="bridal-builder bridal-simple">
               <p class="bridal-min" data-i18n="bridalMin">A set is the bride's bag + 3 or more bridesmaids' bags — every piece made to order, bead by bead.</p>
               <button class="btn btn-solid" id="bbOrderBtn" type="button" data-i18n="bbOrderBtn">Order Bride &amp; Bridesmaids Set</button>
@@ -2091,14 +2107,6 @@
             <div class="step"><h3 data-i18n="perk2t">One Shipment, One Fee</h3><p data-i18n="perk2p">The complete set travels together in a single shipment — one shipping fee for the whole set.</p></div>
             <div class="step"><h3 data-i18n="perk3t">Priority in the Atelier</h3><p data-i18n="perk3p">Bridal sets take priority in our production slots, so your set is ready well before the big day.</p></div>
             <div class="step"><h3 data-i18n="perk4t">Code 1512, on the Whole Set</h3><p data-i18n="perk4p">Your invitation voucher applies once to the entire set — 10% off the full set price until 15 January 2027.</p></div>
-          </div>
-          <div class="bridal-example">
-            <h3 data-i18n="exT">An Example Set</h3>
-            <div class="sum-row"><span data-i18n="exBride">The bride — Ivory Perle</span><b data-egp="900"></b></div>
-            <div class="sum-row"><span data-i18n="exBm">3 bridesmaids — Petite Perle × 3</span><b data-egp="2400"></b></div>
-            <div class="sum-row"><span data-i18n="exTotal">Set total</span><b data-egp="3300"></b></div>
-            <div class="sum-row saved"><span data-i18n="exAfter">With code 1512 (−10%)</span><b data-egp="2970"></b></div>
-            <div class="sum-row"><span data-i18n="exShip">+ one shipping fee for the whole set, by governorate.</span></div>
           </div>
         </div>
       </section>
@@ -2259,6 +2267,12 @@
             <input type="text" name="_honeypot" id="hpField" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" />
             <h3 data-i18n="builderTitle">Build Your Order</h3>
             <p class="sub" data-i18n="builderSub">Choose the order type first, then add every piece you want — any models, any colours, any quantities. One summary, one shipping fee for the whole order.</p>
+            <div class="order-confirm" id="bridalConfirm" role="status" aria-live="polite"></div>
+            <div class="order-terms">
+              <div><b data-i18n="termTimeT">Made in 2–4 days</b><span data-i18n="termTimeS">Production starts after deposit confirmation.</span></div>
+              <div><b data-i18n="termDepositT">Deposit to confirm</b><span data-i18n="termDepositS">30% for collection pieces · 50% for custom and bridal sets.</span></div>
+              <div><b data-i18n="termBalanceT">Balance on delivery</b><span data-i18n="termBalanceS">Pay the rest in cash when your order arrives.</span></div>
+            </div>
             <label data-i18n="orderTypeL">Order type</label>
             <div class="type-row" role="radiogroup" aria-label="Order type">
               <label class="type-opt"><input type="radio" name="orderType" value="regular" checked /><span><b data-i18n="typeRegular">Regular Order</b><small data-i18n="typeRegularSub">One bag, two different bags, or three of the same — any mix.</small></span></label>
@@ -2339,9 +2353,9 @@
               <label data-i18n="fPayL">Payment</label>
               <div class="pay-row">
                 <label class="pay-opt"><input type="radio" name="pay" value="Cash on Delivery" checked /><span><b data-i18n="payCash">Cash</b><small data-i18n="payCashSub">On delivery</small></span></label>
-                <label class="pay-opt"><input type="radio" name="pay" value="Visa" /><span><b>Visa</b><small data-i18n="payVisaSub">Secure link on confirmation</small></span></label>
                 <label class="pay-opt"><input type="radio" name="pay" value="InstaPay" /><span><b data-i18n="payInsta">InstaPay</b><small data-i18n="payInstaSub">Instant transfer on confirmation</small></span></label>
                 <label class="pay-opt"><input type="radio" name="pay" value="Vodafone Cash" /><span><b data-i18n="payVoda">Vodafone Cash</b><small data-i18n="payVodaSub">Mobile wallet transfer on confirmation</small></span></label>
+                <label class="pay-opt pay-soon"><input type="radio" name="pay" value="Visa" disabled /><span><b>Visa</b><small data-i18n="payVisaSub">Visa service opening soon — other methods are available now</small></span></label>
               </div>
               <p class="code-hint" data-i18n="depositNote">Your order is confirmed with a deposit — 30% for collection pieces, 50% for custom designs and bridal sets — by InstaPay or Vodafone Cash. The balance is cash on delivery.</p>
               <label for="fNotes" data-i18n="fNotesL">Notes (optional)</label>
@@ -2395,7 +2409,7 @@
             </details>
             <details class="faq-item">
               <summary data-i18n="faq3q">How can I pay?</summary>
-              <div class="faq-a"><p data-i18n="faq3a">By Visa, InstaPay, Vodafone Cash, or cash on delivery — whichever suits you. Choose your way in the order form, or simply tell us on WhatsApp. Your order is confirmed with a deposit — 30% for collection pieces, 50% for custom designs and bridal sets — paid by InstaPay or Vodafone Cash; the balance is cash on delivery.</p></div>
+              <div class="faq-a"><p data-i18n="faq3a">By InstaPay, Vodafone Cash, or cash on delivery — Visa is coming soon. Your order is confirmed with a deposit — 30% for collection pieces, 50% for custom designs and bridal sets — paid by InstaPay or Vodafone Cash; the balance is cash on delivery.</p></div>
             </details>
             <details class="faq-item">
               <summary data-i18n="faq4q">Where do you deliver — and what does shipping cost?</summary>
@@ -2457,6 +2471,7 @@
     <!-- FLOATING WHATSAPP — fixed at the bottom corner on phones and
          desktop alike; opens a chat with a general greeting ready.
          Its href is painted by paintWaFloat() from CONFIG. -->
+    <a class="sticky-order" href="#order" data-i18n="stickyOrder">Order Now</a>
     <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat with Lace &amp; Grace on WhatsApp">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
     </a>
@@ -3398,7 +3413,7 @@ var I18N = {
     ctaShop: "Shop the Collection", ctaOrder: "How to Order",
     heroCaption: "Our muse — the swan, crowned in pearl.",
     t1b: "100% Handmade", t1s: "Bead by bead", t2b: "Made to Order", t2s: "Crafted for you",
-    t3b: "Visa or Cash", t3s: "Pay your way", t4b: "Egypt & Arab World", t4s: "Door-to-door delivery",
+    t3b: "InstaPay · Vodafone Cash · Cash", t3s: "Visa soon", t4b: "Egypt & Arab World", t4s: "Door-to-door delivery",
     premKicker: "The Premium Six ★", premTitle: "Rare, and Proud of It",
     premSub: "Six designs you will not find anywhere else in Egypt — the crown jewels of the collection.",
     colKicker: "The Collection", colTitle: "Twenty-One Pieces, One Lake of Pearls",
@@ -3417,13 +3432,13 @@ var I18N = {
     ordKicker: "Place Your Order", ordTitle: "She's Almost Yours",
     ordSub: "One form holds everything — build your order, add your details, and send. Prefer to chat instead? WhatsApp waits just below, with your order already written.",
     waTitle: "Order via WhatsApp", waSub: "No forms, no waiting. Build your order above, tap the button, and WhatsApp opens with every piece and its quantity already written.",
-    waPick: "Choose your piece", waBtn: "Order via WhatsApp",
+    waPick: "Choose your piece", waBtn: "Continue on WhatsApp",
     waSoon: "WhatsApp ordering opens very soon — until then, the order form reaches us instantly.",
     formTitle: "Your Details", formSub: "Add your details and press send — your order travels with them straight to our inbox, with every piece and quantity, and we reply to confirm.",
     fProductL: "Piece", fSizeL: "Size (Grande Ruby)", fNameL: "Full name", fPhoneL: "Mobile / WhatsApp number",
     fEmailL: "Email",
     fCountryL: "Country", fAddressL: "City & full address", fPayL: "Payment",
-    payCash: "Cash", payCashSub: "On delivery", payVisaSub: "Secure link on confirmation",
+    payCash: "Cash", payCashSub: "On delivery", payVisaSub: "Visa service opening soon — other methods are available now",
     payInsta: "InstaPay", payInstaSub: "Instant transfer on confirmation",
     payVoda: "Vodafone Cash", payVodaSub: "Mobile wallet transfer on confirmation",
     depositNote: "Your order is confirmed with a deposit — 30% for collection pieces, 50% for custom designs and bridal sets — by InstaPay or Vodafone Cash. The balance is cash on delivery.",
@@ -3431,20 +3446,20 @@ var I18N = {
     fCodeHint: "Have an invitation voucher? Enter its code here — 10% off your first order.",
     fCodeOk: "✓ Code accepted — 10% off your first order, until 15 January 2027. It is already taken off your total below.",
     fCodeBad: "This code isn't part of our current campaign — your order still reaches us, and we'll confirm everything with you.",
-    fNotesL: "Notes (optional)", formBtn: "Send My Order",
+    fNotesL: "Notes (optional)", formBtn: "Send My Order to Lace & Grace",
     d1t: "Across Egypt", d1p: "Wherever you are in Egypt — your piece travels safely, beautifully packed.",
     d2t: "Across the Arab World", d2p: "We deliver to Saudi Arabia, the Emirates, Kuwait, Qatar, Jordan, Morocco and beyond.",
     d3t: "Made for You", d3p: "Each order is handcrafted after you place it — delivery time is confirmed with your order.",
     footLine: "Carry the Grace. — Handmade evening bags from Egypt.",
     footFine: "Every piece is made to order, so yours is crafted after you order. Prices include your choice of colour — and custom designs are made from your photo, in exactly your size.",
-    orLine: "or", mFormBtn: "Order with the Form", viewPiece: "View the piece",
+    orLine: "or", mFormBtn: "Continue to the Order Form", viewPiece: "View the piece",
     navCustom: "Custom Orders",
     customKicker: "Made Just For You ★", customTitle: "Your Dream Bag, Made to Order",
     customSub: "Saw a bag you loved — anywhere? Send us her photo, and we will handcraft her for you, in exactly the size you want.",
     cs1t: "Send the photo", cs1p: "Any photo of the bag you dream of — send it on WhatsApp, or describe her in the order form.",
     cs2t: "Choose your size", cs2p: "Tell us the exact size you want — smaller, larger, or just so. She is made around your wishes.",
     cs3t: "We handcraft her", cs3p: "Bead by bead, lined in high-quality satin — a one-of-one piece, made only for you.",
-    customWaBtn: "Send Your Photo on WhatsApp", customFormBtn: "Order with the Form",
+    customWaBtn: "Send Your Photo on WhatsApp", customFormBtn: "Continue to the Order Form — Custom Bag",
     waMsgCustom: "Hello Lace & Grace\nI would like a custom-made bag. I will send you a photo of the design, and the size I want.",
     customSummary: "Custom pieces are priced once we see your photo and chosen size.",
     navBridal: "Bridal Sets",
@@ -3458,7 +3473,7 @@ var I18N = {
     bbAddBride: "Add another model for the bride",
     bbAddBm: "Add another model for the bridesmaids",
     bbTotalL: "Set total (before shipping)",
-    bbOrderBtn: "Order Bride & Bridesmaids Set", bbWaBtn: "Order This Set on WhatsApp",
+    bbOrderBtn: "Continue to the Order Form — Bride & Bridesmaids", bbWaBtn: "Order This Set on WhatsApp",
     bridalReplaceConfirm: "Your bag already holds pieces. Replace them with this bridal set?",
     bbNote: "Tap Order and the form below fills itself with exactly these bags — you only add your name, number and address.",
     bridalMin: "A set is the bride's bag + 3 or more bridesmaids' bags — every piece made to order, bead by bead.",
@@ -3624,7 +3639,7 @@ var I18N = {
     faq2q: "How long does my bag take?",
     faq2a: "Every bag is handmade to order, bead by bead — made in 2–4 days, plus delivery time.",
     faq3q: "How can I pay?",
-    faq3a: "By Visa, InstaPay, Vodafone Cash, or cash on delivery — whichever suits you. Choose your way in the order form, or simply tell us on WhatsApp. Your order is confirmed with a deposit — 30% for collection pieces, 50% for custom designs and bridal sets — paid by InstaPay or Vodafone Cash; the balance is cash on delivery.",
+    faq3a: "By InstaPay, Vodafone Cash, or cash on delivery — Visa is coming soon. Your order is confirmed with a deposit — 30% for collection pieces, 50% for custom designs and bridal sets — paid by InstaPay or Vodafone Cash; the balance is cash on delivery.",
     faq4q: "Where do you deliver — and what does shipping cost?",
     faq4a: "Across all of Egypt, one fee per order however many pieces it holds: Alexandria EGP 50 · Cairo & Giza EGP 110 · Delta & Canal EGP 125 · Upper Egypt EGP 150 · far Upper Egypt & remote areas EGP 180. We also deliver across the Arab world — your country's fee is confirmed with your order, before you pay anything.",
     faq5q: "How does the discount code 1512 work?",
@@ -3649,6 +3664,11 @@ var I18N = {
     searchNone: "Nothing matches that yet — try a name like “Perle”, or a word like “crystal”.",
     exploreKicker: "Start Here", exploreTitle: "Explore the Atelier",
     exploreSub: "Every corner of Lace & Grace, one card away — tap a picture and go straight there.",
+    cardMeta: "Made in 2–4 days · Shipping from EGP 50", stickyOrder: "Order Now", pathNote: "Explore is your map, Premium Six are our rarest pieces, and The Collection holds all 21 bags.",
+    orderConfirmBridal: "Bride & bridesmaids set selected — complete your pieces and details below.",
+    termTimeT: "Made in 2–4 days", termTimeS: "Production starts after deposit confirmation.",
+    termDepositT: "Deposit to confirm", termDepositS: "30% for collection pieces · 50% for custom and bridal sets.",
+    termBalanceT: "Balance on delivery", termBalanceS: "Pay the rest in cash when your order arrives.",
     slideCollection: "The Collection — All 21 Pieces",
     slidePremium: "Premium — Rare, and Proud of It",
     slideBridal: "Bridal Sets — Bride & Bridesmaids",
@@ -3697,7 +3717,7 @@ var I18N = {
     ctaShop: "تسوّقي المجموعة", ctaOrder: "كيفية الطلب",
     heroCaption: "ملهمتنا — البجعة، متوّجة باللؤلؤ.",
     t1b: "يدوي ١٠٠٪", t1s: "خرزة خرزة", t2b: "يُصنع عند الطلب", t2s: "مصنوع عشانك",
-    t3b: "فيزا أو كاش", t3s: "ادفعي براحتك", t4b: "مصر والوطن العربي", t4s: "توصيل لباب البيت",
+    t3b: "إنستاباي · فودافون كاش · كاش", t3s: "الفيزا قريبًا", t4b: "مصر والوطن العربي", t4s: "توصيل لباب البيت",
     premKicker: "الموديلات البريميوم الستة ★", premTitle: "نادرة… وفخورة بكده",
     premSub: "ستة تصميمات مش هتلاقيهم في أي حتة تانية في مصر — جواهر المجموعة.",
     colKicker: "المجموعة", colTitle: "واحد وعشرون قطعة، وبحيرة لؤلؤ واحدة",
@@ -3722,7 +3742,7 @@ var I18N = {
     fProductL: "القطعة", fSizeL: "مقاس (جراند روبي)", fNameL: "الاسم بالكامل", fPhoneL: "رقم الموبايل / واتساب",
     fEmailL: "البريد الإلكتروني",
     fCountryL: "الدولة", fAddressL: "المحافظة والعنوان بالكامل", fPayL: "طريقة الدفع",
-    payCash: "كاش", payCashSub: "عند الاستلام", payVisaSub: "لينك دفع آمن عند التأكيد",
+    payCash: "كاش", payCashSub: "عند الاستلام", payVisaSub: "خدمة الفيزا هتفتح قريبًا — وباقي طرق الدفع شغالة",
     payInsta: "إنستاباي", payInstaSub: "تحويل فوري عند التأكيد",
     payVoda: "فودافون كاش", payVodaSub: "تحويل من محفظة الموبايل عند التأكيد",
     depositNote: "طلبك بيتأكد بمقدم — ٣٠٪ لقطع الكولكشن، و٥٠٪ للتصميمات الخاصة وطقم العروسة — بإنستاباي أو فودافون كاش. والباقي كاش عند الاستلام.",
@@ -3757,7 +3777,7 @@ var I18N = {
     bbAddBride: "أضيفي موديل تاني للعروسة",
     bbAddBm: "أضيفي موديل تاني للوصيفات",
     bbTotalL: "إجمالي الطقم (قبل الشحن)",
-    bbOrderBtn: "اطلبي طقم العروسة والوصيفات", bbWaBtn: "اطلبي الطقم على واتساب",
+    bbOrderBtn: "كمّلي في فورم الطلب — العروسة والوصيفات", bbWaBtn: "اطلبي الطقم على واتساب",
     bridalReplaceConfirm: "سلتك فيها قطع بالفعل. استبدليها بطقم العروسة ده؟",
     bbNote: "دوسي «اطلبي» والفورم اللي تحت هيتملى لوحده بنفس الشنط دي بالظبط — انتي بس هتضيفي اسمك ورقمك وعنوانك.",
     bridalMin: "الطقم = شنطة العروسة + ٣ شنط وصيفات أو أكتر — وكل قطعة بتتعمل بالطلب، خرزة خرزة.",
@@ -3923,7 +3943,7 @@ var I18N = {
     faq2q: "شنطتي بتاخد وقت قد إيه؟",
     faq2a: "كل شنطة هاند ميد بتتعمل بالطلب، خرزة خرزة — التنفيذ من ٢–٤ أيام + مدة الشحن.",
     faq3q: "إيه طرق الدفع؟",
-    faq3a: "بالفيزا أو إنستاباي أو فودافون كاش أو كاش عند الاستلام — اللي يريّحك. اختاري طريقتك في فورم الطلب، أو قوليلنا على واتساب. طلبك بيتأكد بمقدم — ٣٠٪ لقطع الكولكشن، و٥٠٪ للتصميمات الخاصة وطقم العروسة — بيتدفع بإنستاباي أو فودافون كاش، والباقي كاش عند الاستلام.",
+    faq3a: "بإنستاباي أو فودافون كاش أو كاش عند الاستلام — والفيزا قريبًا. طلبك بيتأكد بمقدم — ٣٠٪ لقطع الكولكشن، و٥٠٪ للتصميمات الخاصة وطقم العروسة — بيتدفع بإنستاباي أو فودافون كاش، والباقي كاش عند الاستلام.",
     faq4q: "بتوصّلوا لفين؟ والشحن بكام؟",
     faq4a: "لكل مصر، برسوم واحدة على الطلب كله مهما كان عدد قطعه: الإسكندرية ٥٠ جنيه · القاهرة والجيزة ١١٠ · الدلتا والقناة ١٢٥ · الصعيد ١٥٠ · الصعيد البعيد والمناطق النائية ١٨٠. وبنوصّل كمان لكل الوطن العربي — ورسوم دولتك بتتأكد مع طلبك، قبل ما تدفعي أي حاجة.",
     faq5q: "كود الخصم 1512 بيشتغل إزاي؟",
@@ -3948,6 +3968,11 @@ var I18N = {
     searchNone: "مفيش نتيجة مطابقة لسه — جرّبي اسم زي «Perle» أو كلمة زي «كريستال».",
     exploreKicker: "ابدئي من هنا", exploreTitle: "اكتشفي الأتيليه",
     exploreSub: "كل ركن في Lace & Grace على بُعد كارت واحد — دوسي على صورة وروحي لها على طول.",
+    cardMeta: "التنفيذ 2–4 أيام · الشحن يبدأ من 50 جنيه", stickyOrder: "اطلبي دلوقتي", pathNote: "Explore هي خريطتك، وPremium Six أندر قطعنا، وThe Collection فيها كل الـ21 شنطة.",
+    orderConfirmBridal: "تم اختيار طقم العروسة والوصيفات — كمّلي القطع وبياناتك تحت.",
+    termTimeT: "التنفيذ من 2–4 أيام", termTimeS: "الإنتاج يبدأ بعد تأكيد العربون.",
+    termDepositT: "العربون لتأكيد الطلب", termDepositS: "30% لقطع المجموعة · 50% للتصميم الخاص وطقم العروسة.",
+    termBalanceT: "الباقي عند الاستلام", termBalanceS: "ادفعي الباقي كاش لما طلبك يوصلك.",
     slideCollection: "المجموعة — القطع الـ٢١ كلها",
     slidePremium: "بريميوم — نادرة، وفخورة بكده",
     slideBridal: "أطقم العرائس — العروسة ووصيفاتها",
@@ -5218,7 +5243,7 @@ function paintPayOptions() {
   var firstEnabled = null;
   opts.forEach(function (input) {
     var v = input.value;
-    var off = (intl && (v === "Cash on Delivery" || v === "InstaPay")) || (urg && (v === "Cash on Delivery" || v === "Visa"));
+    var off = v === "Visa" || (intl && (v === "Cash on Delivery" || v === "InstaPay")) || (urg && v === "Cash on Delivery");
     input.disabled = off;
     var lab = input.closest(".pay-opt");
     if (lab) lab.style.opacity = off ? ".45" : "";
@@ -5253,6 +5278,8 @@ function paintCodeHint(input, hint) {
 }
 function setOrderType(type, skipRender) {
   orderType = type;
+  var oc = byId("bridalConfirm");
+  if (oc) { oc.textContent = type === "bridal" ? t("orderConfirmBridal") : ""; oc.classList.toggle("show", type === "bridal"); }
   var radios = document.querySelectorAll('input[name="orderType"]');
   for (var i = 0; i < radios.length; i++) radios[i].checked = radios[i].value === type;
   byId("bagBuilder").style.display = type === "dress" ? "none" : "block";
@@ -5749,7 +5776,7 @@ function renderGrid() {
       '<h3>' + p.name + (p.premium ? ' <span class="star">★</span>' : '') + '</h3>' +
       '<p class="kind">' + p.kind[lang] + '</p>' +
       '<p class="desc">' + p.short[lang] + '</p>' +
-      '<span class="price-slot" style="display:block">' + formatPrice(p) + '</span>' +
+       '<span class="price-slot" style="display:block">' + formatPrice(p) + '</span>' + '<span class="card-meta">' + t("cardMeta") + '</span>' +
       '<button type="button" class="view card-open">' + t("viewPiece") + ' →</button>' +
       '<br /><button type="button" class="add-bag-btn card-add">' + t("addToBag") + '</button>' +
       '</span>';
