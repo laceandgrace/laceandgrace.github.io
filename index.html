@@ -6764,6 +6764,58 @@ function initShopUI() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+  /* Deep links (e.g. from Kashkha): ?model=<id>&color=<index> preselects
+     that model and colour in the order form, with the same state a
+     collection pick sets; #orderForm / #collection land on that section.
+     Unknown or missing parameters leave the page untouched. */
+  document.addEventListener("DOMContentLoaded", function () {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var model = q.get("model");
+      var colorName = q.get("colorName");
+      var bagName = q.get("bagName");
+      var product = null;
+      for (var i = 0; i < PRODUCTS.length; i++) {
+        if (PRODUCTS[i].id === model) { product = PRODUCTS[i]; break; }
+      }
+      if (product && (!bagName || bagName === product.name)) {
+        var colors = PRODUCT_COLORS[product.id] || [];
+        var rawColor = q.get("color");
+        var ci = rawColor !== null && /^\d+$/.test(rawColor.trim()) ? parseInt(rawColor, 10) : -1;
+        if (!(ci >= 0 && ci < colors.length)) {
+          ci = 0;
+          for (var j = 0; j < colors.length; j++) {
+            if (colors[j].name === colorName) { ci = j; break; }
+          }
+        }
+        setOrderType("regular");
+        var item = newItem(product.id, "bride");
+        item.colorIndex = ci;
+        orderItems = [item];
+        cartTouched = true;
+        refreshBuilder();
+        updateCartUI();
+      }
+      var hash = window.location.hash;
+      if (hash === "#orderForm" || hash === "#collection") {
+        var target = byId(hash.slice(1));
+        if (target) {
+          var jump = function () {
+            var root = document.documentElement;
+            var prev = root.style.scrollBehavior;
+            root.style.scrollBehavior = "auto";
+            target.scrollIntoView({ behavior: "auto", block: "start" });
+            root.style.scrollBehavior = prev;
+          };
+          jump();
+          setTimeout(jump, 300);
+          window.addEventListener("load", jump);
+        }
+      }
+    } catch (e) { /* bad deep-link parameters: the page works as usual */ }
+  });
+  
 </script>
 </body>
 </html>
