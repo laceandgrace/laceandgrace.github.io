@@ -8,23 +8,50 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#2a040c;color:#f3e5cf;font-family:Georgia,serif;overflow-x:hidden}
-.hero{position:relative;height:100svh;overflow:hidden;background:#2a040c}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.hero .go{position:absolute;inset:0;z-index:3}
+.hero{position:relative;height:100svh;overflow:hidden;background:#2a040c;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;width:min(100vw,177.78svh);aspect-ratio:16/9}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stage a{position:absolute;z-index:3;display:block}
+.stage a:focus-visible{outline:2px solid #f3e5cf;outline-offset:-2px}
+/* clickable zones over the baked-in nav, button and social icons */
+.z-shop{left:4%;top:1%;width:8%;height:8%}
+.z-collections{left:12.5%;top:1%;width:11%;height:8%}
+.z-about{left:24%;top:1%;width:7%;height:8%}
+.z-logo{left:42%;top:0;width:16%;height:9%}
+.z-journal{left:70%;top:1%;width:8%;height:8%}
+.z-search{left:79.5%;top:1%;width:8%;height:8%}
+.z-bag{left:90%;top:1%;width:5%;height:8%}
+.z-discover{left:68.5%;top:56%;width:20%;height:8%}
+.z-ig{left:3.5%;bottom:2%;width:3.5%;height:7%}
+.z-pin{left:7.5%;bottom:2%;width:3.5%;height:7%}
+.z-yt{left:11.5%;bottom:2%;width:3.5%;height:7%}
+.z-tt{left:15.5%;bottom:2%;width:3.5%;height:7%}
 .back{position:absolute;z-index:4;left:18px;bottom:18px;padding:10px 18px;border:1px solid rgba(243,229,207,.65);border-radius:999px;background:rgba(42,4,12,.55);color:#f3e5cf;text-decoration:none;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
 @media(max-aspect-ratio:16/9){
-  .hero{height:auto;aspect-ratio:16/9}
-  .hero video{object-fit:contain;object-position:center}
+  .hero{height:auto}
   .back{left:12px;bottom:12px;padding:8px 14px;font-size:.62rem}
 }
 </style>
 </head>
 <body>
 <section class="hero">
-  <video autoplay muted loop playsinline preload="auto" poster="fauve-hero-poster.jpg" aria-label="FAUVE — jeweled leopard walking over burgundy velvet beside a sleeping leopard with pearls and a gold crown">
-    <source src="fauve-hero.mp4" type="video/mp4">
-  </video>
-  <a class="go" href="#collection" aria-label="Discover the FAUVE collection"></a>
+  <div class="stage">
+    <video autoplay muted loop playsinline preload="auto" poster="fauve-hero-poster.jpg" aria-label="FAUVE — jeweled leopard walking over burgundy velvet beside a sleeping leopard with pearls and a gold crown">
+      <source src="fauve-hero.mp4" type="video/mp4">
+    </video>
+    <a class="z-shop" href="#collection" aria-label="Shop FAUVE"></a>
+    <a class="z-collections" href="#collection" aria-label="FAUVE collections"></a>
+    <a class="z-about" href="index.html" aria-label="About Lace and Grace"></a>
+    <a class="z-logo" href="fauve.html" aria-label="FAUVE home"></a>
+    <a class="z-journal" href="index.html" aria-label="Journal"></a>
+    <a class="z-search" href="index.html#collection" aria-label="Search the collection"></a>
+    <a class="z-bag" href="https://wa.me/201017291972" aria-label="Order on WhatsApp"></a>
+    <a class="z-discover" href="#collection" aria-label="Discover the FAUVE collection"></a>
+    <a class="z-ig" href="https://www.instagram.com/lace_grace.eg" aria-label="Instagram"></a>
+    <a class="z-pin" href="https://www.pinterest.com/lacegraceeg" aria-label="Pinterest"></a>
+    <a class="z-yt" href="https://www.youtube.com/@LaceGraceEG" aria-label="YouTube"></a>
+    <a class="z-tt" href="https://www.tiktok.com/@laceandgrace.eg" aria-label="TikTok"></a>
+  </div>
   <a class="back" href="index.html">← Lace &amp; Grace</a>
 </section>
 <section id="collection"></section>
