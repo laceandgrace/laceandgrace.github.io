@@ -46,6 +46,13 @@ nav .bag svg{width:1.35em;height:1.35em;vertical-align:middle}
 .drawer p{font-size:1.1rem;line-height:1.5}
 .drawer .wa{display:inline-block;margin-top:22px;padding:13px 24px;border:1px solid #f3e5cf;color:#f3e5cf;text-decoration:none;font-family:'Cinzel',serif;letter-spacing:.2em;font-size:.75rem;text-transform:uppercase}
 @media(max-aspect-ratio:16/9){.hero{height:auto}.back{left:12px;padding:8px 14px;font-size:.62rem}.news{display:none}}
+.newmood{position:relative;background:#2a0207 url('fauve-newmood.jpg') center/cover no-repeat;aspect-ratio:2352/992;min-height:340px;color:#f3e5cf;font-family:'Cormorant Garamond',serif}
+.newmood .nm-copy{position:absolute;left:4.5%;bottom:9%;max-width:34%}
+.newmood .nm-num{font-family:Arial,sans-serif;font-size:clamp(10px,1.1vw,15px);letter-spacing:.18em;margin-bottom:1.2em;color:#e9d9bd}
+.newmood h2{font-family:Arial,sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,40px);letter-spacing:.04em;margin:0 0 .35em;color:#f7ecd8}
+.newmood p{font-family:Arial,sans-serif;font-size:clamp(13px,1.5vw,22px);line-height:1.45;margin:0;color:#f0e2c9}
+.newmood .nm-btn{position:absolute;right:4.5%;bottom:24%;display:inline-flex;align-items:center;gap:2.2em;border:1px solid #d8b98a;border-radius:999px;padding:.95em 1.9em;background:rgba(58,4,12,.72);color:#f7ecd8;text-decoration:none;font-family:Arial,sans-serif;font-size:clamp(11px,1.15vw,16px);letter-spacing:.22em}
+@media(max-width:640px){.newmood{aspect-ratio:auto;height:62vw}.newmood .nm-copy{max-width:46%}.newmood .nm-btn{bottom:30%}}
 </style>
 </head>
 <body>
@@ -82,7 +89,8 @@ nav .bag svg{width:1.35em;height:1.35em;vertical-align:middle}
   </div>
   <a class="back" href="index.html">← Lace &amp; Grace</a>
 </section>
-<section id="collection"></section>
+<section class="newmood" id="collection"><div class="nm-copy"><div class="nm-num">01 / 03</div><h2>THE FUR EDIT</h2><p>Leopard fur and leather,<br>made for every day.</p></div><a class="nm-btn" href="#collection">VIEW CATALOG <span>&rarr;</span></a></section>
+
 
 <div class="panel" id="searchPanel">
   <div class="box">
