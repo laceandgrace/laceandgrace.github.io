@@ -65,6 +65,10 @@ nav .bag svg{width:1.35em;height:1.35em;vertical-align:middle}
 .collection .card p{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.08em;color:#e9d9bd;margin:0 0 16px}
 .collection .add{display:inline-flex;gap:1.6em;border:1px solid #d8b98a;border-radius:999px;padding:.7em 1.5em;color:#f7ecd8;text-decoration:none;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.2em;background:rgba(58,4,12,.55)}
 @media(max-width:760px){.collection .cards{grid-template-columns:1fr}}
+.collection .dots{display:flex;gap:8px;margin:0 0 16px}
+.collection .dot{width:18px;height:18px;border-radius:50%;border:1px solid #d8b98a;cursor:pointer;padding:0}
+.collection .badge{position:absolute;top:14px;left:14px;border:1px solid rgba(216,185,138,.7);border-radius:999px;padding:4px 12px;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.18em;color:#f7ecd8;background:rgba(58,4,12,.55)}
+.collection .card{position:relative}
 </style>
 </head>
 <body>
@@ -104,9 +108,9 @@ nav .bag svg{width:1.35em;height:1.35em;vertical-align:middle}
 
 
 <section class="collection" id="collection"><div class="col-head"><h2>THE COLLECTION</h2></div><div class="cards">
-<div class="card"><img src="fauve-bag-fur.png" alt="FAUVE leopard fur bag"><h3>The Fur Bag</h3><p>LEOPARD FUR &amp; LEATHER</p><a class="add" href="https://wa.me/201017291972?text=I%20want%20the%20FAUVE%20Fur%20Bag">ADD TO BAG <span>&rarr;</span></a></div>
-<div class="card"><img src="fauve-bag-frame.webp" alt="FAUVE brown leather frame bag"><h3>The Frame Bag</h3><p>BROWN LEATHER &amp; GOLD</p><a class="add" href="https://wa.me/201017291972?text=I%20want%20the%20FAUVE%20Frame%20Bag">ADD TO BAG <span>&rarr;</span></a></div>
-<div class="card"><img src="fauve-bag-leopard.png" alt="FAUVE leopard bag"><h3>The Leopard Bag</h3><p>LEOPARD &amp; BROWN LEATHER</p><a class="add" href="https://wa.me/201017291972?text=I%20want%20the%20FAUVE%20Leopard%20Bag">ADD TO BAG <span>&rarr;</span></a></div>
+<div class="card"><span class="badge">SIGNATURE</span><img src="fauve-design1.png" alt="FAUVE signature bag"><h3>The Signature</h3><p>LEATHER, FUR &amp; GOLD</p><a class="add" href="https://wa.me/201017291972?text=I%20want%20the%20FAUVE%20Signature%20bag">ADD TO BAG <span>&rarr;</span></a></div>
+<div class="card"><span class="badge">NEW</span><img id="d2img" src="fauve-design2-snake.png" alt="FAUVE frame bag"><h3>The Frame</h3><p>SNAKE &amp; BROWN LEATHER</p><div class="dots"><button class="dot" style="background:linear-gradient(135deg,#d8cfc0,#222)" onclick="document.getElementById('d2img').src='fauve-design2-snake.png'" aria-label="Snake"></button><button class="dot" style="background:#4a2417" onclick="document.getElementById('d2img').src='fauve-design2-brown.webp'" aria-label="Brown"></button></div><a class="add" href="https://wa.me/201017291972?text=I%20want%20the%20FAUVE%20Frame%20bag">ADD TO BAG <span>&rarr;</span></a></div>
+<div class="card"><span class="badge">NEW</span><img id="d3img" src="fauve-design3-black.png" alt="FAUVE beaded fringe bag"><h3>The Fringe</h3><p>LEATHER &amp; BEADED FRINGE</p><div class="dots"><button class="dot" style="background:#111" onclick="document.getElementById('d3img').src='fauve-design3-black.png'" aria-label="Black"></button><button class="dot" style="background:#6b3418" onclick="document.getElementById('d3img').src='fauve-design3-brown.png'" aria-label="Brown"></button><button class="dot" style="background:#5c0d17" onclick="document.getElementById('d3img').src='fauve-design3-burgundy.png'" aria-label="Burgundy"></button></div><a class="add" href="https://wa.me/201017291972?text=I%20want%20the%20FAUVE%20Fringe%20bag">ADD TO BAG <span>&rarr;</span></a></div>
 </div></section>
 <section class="newmood" id="newmood"><div class="nm-copy"><div class="nm-num">01 / 03</div><h2>THE FUR EDIT</h2><p>Leopard fur and leather,<br>made for every day.</p></div><a class="nm-btn" href="#collection">VIEW CATALOG <span>&rarr;</span></a></section>
 <div class="panel" id="searchPanel">
