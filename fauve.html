@@ -5,32 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FAUVE by Lace &amp; Grace — Wild Elegance</title>
 <meta name="description" content="FAUVE by Lace & Grace — a wilder expression of luxury. Leather & fur bags, handmade in Egypt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#2a040c;color:#f3e5cf;font-family:Georgia,serif;overflow-x:hidden}
+body{background:#2a040c;color:#f3e5cf;font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
 .hero{position:relative;height:100svh;overflow:hidden;background:#2a040c;display:flex;align-items:center;justify-content:center}
 .stage{position:relative;width:min(100vw,177.78svh);aspect-ratio:16/9}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.stage a{position:absolute;z-index:3;display:block}
-.stage a:focus-visible{outline:2px solid #f3e5cf;outline-offset:-2px}
-/* clickable zones over the baked-in nav, button and social icons */
-.z-shop{left:4%;top:1%;width:8%;height:8%}
-.z-collections{left:12.5%;top:1%;width:11%;height:8%}
-.z-about{left:24%;top:1%;width:7%;height:8%}
-.z-logo{left:42%;top:0;width:16%;height:9%}
-.z-journal{left:70%;top:1%;width:8%;height:8%}
-.z-search{left:79.5%;top:1%;width:8%;height:8%}
-.z-bag{left:90%;top:1%;width:5%;height:8%}
-.z-discover{left:68.5%;top:56%;width:20%;height:8%}
-.z-ig{left:3.5%;bottom:2%;width:3.5%;height:7%}
-.z-pin{left:7.5%;bottom:2%;width:3.5%;height:7%}
-.z-yt{left:11.5%;bottom:2%;width:3.5%;height:7%}
-.z-tt{left:15.5%;bottom:2%;width:3.5%;height:7%}
-.back{position:absolute;z-index:4;left:18px;top:11%;padding:10px 18px;border:1px solid rgba(243,229,207,.65);border-radius:999px;background:rgba(42,4,12,.55);color:#f3e5cf;text-decoration:none;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
-@media(max-aspect-ratio:16/9){
-  .hero{height:auto}
-  .back{left:12px;top:11%;padding:8px 14px;font-size:.62rem}
-}
+nav{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:1.6% 4%;border-bottom:1px solid rgba(243,229,207,.28);font-family:'Cinzel',serif;letter-spacing:.22em;text-transform:uppercase;font-size:clamp(.55rem,1.05vw,.85rem)}
+nav a,nav button{color:#f3e5cf;text-decoration:none;background:none;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:uppercase}
+nav .links{display:flex;gap:2.4vw;align-items:center}
+nav .logo{font-size:clamp(1.2rem,2.6vw,2.3rem);letter-spacing:.34em;font-weight:500}
+nav .bag svg{width:1.35em;height:1.35em;vertical-align:middle}
+.drop{position:relative}
+.drop .menu{display:none;position:absolute;top:160%;left:0;background:rgba(42,4,12,.94);border:1px solid rgba(243,229,207,.35);padding:12px 18px;min-width:190px}
+.drop:hover .menu,.drop:focus-within .menu{display:block}
+.drop .menu a{display:block;padding:7px 0;white-space:nowrap}
+.z-discover{position:absolute;z-index:5;left:68.5%;top:56%;width:20%;height:8%;display:block}
+.social{position:absolute;z-index:6;left:3.5%;bottom:3%;display:flex;gap:1.6vw}
+.social a{color:#f3e5cf}
+.social svg{width:clamp(15px,1.5vw,24px);height:clamp(15px,1.5vw,24px);fill:currentColor;display:block}
+.scrolldown{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:2.5%;text-align:center;font-family:'Cinzel',serif;letter-spacing:.3em;font-size:clamp(.5rem,.8vw,.7rem);text-transform:uppercase;color:#f3e5cf;text-decoration:none}
+.scrolldown svg{display:block;margin:0 auto 4px;width:20px;height:30px;stroke:#f3e5cf;fill:none}
+.news{position:absolute;z-index:6;right:4%;bottom:3%;display:flex;align-items:center;gap:14px;font-family:'Cinzel',serif;letter-spacing:.24em;font-size:clamp(.5rem,.85vw,.75rem);text-transform:uppercase}
+.news input{background:none;border:0;border-bottom:1px solid rgba(243,229,207,.6);color:#f3e5cf;padding:6px 2px;font:inherit;letter-spacing:.05em;width:150px;outline:none}
+.news input::placeholder{color:rgba(243,229,207,.75)}
+.news button{background:none;border:0;color:#f3e5cf;cursor:pointer;font:inherit;letter-spacing:.24em;text-transform:uppercase}
+.back{position:absolute;z-index:7;left:18px;top:11%;padding:10px 18px;border:1px solid rgba(243,229,207,.65);border-radius:999px;background:rgba(42,4,12,.55);color:#f3e5cf;text-decoration:none;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-family:'Cinzel',serif}
+.panel{position:fixed;inset:0;z-index:20;background:rgba(20,2,6,.72);display:none;align-items:flex-start;justify-content:center;padding-top:12vh}
+.panel.open{display:flex}
+.panel .box{background:#3d0611;border:1px solid rgba(243,229,207,.4);padding:28px;width:min(520px,92vw)}
+.panel h3{font-family:'Cinzel',serif;letter-spacing:.26em;text-transform:uppercase;font-weight:500;margin-bottom:16px}
+.panel input{width:100%;background:none;border:0;border-bottom:1px solid rgba(243,229,207,.6);color:#f3e5cf;padding:10px 2px;font-size:1.1rem;outline:none;font-family:inherit}
+.panel .res a{display:block;color:#f3e5cf;text-decoration:none;padding:9px 0;border-bottom:1px solid rgba(243,229,207,.15);font-size:1.05rem}
+.panel .close{float:right;background:none;border:0;color:#f3e5cf;font-size:1.3rem;cursor:pointer}
+.drawer{position:fixed;top:0;right:-380px;width:min(360px,92vw);height:100dvh;z-index:21;background:#3d0611;border-left:1px solid rgba(243,229,207,.4);padding:28px;transition:right .35s}
+.drawer.open{right:0}
+.drawer h3{font-family:'Cinzel',serif;letter-spacing:.26em;text-transform:uppercase;font-weight:500;margin-bottom:18px}
+.drawer p{font-size:1.1rem;line-height:1.5}
+.drawer .wa{display:inline-block;margin-top:22px;padding:13px 24px;border:1px solid #f3e5cf;color:#f3e5cf;text-decoration:none;font-family:'Cinzel',serif;letter-spacing:.2em;font-size:.75rem;text-transform:uppercase}
+@media(max-aspect-ratio:16/9){.hero{height:auto}.back{left:12px;padding:8px 14px;font-size:.62rem}.news{display:none}}
 </style>
 </head>
 <body>
@@ -39,21 +54,60 @@ body{background:#2a040c;color:#f3e5cf;font-family:Georgia,serif;overflow-x:hidde
     <video autoplay muted loop playsinline preload="auto" poster="fauve-hero-poster.jpg" aria-label="FAUVE — jeweled leopard walking over burgundy velvet beside a sleeping leopard with pearls and a gold crown">
       <source src="fauve-hero.mp4" type="video/mp4">
     </video>
-    <a class="z-shop" href="#collection" aria-label="Shop FAUVE"></a>
-    <a class="z-collections" href="#collection" aria-label="FAUVE collections"></a>
-    <a class="z-about" href="index.html" aria-label="About Lace and Grace"></a>
-    <a class="z-logo" href="fauve.html" aria-label="FAUVE home"></a>
-    <a class="z-journal" href="index.html" aria-label="Journal"></a>
-    <a class="z-search" href="index.html#collection" aria-label="Search the collection"></a>
-    <a class="z-bag" href="https://wa.me/201017291972" aria-label="Order on WhatsApp"></a>
+    <nav>
+      <div class="links">
+        <span class="drop"><a href="#collection">Shop ▾</a><span class="menu"><a href="#collection">FAUVE Collection</a><a href="index.html#collection">Lace &amp; Grace Bags</a><a href="index.html#order">Order</a></span></span>
+        <span class="drop"><a href="#collection">Collections ▾</a><span class="menu"><a href="#collection">FAUVE — Leather &amp; Fur</a><a href="index.html#collection">Pearl &amp; Crystal</a></span></span>
+        <a href="index.html">About</a>
+      </div>
+      <a class="logo" href="fauve.html">FAUVE</a>
+      <div class="links">
+        <a href="index.html">Journal</a>
+        <button id="searchBtn" type="button">Search ⌕</button>
+        <button class="bag" id="cartBtn" type="button" aria-label="Shopping bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></button>
+      </div>
+    </nav>
     <a class="z-discover" href="#collection" aria-label="Discover the FAUVE collection"></a>
-    <a class="z-ig" href="https://www.instagram.com/lace_grace.eg" aria-label="Instagram"></a>
-    <a class="z-pin" href="https://www.pinterest.com/lacegraceeg" aria-label="Pinterest"></a>
-    <a class="z-yt" href="https://www.youtube.com/@LaceGraceEG" aria-label="YouTube"></a>
-    <a class="z-tt" href="https://www.tiktok.com/@laceandgrace.eg" aria-label="TikTok"></a>
+    <div class="social">
+      <a href="https://www.instagram.com/lace_grace.eg" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61596719207032" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
+      <a href="https://www.youtube.com/@LaceGraceEG" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a>
+      <a href="https://www.tiktok.com/@laceandgrace.eg" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.6 5.8A5.5 5.5 0 0 1 5.5 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-2.9.8-2.9 2.4 0 1.4 1.1 2.5 2.4 2.5 1.5 0 2.6-1.1 2.6-2.9V3h3z"/></svg></a>
+    </div>
+    <a class="scrolldown" href="#collection"><svg viewBox="0 0 20 30"><rect x="1" y="1" width="18" height="28" rx="9"/><path d="M10 7v7M6.5 11 10 14.5 13.5 11"/></svg>Scroll Down</a>
+    <form class="news" id="newsForm">
+      <input type="email" required placeholder="NEWSLETTER" aria-label="Email for newsletter">
+      <button type="submit">Subscribe →</button>
+    </form>
   </div>
   <a class="back" href="index.html">← Lace &amp; Grace</a>
 </section>
 <section id="collection"></section>
+
+<div class="panel" id="searchPanel">
+  <div class="box">
+    <button class="close" data-close aria-label="Close">×</button>
+    <h3>Search</h3>
+    <input id="searchInput" type="search" placeholder="Search bags… e.g. Perle, Noir, FAUVE" aria-label="Search bags">
+    <div class="res" id="searchRes"></div>
+  </div>
+</div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping bag">
+  <button class="close" data-close style="float:right;background:none;border:0;color:#f3e5cf;font-size:1.3rem;cursor:pointer" aria-label="Close">×</button>
+  <h3>Your Bag</h3>
+  <p>Your bag is empty for now. FAUVE pieces are made to order — tell us the design you love and we will craft it for you.</p>
+  <a class="wa" href="https://wa.me/201017291972">Order on WhatsApp</a>
+</aside>
+<script>
+const items=[['FAUVE Collection','fauve.html#collection'],['Petite Cerise','index.html#collection'],['Petite Perle','index.html#collection'],['Ivory Perle','index.html#collection'],['Noir Cristal','index.html#collection'],['Soleil d\u2019Or','index.html#collection'],['Grande Ruby','index.html#collection'],['Perle Royale','index.html#collection'],['Halo d\u2019Or','index.html#collection'],['Nuit Étoilée','index.html#collection'],['Noir Éclat','index.html#collection'],['Azure Royale','index.html#collection'],['Pearl Mermaid','index.html#collection'],['Aria','index.html#collection']];
+const panel=document.getElementById('searchPanel'),drawer=document.getElementById('cartDrawer'),input=document.getElementById('searchInput'),res=document.getElementById('searchRes');
+function render(q){res.innerHTML=items.filter(i=>i[0].toLowerCase().includes(q.toLowerCase())).map(i=>'<a href="'+i[1]+'">'+i[0]+'</a>').join('')||'<a>No matches — try Perle or Noir</a>';}
+document.getElementById('searchBtn').onclick=()=>{panel.classList.add('open');render('');input.focus();};
+input.oninput=()=>render(input.value);
+document.getElementById('cartBtn').onclick=()=>drawer.classList.add('open');
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{panel.classList.remove('open');drawer.classList.remove('open');});
+panel.onclick=e=>{if(e.target===panel)panel.classList.remove('open');};
+document.getElementById('newsForm').onsubmit=e=>{e.preventDefault();const em=e.target.querySelector('input').value;location.href='https://wa.me/201017291972?text='+encodeURIComponent('Subscribe me to FAUVE newsletter: '+em);};
+</script>
 </body>
 </html>
