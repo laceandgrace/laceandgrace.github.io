@@ -10,9 +10,9 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#2a040c;color:#f3e5cf;font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
-.hero{position:relative;height:100svh;overflow:hidden;background:#2a040c;display:flex;align-items:center;justify-content:center}
-.stage{position:relative;width:min(100vw,177.78svh);aspect-ratio:16/9}
-.stage>img.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.stage video.leopard{position:absolute;left:54%;bottom:0;height:88%;width:auto;object-fit:contain;pointer-events:none;mix-blend-mode:screen;filter:brightness(1.25)}
+.hero{position:relative;height:auto;overflow:hidden;background:#2a040c;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;width:min(100vw,160svh);aspect-ratio:16/10;background:#2a040c}
+.stage>img.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.stage video.leopard{position:absolute;left:54%;bottom:0;height:88%;width:auto;object-fit:contain;pointer-events:none;}
 nav{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:1.6% 4%;border-bottom:1px solid rgba(243,229,207,.28);font-family:'Cinzel',serif;letter-spacing:.22em;text-transform:uppercase;font-size:clamp(.55rem,1.05vw,.85rem)}
 nav a,nav button{color:#f3e5cf;text-decoration:none;background:none;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:uppercase}
 nav .links{display:flex;gap:2.4vw;align-items:center}
@@ -91,7 +91,7 @@ nav .bag svg{width:1.35em;height:1.35em;vertical-align:middle}
   <div class="stage">
     <img class="heroimg" src="fauve-hero-new.webp" alt="FAUVE — Wild Elegance">
     <video class="leopard" autoplay muted loop playsinline preload="auto" aria-label="FAUVE jeweled leopard walking">
-      <source src="fauve-leopard-transparent-v2.webm" type="video/webm">
+      <source src="fauve-leopard-alpha.webm" type="video/webm">
     </video>
     <nav>
       <div class="links">
