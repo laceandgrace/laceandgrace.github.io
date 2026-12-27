@@ -174,5 +174,168 @@ document.getElementById('newsForm').onsubmit=e=>{e.preventDefault();const em=e.t
 document.getElementById('fauveForm').onsubmit=e=>{e.preventDefault();if(!cart.length)return alert('Add a bag first');let f=new FormData(e.target);let msg='FAUVE order%0A'+cart.map(x=>x.n+' EGP '+x.p).join('%0A')+'%0ATotal EGP '+cart.reduce((a,x)=>a+x.p,0)+'%0AName: '+f.get('name')+'%0APhone: '+f.get('phone')+'%0AGovernorate: '+f.get('gov')+'%0AAddress: '+f.get('address')+'%0ANotes: '+f.get('notes');location.href='https://wa.me/201017291972?text='+msg};renderCart();</script><div style="position:fixed;top:14px;left:14px;z-index:101;display:flex;gap:8px"><button id="langBtn" onclick="setLang()" style="background:rgba(42,4,12,.85);color:#f3e5cf;border:1px solid #d8b98a;border-radius:999px;padding:9px 16px">عربي</button><select onchange="setCur(this.value)" style="background:rgba(42,4,12,.85);color:#f3e5cf;border:1px solid #d8b98a;border-radius:999px;padding:9px"><option value="EGP">EGP</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="KWD">KWD</option></select></div>
 <section style="background:linear-gradient(180deg,#2a040c,#42050b);color:#f3e5cf;padding:70px 6vw;text-align:center"><h2 style="letter-spacing:.22em">ORDERING &amp; CARE</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:34px;text-align:left"><div style="border:1px solid rgba(216,185,138,.45);border-radius:18px;padding:24px;background:rgba(216,185,138,.06)"><h3>HANDMADE TO ORDER</h3><p>2–4 days making, then shipping.</p></div><div style="border:1px solid rgba(216,185,138,.45);border-radius:18px;padding:24px;background:rgba(216,185,138,.06)"><h3>DEPOSIT</h3><p>30% by InstaPay or Vodafone Cash. Balance cash on delivery.</p></div><div style="border:1px solid rgba(216,185,138,.45);border-radius:18px;padding:24px;background:rgba(216,185,138,.06)"><h3>SHIPPING</h3><p>Alexandria 50 · Cairo/Giza 110 · Delta/Canal 125 · Upper Egypt 150 · Far 180 EGP.</p></div><div style="border:1px solid rgba(216,185,138,.45);border-radius:18px;padding:24px;background:rgba(216,185,138,.06)"><h3>CARE</h3><p>Genuine leather. Keep away from water and heat; store in its dust bag.</p></div></div><p style="margin-top:28px"><a href="https://wa.me/201017291972" style="color:#d8b98a">WhatsApp us for orders and questions</a></p></section>
 <script>let ar=false;const tr={'THE COLLECTION':'الكولكشن','ADD TO CART':'أضيفي إلى السلة','YOUR CART':'سلة التسوق','CONFIRM ORDER':'تأكيد الطلب','About':'عن البراند','Collection':'الكولكشن','WILD ELEGANCE':'أناقة برية','DISCOVER THE COLLECTION':'اكتشفي الكولكشن','GENUINE LEATHER':'جلد طبيعي','FINEST MATERIALS':'أعلى الخامات','HANDMADE TO ORDER':'صناعة يدوية حسب الطلب','MORE THAN A BAG':'أكثر من شنطة','ABOUT THE BRAND':'عن البراند','ORDERING & CARE':'الطلب والعناية'};function setLang(){ar=!ar;document.getElementById('langBtn').textContent=ar?'EN':'عربي';document.documentElement.dir='ltr';document.querySelectorAll('h1,h2,h3,p,button,a,span,div').forEach(e=>{if(e.children.length)return;let t=e.textContent.trim();for(let k in tr){if(t.includes(k))e.textContent=ar?e.textContent.replace(k,tr[k]):e.textContent.replace(tr[k],k)}})}
-const rates={EGP:1,USD:0.021,EUR:0.019,SAR:0.079,AED:0.077,KWD:0.0065};let cur='EGP';function setCur(c){cur=c;document.querySelectorAll('div').forEach(e=>{let m=e.textContent.match(/^EGP ([0-9,]+)$/);if(m){let v=parseInt(m[1].replace(/,/g,''));e.dataset.egp=v;e.textContent=c+' '+Math.round(v*rates[c]).toLocaleString()}else if(e.dataset.egp){e.textContent=c+' '+Math.round(e.dataset.egp*rates[c]).toLocaleString()}})}</script><a href="https://wa.me/201017291972" aria-label="WhatsApp" style="position:fixed;right:18px;bottom:86px;z-index:999;width:64px;height:64px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)"><svg viewBox="0 0 32 32" width="36" height="36" fill="#fff"><path d="M16 3a13 13 0 0 0-11 20L3 29l6-2A13 13 0 1 0 16 3zm6 18c-.3.8-1.5 1.5-2.1 1.5-.5.1-1.2.2-4-.9-3.4-1.3-5.5-4.8-5.7-5-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.5.7c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.4 1.1c.3.2.5.3.6.4 0 .1 0 .7-.3 1.5z"/></svg></a><footer class="ffooter">FAUVE BY LACE &amp; GRACE<br><br>&copy; 2026 FAUVE — ALL RIGHTS RESERVED</footer><script>renderCart&&renderCart()</script></body>
+const rates={EGP:1,USD:0.021,EUR:0.019,SAR:0.079,AED:0.077,KWD:0.0065};let cur='EGP';function setCur(c){cur=c;document.querySelectorAll('div').forEach(e=>{let m=e.textContent.match(/^EGP ([0-9,]+)$/);if(m){let v=parseInt(m[1].replace(/,/g,''));e.dataset.egp=v;e.textContent=c+' '+Math.round(v*rates[c]).toLocaleString()}else if(e.dataset.egp){e.textContent=c+' '+Math.round(e.dataset.egp*rates[c]).toLocaleString()}})}</script><a href="https://wa.me/201017291972" aria-label="WhatsApp" style="position:fixed;right:18px;bottom:86px;z-index:999;width:64px;height:64px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)"><svg viewBox="0 0 32 32" width="36" height="36" fill="#fff"><path d="M16 3a13 13 0 0 0-11 20L3 29l6-2A13 13 0 1 0 16 3zm6 18c-.3.8-1.5 1.5-2.1 1.5-.5.1-1.2.2-4-.9-3.4-1.3-5.5-4.8-5.7-5-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.5.7c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.4 1.1c.3.2.5.3.6.4 0 .1 0 .7-.3 1.5z"/></svg></a><footer class="ffooter">FAUVE BY LACE &amp; GRACE<br><br>&copy; 2026 FAUVE — ALL RIGHTS RESERVED</footer><script>renderCart&&renderCart()</script><!-- FAUVE language toggle: paste just before </body> -->
+<style>.ar-text{letter-spacing:0!important}</style>
+<script>
+(function () {
+  // [English, Arabic]. Trailing . , arrows and ▾ ⌕ are handled automatically.
+  const PAIRS = [
+    ['Wild Elegance','أناقة جامحة'],
+    ['Genuine Leather · Finest Materials · Handmade to Order','جلد طبيعي · أجود الخامات · صناعة يدوية حسب الطلب'],
+    ['An ode to the untamed beauty, where luxury meets instinct','تحية للجمال الجامح، حيث تلتقي الفخامة بالفطرة'],
+    ['Discover the Collection','اكتشفي الكولكشن'],
+    ['Shop','تسوقي'], ['Collections','المجموعات'], ['FAUVE Collection','كولكشن FAUVE'],
+    ['Lace & Grace Bags','شنط Lace & Grace'], ['Order','اطلبي'],
+    ['FAUVE — Leather & Fur','FAUVE — جلد وفرو'], ['Pearl & Crystal','لولي وكريستال'],
+    ['About','من نحن'], ['Journal','المدونة'], ['Search','بحث'], ['Scroll Down','انزلي لأسفل'],
+    ['Newsletter','النشرة البريدية'], ['Subscribe','اشتركي'],
+    ['Every FAUVE bag is handcrafted especially for you from genuine leather and the finest materials, with exceptional quality and precision in every detail','كل شنطة FAUVE مصنوعة يدويًا خصيصًا لكِ من الجلد الطبيعي وأجود الخامات، بجودة استثنائية ودقة في كل تفصيلة'],
+    ['The Collection','الكولكشن'], ['Signature','القطعة المميزة'], ['New','جديد'], ['Add to Cart','أضيفي للسلة'],
+    ['Leather, Fur & Gold','جلد وفرو وذهبي'], ['Snake & Brown Leather','جلد ثعباني وجلد بني'],
+    ['Denim, Fur & Leather','دينيم وفرو وجلد'], ['Textured Leather & Beaded Fringe','جلد منقوش وشراشيب خرز'],
+    ['Lilac Crystal & Black','كريستال ليلاك وأسود'], ['Black Crystal & Gold','كريستال أسود وذهبي'],
+    ['Brown Crystal & Gold','كريستال بني وذهبي'], ['Plain Leather & Beaded Fringe','جلد سادة وشراشيب خرز'],
+    ['The Fur Edit','تشكيلة الفرو'],
+    ['Leopard fur and leather, made for every day','فرو ليوبارد وجلد، لكل يوم'],
+    ['View Catalog','شاهدي الكتالوج'], ['About the Brand','عن البراند'], ['More Than a Bag','أكثر من مجرد شنطة'],
+    ['FAUVE by Lace & Grace is an everyday luxury line created for women who want a bag with presence — bold, feminine and made to be noticed','FAUVE by Lace & Grace خط فخامة يومية للمرأة التي تريد شنطة لها حضور — جريئة وأنثوية وتلفت الأنظار'],
+    ['Every piece is handcrafted to order from genuine leather and the finest materials, combining natural leather, fur, crystal and beaded detail with exceptional quality and precision in every stitch and finish','كل قطعة تُصنع يدويًا حسب الطلب من الجلد الطبيعي وأجود الخامات، تجمع بين الجلد الطبيعي والفرو والكريستال وتفاصيل الخرز بجودة استثنائية ودقة في كل غرزة ولمسة نهائية'],
+    ['From signature hobo and frame bags to fringe, fur and crystal designs, each FAUVE bag is made especially for its owner — not mass-produced, and never ordinary','من شنط الهوبو والفريم المميزة إلى تصميمات الشراشيب والفرو والكريستال، كل شنطة FAUVE تُصنع خصيصًا لصاحبتها — ليست إنتاجًا بالجملة، وليست عادية أبدًا'],
+    ['Learn More','اعرفي المزيد'], ['Genuine Leather','جلد طبيعي'],
+    ['Only the finest materials, crafted to last','أجود الخامات فقط، مصنوعة لتدوم'],
+    ['Handmade to Order','صناعة يدوية حسب الطلب'],
+    ['Handcrafted especially for you, delivered across Egypt','مصنوعة خصيصًا لكِ، وتوصيل لجميع أنحاء مصر'],
+    ['Precision & Quality','دقة وجودة'],
+    ['Exceptional quality and precision in every detail','جودة استثنائية ودقة في كل تفصيلة'],
+    ['Your Bag','شنطتك'],
+    ['Your bag is empty for now. FAUVE pieces are made to order — tell us the design you love and we will craft it for you','شنطتك فارغة حاليًا. قطع FAUVE تُصنع حسب الطلب — أخبرينا بالتصميم الذي تحبينه وسنصنعه لكِ'],
+    ['Order on WhatsApp','اطلبي عبر واتساب'], ['Your Cart','سلة التسوق'], ['Confirm Order','تأكيد الطلب'],
+    ['Deposit: 30% to confirm your handmade-to-order bag. Balance cash on delivery','العربون: 30% لتأكيد طلب شنطتك المصنوعة يدويًا. الباقي نقدًا عند الاستلام'],
+    ['Ordering & Care','الطلب والعناية'], ['2–4 days making, then shipping','2–4 أيام للتصنيع، ثم الشحن'],
+    ['Deposit','العربون'], ['30% by InstaPay or Vodafone Cash. Balance cash on delivery','30% عبر InstaPay أو Vodafone Cash. الباقي نقدًا عند الاستلام'],
+    ['Shipping','الشحن'],
+    ['Alexandria 50 · Cairo/Giza 110 · Delta/Canal 125 · Upper Egypt 150 · Far 180 EGP','الإسكندرية 50 · القاهرة/الجيزة 110 · الدلتا/القناة 125 · الصعيد 150 · المناطق البعيدة 180 EGP'],
+    ['Care','العناية'],
+    ['Genuine leather. Keep away from water and heat; store in its dust bag','جلد طبيعي. أبعديها عن الماء والحرارة، واحفظيها في كيس الحماية'],
+    ['WhatsApp us for orders and questions','راسلينا على واتساب للطلبات والاستفسارات'],
+    ['2026 FAUVE — All Rights Reserved','2026 FAUVE — جميع الحقوق محفوظة'],
+    ['Alexandria','الإسكندرية'], ['Cairo / Giza','القاهرة / الجيزة'], ['Delta / Canal','الدلتا / القناة'],
+    ['Upper Egypt','الصعيد'], ['Far / remote','المناطق البعيدة'],
+    ['Remove','حذف'], ['Total','الإجمالي'], ['Subtotal','المجموع الفرعي']
+  ];
+
+  const key = s => s.replace(/’/g, "'").replace(/\s+/g, '').toUpperCase();
+  const DICT = new Map(PAIRS.map(([e, a]) => [key(e), a]));
+  const CITY = /^(Alexandria|Cairo \/ Giza|Delta \/ Canal|Upper Egypt|Far \/ remote)(\s*—.*)$/i;
+  const INLINE = /^(BR|SPAN|B|STRONG|I|EM|SMALL|A)$/;
+  const changed = new Map();   // text node or placeholder element -> {en, ar}
+  let arabic = false, observer;
+
+  function translate(raw) {
+    const [, pre, core, punct, post] =
+      raw.match(/^([\s←→▾▼⌕×©]*)([\s\S]*?)([.,…]*)([\s←→▾▼⌕×]*)$/);
+    const city = core.trim().match(CITY);
+    const ar = city ? DICT.get(key(city[1])) + city[2] : DICT.get(key(core));
+    // \u2067...\u2069 keeps Arabic punctuation right without flipping the layout
+    return ar ? pre + '\u2067' + ar + punct.replace(',', '،') + '\u2069' + post : null;
+  }
+
+  function set(node, value) {
+    changed.set(node, { en: node.nodeValue, ar: value });
+    node.nodeValue = value;
+    node.parentElement.classList.add('ar-text');
+  }
+
+  function textNodes(el) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), out = [];
+    while (w.nextNode()) if (/[A-Za-z0-9]/.test(w.currentNode.nodeValue)) out.push(w.currentNode);
+    return out;
+  }
+
+  function walk(el) {
+    if (/^(SCRIPT|STYLE|NOSCRIPT|svg)$/.test(el.nodeName) || el.hasAttribute('data-lang-toggle')) return;
+    if (el.placeholder) {
+      const ar = translate(el.placeholder);
+      if (ar) { changed.set(el, { en: el.placeholder, ar }); el.placeholder = ar; }
+    }
+    // Whole-sentence match, even if split by <br> or <span>
+    if (el !== document.body && [...el.querySelectorAll('*')].every(c => INLINE.test(c.tagName))) {
+      const ar = translate(el.textContent), nodes = textNodes(el);
+      if (ar && nodes.length) {
+        if (el.tagName === 'OPTION' && !el.hasAttribute('value')) el.value = el.value;
+        nodes.forEach((n, i) => set(n, i ? '' : ar));
+        return;
+      }
+    }
+    el.childNodes.forEach(n => {
+      if (n.nodeType === 1) walk(n);
+      else if (n.nodeType === 3) { const ar = translate(n.nodeValue); if (ar) set(n, ar); }
+    });
+  }
+
+  function restore() {
+    changed.forEach(({ en, ar }, n) => {
+      if (n.nodeType === 3) {
+        if (n.nodeValue === ar) n.nodeValue = en;
+        n.parentElement && n.parentElement.classList.remove('ar-text');
+      } else if (n.placeholder === ar) n.placeholder = en;
+    });
+    changed.clear();
+  }
+
+  const toggleOf = el => {
+    const t = el.closest('[data-lang-toggle],button,a,span,div');
+    return t && /^(عربي|EN)$/.test(t.textContent.trim()) ? t : null;
+  };
+
+  function findToggles() {
+    document.querySelectorAll('button,a,span,div').forEach(el => {
+      if (/^(عربي|EN)$/.test(el.textContent.trim()) && !el.children.length)
+        el.setAttribute('data-lang-toggle', '');
+    });
+    return document.querySelectorAll('[data-lang-toggle]');
+  }
+
+  const watch = () => observer.observe(document.body,
+    { childList: true, subtree: true, characterData: true });
+
+  function setLang(on) {
+    observer.disconnect();
+    arabic = on;
+    const toggles = findToggles();
+    on ? walk(document.body) : restore();
+    toggles.forEach(t => t.textContent = on ? 'EN' : 'عربي');
+    document.documentElement.lang = on ? 'ar' : 'en';
+    document.documentElement.dir = 'ltr';
+    if (on) watch();
+  }
+
+  // Re-translate anything the site adds later (cart, search, currency changes)
+  observer = new MutationObserver(() => {
+    if (!arabic) return;
+    observer.disconnect(); walk(document.body); watch();
+  });
+
+  // Capture on window: runs before, and blocks, any old click handler
+  window.addEventListener('click', e => {
+    if (!toggleOf(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    setLang(!arabic);
+  }, true);
+
+  findToggles();
+
+  // Run fauveAudit() in the console while in Arabic mode
+  window.fauveAudit = () => {
+    const keep = /FAUVE|LACE & GRACE|ORLA|SERA|FARA|RIVA|LUMA|NOVA|MOKA|RUBA|EGP|USD|EUR|SAR|AED|KWD|InstaPay|Vodafone Cash|\bby\b|\bEN\b/gi;
+    const left = textNodes(document.body)
+      .filter(n => !n.parentElement.closest('script,style,noscript'))
+      .map(n => n.nodeValue.trim())
+      .filter(s => /[A-Za-z]/.test(s.replace(keep, '')));
+    console.table(left);
+    return left.length;
+  };
+})();
+</script>
+</body>
 </html>
