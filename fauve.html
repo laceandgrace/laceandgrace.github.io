@@ -4817,3 +4817,47 @@ else initFauveCart();
 </script>
 </body>
 </html>
+<!-- FAUVE: keep header links clear of the "← Lace & Grace" pill. Paste just before </body>. -->
+<script>
+(function () {
+  const GAP = 8; // px between pill and SHOP
+  const find = re => [...document.querySelectorAll('a,button,span')].find(el => re.test(el.textContent.trim()));
+  let touched = [];
+
+  function fix() {
+    touched.forEach(el => ['translate','font-size','letter-spacing'].forEach(p => el.style.removeProperty(p)));
+    const pill = find(/^←\s*LACE & GRACE$/i);
+    const links = [/^(shop|تسوقي)\s*▾?$/i, /^(collections|المجموعات)\s*▾?$/i, /^(about|من نحن)$/i].map(find).filter(Boolean);
+    if (!pill || !links.length) return console.warn('FAUVE header: pill or links not found');
+    // Each link's wrapper, so a dropdown moves with its title
+    const items = links.map(a => {
+      while (a.parentElement !== document.body && !links.some(o => o !== a && a.parentElement.contains(o))) a = a.parentElement;
+      return a;
+    });
+    touched = [...items, ...links];
+    const box = el => el.getBoundingClientRect();
+    const p = box(pill), first = box(links[0]);
+    if (first.left >= p.right + GAP || first.top >= p.bottom || first.bottom <= p.top) return; // no overlap
+    // Left edge of whatever follows ABOUT on the same line (usually the FAUVE logo)
+    const logo = find(/^FAUVE$/);
+    const limit = logo && box(logo).left > first.left ? box(logo).left - 4 : innerWidth - 4;
+    const need = () => p.right + GAP - box(links[0]).left;
+    const room = () => limit - Math.max(...links.map(a => box(a).right));
+    // Only if space is short: tighten the text, never below 9px
+    let size = parseFloat(getComputedStyle(links[0]).fontSize);
+    while (need() > room() && size > 9) {
+      size -= 0.5;
+      links.forEach(a => { a.style.fontSize = size + 'px'; a.style.letterSpacing = '0'; });
+    }
+    const dx = need();
+    if (dx > room()) console.warn('FAUVE header: short by ' + Math.ceil(dx - room()) + 'px');
+    items.forEach(el => el.style.translate = dx + 'px 0'); // visual shift: no wrap, no height change
+  }
+
+  addEventListener('load', fix);
+  addEventListener('resize', fix);
+  addEventListener('pointerup', () => setTimeout(fix, 100)); // after language toggle
+  document.fonts && document.fonts.ready.then(fix);
+  fix();
+})();
+</script>
