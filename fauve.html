@@ -209,6 +209,17 @@ a[aria-label="WhatsApp"][style*="position:fixed"]{width:50px!important;height:50
 #cartDrawer button,.drawer button{min-height:44px}
 }
 @media(max-width:339px){.collection .card{width:min(88vw,320px)!important;max-width:320px}}
+</style><style>@media(max-width:760px){
+html,body{overflow-x:hidden!important}
+.collection .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.collection .card{width:auto!important;max-width:none!important;min-width:0}
+.collection .add{display:flex!important;align-items:center;justify-content:center;white-space:nowrap}
+.drawer{right:-105vw!important;width:min(100vw,430px)!important}
+.drawer.open{right:0!important}
+#fv{width:min(100vw,430px)!important}
+body>div[style*="top:14px"]{z-index:90!important}
+}
+@media(max-width:380px){nav .logo img{height:30px!important}#searchBtn{font-size:9px!important}nav .links{right:10px;gap:4px}.herotext{top:clamp(138px,18svh,160px)!important}}
 </style></head>
 <body>
 <section class="hero">
@@ -2574,7 +2585,7 @@ else initFauveCart();
     ['Your bag is empty for now. FAUVE pieces are made to order — tell us the design you love and we will craft it for you','شنطتك فارغة حاليًا. قطع FAUVE تُصنع حسب الطلب — أخبرينا بالتصميم الذي تحبينه وسنصنعه لكِ'],
     ['Order on WhatsApp','اطلبي عبر واتساب'], ['Your Cart','سلة التسوق'], ['Confirm Order','تأكيد الطلب'],
     ['Deposit: 30% to confirm your handmade-to-order bag. Balance cash on delivery','العربون: 30% لتأكيد طلب شنطتك المصنوعة يدويًا. الباقي نقدًا عند الاستلام'],
-    ['Ordering & Care','الطلب والعناية'], ['4–6 days making, then shipping','2–4 أيام للتصنيع، ثم الشحن'],
+    ['Ordering & Care','الطلب والعناية'], ['4–6 days making, then shipping','4–6 أيام للتصنيع، ثم الشحن'],
     ['Deposit','العربون'], ['30% by InstaPay or Vodafone Cash. Balance cash on delivery','30% عبر InstaPay أو Vodafone Cash. الباقي نقدًا عند الاستلام'],
     ['Shipping','الشحن'],
     ['Alexandria 50 · Cairo/Giza 110 · Delta/Canal 125 · Upper Egypt 150 · Far 180 EGP','الإسكندرية 50 · القاهرة/الجيزة 110 · الدلتا/القناة 125 · الصعيد 150 · المناطق البعيدة 180 EGP'],
@@ -2584,6 +2595,21 @@ else initFauveCart();
     ['2026 FAUVE — All Rights Reserved','2026 FAUVE — جميع الحقوق محفوظة'],
     ['Alexandria','الإسكندرية'], ['Cairo / Giza','القاهرة / الجيزة'], ['Delta / Canal','الدلتا / القناة'],
     ['Upper Egypt','الصعيد'], ['Far / remote','المناطق البعيدة'],
+    ['Genuine Leather · Handmade to Order','جلد طبيعي · صناعة يدوية حسب الطلب'],
+    ['3+ Natural Materials in One Bag','أكثر من 3 خامات طبيعية في شنطة واحدة'],
+    ['Genuine leather · 3+ natural materials in one bag','جلد طبيعي · أكثر من 3 خامات طبيعية في شنطة واحدة'],
+    ['New Mood','مزاج جديد'],['Policies','السياسات'],['Exchange','الاستبدال'],['Cancellation','الإلغاء'],['Defects','العيوب'],['Inspection','المعاينة'],
+    ['Made especially for you, so exchange is for a manufacturing defect only, reported within 48 hours with photos','مصنوعة خصيصًا لكِ، لذلك الاستبدال لعيب تصنيع فقط، ويُبلَّغ عنه خلال 48 ساعة بالصور'],
+    ['Before making starts, full deposit back. After making starts, the deposit covers materials and work','قبل بدء التصنيع، يُسترد العربون كاملًا. بعد بدء التصنيع، يغطي العربون الخامات والشغل'],
+    ['Any manufacturing defect is repaired or remade free. Natural leather marks are part of genuine leather','أي عيب تصنيع يُصلَح أو يُعاد تصنيعه مجانًا. علامات الجلد الطبيعي جزء من طبيعته'],
+    ['Please check your bag on delivery and tell us the same day if anything is wrong','من فضلك افحصي شنطتك عند الاستلام وأخبرينا في نفس اليوم إذا كان هناك أي مشكلة'],
+    ['Search bags… e.g. Perle, Noir, FAUVE','ابحثي عن شنطة… مثال Perle, Noir, FAUVE'],
+    ['Full name','الاسم بالكامل'],['Phone','رقم الموبايل'],['Mobile number','رقم الموبايل'],['Email','البريد الإلكتروني'],
+    ['Address','العنوان'],['Address (street, area, city)','العنوان (الشارع، المنطقة، المدينة)'],['City / area','المدينة / المنطقة'],
+    ['Discount code','كود الخصم'],['Promo code','كود الخصم'],['Notes','ملاحظات'],['Notes (colour / details)','ملاحظات (اللون / التفاصيل)'],
+    ['Send Order','إرسال الطلب'],['Send via WhatsApp','إرسال عبر واتساب'],['Add piece','إضافة قطعة'],['Apply','تطبيق'],
+    ['Deposit method (balance cash on delivery)','طريقة العربون (الباقي نقدًا عند الاستلام)'],
+    ['Urgent / rush order (no fee added; timing is confirmed with you)','طلب عاجل / مستعجل (بدون رسوم إضافية؛ يتم تأكيد التوقيت معكِ)'],
     ['Remove','حذف'], ['Total','الإجمالي'], ['Subtotal','المجموع الفرعي']
   ];
 
@@ -2639,9 +2665,9 @@ else initFauveCart();
   function restore() {
     changed.forEach(({ en, ar }, n) => {
       if (n.nodeType === 3) {
-        if (n.nodeValue === ar) n.nodeValue = en;
+        n.nodeValue = en;
         n.parentElement && n.parentElement.classList.remove('ar-text');
-      } else if (n.placeholder === ar) n.placeholder = en;
+      } else n.placeholder = en;
     });
     changed.clear();
   }
