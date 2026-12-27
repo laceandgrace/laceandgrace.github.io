@@ -174,7 +174,308 @@ document.getElementById('newsForm').onsubmit=e=>{e.preventDefault();const em=e.t
 document.getElementById('fauveForm').onsubmit=e=>{e.preventDefault();if(!cart.length)return alert('Add a bag first');let f=new FormData(e.target);let msg='FAUVE order%0A'+cart.map(x=>x.n+' EGP '+x.p).join('%0A')+'%0ATotal EGP '+cart.reduce((a,x)=>a+x.p,0)+'%0AName: '+f.get('name')+'%0APhone: '+f.get('phone')+'%0AGovernorate: '+f.get('gov')+'%0AAddress: '+f.get('address')+'%0ANotes: '+f.get('notes');location.href='https://wa.me/201017291972?text='+msg};renderCart();</script><div style="position:fixed;top:14px;left:14px;z-index:101;display:flex;gap:8px"><button id="langBtn" onclick="setLang()" style="background:rgba(42,4,12,.85);color:#f3e5cf;border:1px solid #d8b98a;border-radius:999px;padding:9px 16px">عربي</button><select onchange="setCur(this.value)" style="background:rgba(42,4,12,.85);color:#f3e5cf;border:1px solid #d8b98a;border-radius:999px;padding:9px"><option value="EGP">EGP</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="KWD">KWD</option></select></div>
 <section style="background:linear-gradient(180deg,#2a040c,#42050b);color:#f3e5cf;padding:70px 6vw;text-align:center"><h2 style="letter-spacing:.22em">ORDERING &amp; CARE</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:34px;text-align:left"><div style="border:1px solid rgba(216,185,138,.45);border-radius:18px;padding:24px;background:rgba(216,185,138,.06)"><h3>HANDMADE TO ORDER</h3><p>2–4 days making, then shipping.</p></div><div style="border:1px solid rgba(216,185,138,.45);border-radius:18px;padding:24px;background:rgba(216,185,138,.06)"><h3>DEPOSIT</h3><p>30% by InstaPay or Vodafone Cash. Balance cash on delivery.</p></div><div style="border:1px solid rgba(216,185,138,.45);border-radius:18px;padding:24px;background:rgba(216,185,138,.06)"><h3>SHIPPING</h3><p>Alexandria 50 · Cairo/Giza 110 · Delta/Canal 125 · Upper Egypt 150 · Far 180 EGP.</p></div><div style="border:1px solid rgba(216,185,138,.45);border-radius:18px;padding:24px;background:rgba(216,185,138,.06)"><h3>CARE</h3><p>Genuine leather. Keep away from water and heat; store in its dust bag.</p></div></div><p style="margin-top:28px"><a href="https://wa.me/201017291972" style="color:#d8b98a">WhatsApp us for orders and questions</a></p></section>
 <script>let ar=false;const tr={'THE COLLECTION':'الكولكشن','ADD TO CART':'أضيفي إلى السلة','YOUR CART':'سلة التسوق','CONFIRM ORDER':'تأكيد الطلب','About':'عن البراند','Collection':'الكولكشن','WILD ELEGANCE':'أناقة برية','DISCOVER THE COLLECTION':'اكتشفي الكولكشن','GENUINE LEATHER':'جلد طبيعي','FINEST MATERIALS':'أعلى الخامات','HANDMADE TO ORDER':'صناعة يدوية حسب الطلب','MORE THAN A BAG':'أكثر من شنطة','ABOUT THE BRAND':'عن البراند','ORDERING & CARE':'الطلب والعناية'};function setLang(){ar=!ar;document.getElementById('langBtn').textContent=ar?'EN':'عربي';document.documentElement.dir='ltr';document.querySelectorAll('h1,h2,h3,p,button,a,span,div').forEach(e=>{if(e.children.length)return;let t=e.textContent.trim();for(let k in tr){if(t.includes(k))e.textContent=ar?e.textContent.replace(k,tr[k]):e.textContent.replace(tr[k],k)}})}
-const rates={EGP:1,USD:0.021,EUR:0.019,SAR:0.079,AED:0.077,KWD:0.0065};let cur='EGP';function setCur(c){cur=c;document.querySelectorAll('div').forEach(e=>{let m=e.textContent.match(/^EGP ([0-9,]+)$/);if(m){let v=parseInt(m[1].replace(/,/g,''));e.dataset.egp=v;e.textContent=c+' '+Math.round(v*rates[c]).toLocaleString()}else if(e.dataset.egp){e.textContent=c+' '+Math.round(e.dataset.egp*rates[c]).toLocaleString()}})}</script><a href="https://wa.me/201017291972" aria-label="WhatsApp" style="position:fixed;right:18px;bottom:86px;z-index:999;width:64px;height:64px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)"><svg viewBox="0 0 32 32" width="36" height="36" fill="#fff"><path d="M16 3a13 13 0 0 0-11 20L3 29l6-2A13 13 0 1 0 16 3zm6 18c-.3.8-1.5 1.5-2.1 1.5-.5.1-1.2.2-4-.9-3.4-1.3-5.5-4.8-5.7-5-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.5.7c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.4 1.1c.3.2.5.3.6.4 0 .1 0 .7-.3 1.5z"/></svg></a><footer class="ffooter">FAUVE BY LACE &amp; GRACE<br><br>&copy; 2026 FAUVE — ALL RIGHTS RESERVED</footer><script>renderCart&&renderCart()</script><!-- FAUVE language toggle: paste just before <!-- FAUVE cart + order form: paste just before </body>. Put data-fv-open on the bag icon. -->
+const rates={EGP:1,USD:0.021,EUR:0.019,SAR:0.079,AED:0.077,KWD:0.0065};let cur='EGP';function setCur(c){cur=c;document.querySelectorAll('div').forEach(e=>{let m=e.textContent.match(/^EGP ([0-9,]+)$/);if(m){let v=parseInt(m[1].replace(/,/g,''));e.dataset.egp=v;e.textContent=c+' '+Math.round(v*rates[c]).toLocaleString()}else if(e.dataset.egp){e.textContent=c+' '+Math.round(e.dataset.egp*rates[c]).toLocaleString()}})}</script><a href="https://wa.me/201017291972" aria-label="WhatsApp" style="position:fixed;right:18px;bottom:86px;z-index:999;width:64px;height:64px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)"><svg viewBox="0 0 32 32" width="36" height="36" fill="#fff"><path d="M16 3a13 13 0 0 0-11 20L3 29l6-2A13 13 0 1 0 16 3zm6 18c-.3.8-1.5 1.5-2.1 1.5-.5.1-1.2.2-4-.9-3.4-1.3-5.5-4.8-5.7-5-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.5.7c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.4 1.1c.3.2.5.3.6.4 0 .1 0 .7-.3 1.5z"/></svg></a><footer class="ffooter">FAUVE BY LACE &amp; GRACE<br><br>&copy; 2026 FAUVE — ALL RIGHTS RESERVED</footer><script>renderCart&&renderCart()</script><!-- FAUVE language toggle: paste just before <!-- FAUVE cart + order form: paste just before <!-- FAUVE cart + order form: paste just before </body>. Put data-fv-open on the bag icon. -->
+<style>
+#fv{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100%);height:100%;max-height:100%;border:0;padding:20px;box-sizing:border-box;overflow:auto;background:#fffaf4;color:#1c1612;font:15px/1.45 system-ui,sans-serif;text-align:left}
+#fv::backdrop{background:#0008}
+#fv input,#fv select,#fv textarea{width:100%;box-sizing:border-box;margin:4px 0;padding:10px;border:1px solid #cbbcae;background:#fff;color:#1c1612;font:inherit}
+#fv button,#fv .wa{cursor:pointer;padding:8px 12px;border:1px solid #1c1612;background:none;color:inherit;font:inherit}
+#fv .go{display:block;width:100%;background:#1c1612;color:#fff;margin:12px 0;text-align:center;box-sizing:border-box;text-decoration:none}
+#fv .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+#fv input[type=checkbox]{width:auto}
+.fv-badge{display:inline-block;min-width:18px;border-radius:9px;background:#b3261e;color:#fff;font:12px/18px system-ui;text-align:center}
+.fv-badge[hidden]{display:none}
+</style>
+<dialog id="fv">
+ <div class="row"><h2>YOUR BAG</h2><button type="button" data-x>✕</button></div>
+ <div id="fv-done" hidden></div>
+ <form id="fv-form">
+  <div id="fv-items"></div>
+  <button type="button" data-add>+ Add piece</button>
+  <p><label><input type="checkbox" name="urgent"> Urgent / rush order (no fee added; timing is confirmed with you)</label></p>
+  <select name="zone" required></select>
+  <div class="row"><input name="promo" placeholder="Discount code"><button type="button" data-promo>Apply</button></div>
+  <div id="fv-msg" role="status"></div>
+  <div id="fv-sum"></div>
+  <input name="name" placeholder="Full name" required autocomplete="name">
+  <input name="phone" type="tel" placeholder="Phone" required pattern="[0-9+ ]{10,15}" autocomplete="tel">
+  <input name="email" type="email" placeholder="Email" required autocomplete="email">
+  <input name="address" placeholder="Address (street, area, city)" required autocomplete="street-address">
+  <select name="pay" required>
+   <option value="">Deposit method (balance cash on delivery)</option>
+   <option value="InstaPay">InstaPay</option><option value="Vodafone Cash">Vodafone Cash</option>
+  </select>
+  <textarea name="notes" placeholder="Notes"></textarea>
+  <button class="go">SEND ORDER</button>
+  <button type="button" class="go" data-wa>Send via WhatsApp</button>
+ </form>
+</dialog>
+<script>
+function initFauveCart() {
+  const CFG = {
+    email: 'MERCHANT_EMAIL', whatsapp: 'WHATSAPP_NUMBER', // digits only, with country code
+    InstaPay: 'YOUR_INSTAPAY', 'Vodafone Cash': 'YOUR_VODAFONE_CASH'
+  };
+  const PRICES = { ORLA:3400, SERA:2900, FARA:2300, RIVA:1600, LUMA:1900, NOVA:1900, MOKA:1900, RUBA:1400 };
+  const COLOURS = { ORLA:['As shown'], SERA:['Snake','Brown'], FARA:['Denim','Cow','Leopard'], RIVA:['Burgundy','Black','Brown'],
+    LUMA:['As shown'], NOVA:['As shown'], MOKA:['As shown'], RUBA:['Brown','Black','Burgundy'] };
+  // Governorates by shipping price (EGP)
+  const SHIP = {};
+  Object.entries({ 50:'Alexandria', 110:'Cairo,Giza',
+    125:'Dakahlia,Sharqia,Qalyubia,Gharbia,Monufia,Beheira,Kafr El Sheikh,Damietta,Port Said,Ismailia,Suez',
+    150:'Faiyum,Beni Suef,Minya,Asyut,Sohag,Qena,Luxor,Aswan',
+    180:'Red Sea,Matrouh,New Valley,North Sinai,South Sinai' })
+    .forEach(([price, list]) => list.split(',').forEach(g => SHIP[g] = Number(price)));
+  let blank = 0; // empty piece rows
+  const KEY = 'fv_cart_v1', PENDING = 'fv_pending', DONE = 'fv_imported';
+  const $ = s => document.querySelector(s);
+  const box = $('#fv'), form = $('#fv-form');
+  const egp = n => 'EGP ' + n.toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const nameIn = s => Object.keys(PRICES).find(n => new RegExp('\\b' + n + '\\b', 'i').test(s));
+  let cart = [], discount = false;
+
+  function clean(list) {
+    const out = [];
+    (Array.isArray(list) ? list : []).forEach(i => {
+      const name = i && nameIn(String(i.name)), qty = Math.floor(Number(i && i.qty));
+      if (!name || !(qty > 0)) return;
+      const v = String(i.variant || '').toLowerCase(), list = COLOURS[name];
+      const variant = list.find(c => c.toLowerCase() === v) || (list.length === 1 ? list[0] : '');
+      const same = out.find(o => o.name === name && o.variant === variant);
+      same ? same.qty += qty : out.push({ name, variant, qty });
+    });
+    return out;
+  }
+
+  // One-time import of old carts. Old keys are read only, never changed.
+  function migrate() {
+    const best = new Map();
+    [localStorage, sessionStorage].forEach(store => Object.keys(store).forEach(k => {
+      if (k === KEY || k.startsWith('fv_') || /order|wish|recent|view|fav/i.test(k)) return;
+      const raw = store.getItem(k);
+      if (!/cart|bag|fauve/i.test(k) && !/"(qty|quantity)"/.test(raw)) return;
+      let value; try { value = JSON.parse(raw); } catch { return; }
+      const found = [];
+      (function dig(v) {
+        if (typeof v === 'string') { const n = nameIn(v); if (n) found.push({ name: n, qty: 1 }); return; }
+        if (!v || typeof v !== 'object') return;
+        const label = v.name || v.n || v.title || v.product || v.id;
+        if (label && nameIn(String(label)))
+          return found.push({ name: String(label), variant: v.variant || v.color || v.colour, qty: v.qty || v.q || v.quantity || v.count || 1 });
+        Object.entries(v).forEach(([key, val]) =>
+          typeof val === 'number' && nameIn(key) ? found.push({ name: key, qty: val }) : dig(val));
+      })(value);
+      clean(found).forEach(i => {
+        const id = i.name + i.variant;
+        if (!best.has(id) || best.get(id).qty < i.qty) best.set(id, i);
+      });
+    }));
+    return [...best.values()];
+  }
+
+  // Reads only. Writes solely when old items are found, so it can never save an empty cart.
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY), data = read(KEY);
+      if (raw && !Array.isArray(data)) localStorage.setItem('fv_cart_corrupt', raw);
+      cart = clean(data);
+      if (!cart.length && !localStorage.getItem(DONE)) {
+        cart = migrate();
+        if (cart.length) persist();
+      }
+    } catch (err) { console.warn('FAUVE cart: storage unavailable', err); }
+  }
+  function persist() { write(KEY, cart); write(DONE, 1); }
+
+  function totals() {
+    const sub = cart.reduce((s, i) => s + PRICES[i.name] * i.qty, 0);
+    const off = discount ? Math.round(sub * 0.1) : 0;
+    const ship = cart.length ? SHIP[form.zone.value] || 0 : 0;
+    const total = sub - off + ship, dep = Math.round(total * 0.3);
+    return { sub, off, ship, total, dep, bal: total - dep };
+  }
+
+  const summary = t => [
+    ['Subtotal', egp(t.sub)], ...(t.off ? [['Discount (10%)', '−' + egp(t.off)]] : []),
+    ['Shipping', form.zone.value ? egp(t.ship) : 'Choose zone'], ['Total', egp(t.total)],
+    ['Deposit due now (30%)', egp(t.dep)], ['Balance on delivery', egp(t.bal)], ['Urgent', form.urgent.checked ? 'YES (no fee added)' : 'No']
+  ];
+
+  function renderCart() {
+    updateBadge();
+    renderItems();
+  }
+
+  function updateBadge() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.querySelectorAll('[data-fv-open]').forEach(el => {
+      let b = el.querySelector('.fv-badge');
+      if (!b) { b = document.createElement('span'); b.className = 'fv-badge'; el.append(b); }
+      b.textContent = count; b.hidden = !count;
+    });
+  }
+
+  const lines = () => cart.map(i => `${i.name} (${i.variant || 'colour not chosen'}) × ${i.qty} = ${egp(PRICES[i.name] * i.qty)}`);
+  const options = (list, sel, first) => (first ? `<option value="">${first}</option>` : '') +
+    list.map(v => `<option value="${v}"${v === sel ? ' selected' : ''}>${v}</option>`).join('');
+  form.zone.innerHTML = options(Object.keys(SHIP), '', 'Governorate');
+
+  function renderItems() {
+    const rows = [...cart, ...Array(cart.length ? blank : Math.max(blank, 1)).fill({ name:'', variant:'', qty:1 })];
+    $('#fv-items').innerHTML = (cart.length ? '' : '<p>Your bag is empty for now.</p>') + rows.map((i, n) => `
+      <div class="row" data-i="${n}">
+      <select data-f="name" aria-label="Model">${options(Object.keys(PRICES), i.name, 'Model')}</select>
+      <select data-f="variant" aria-label="Colour" ${i.name ? 'required' : 'disabled'}>${options(COLOURS[i.name] || [], i.variant, 'Colour')}</select>
+      <input data-f="qty" type="number" min="1" max="20" value="${i.qty}" aria-label="Quantity">
+      <button type="button" data-remove aria-label="Remove">✕</button></div>`).join('');
+    $('#fv-sum').innerHTML = lines().map(l => `<div>${esc(l)}</div>`).join('') +
+      summary(totals()).map(([a, b]) => `<div class="row"><span>${a}</span><b>${b}</b></div>`).join('');
+  }
+
+  // Edit or remove one row against the latest saved cart
+  function change(row, field, value) {
+    const n = Number(row.dataset.i), shown = cart[n];
+    load();
+    let item = shown && cart.find(i => i.name === shown.name && i.variant === shown.variant);
+    if (!shown) {
+      if (field === 'name' && value) { cart.push({ name: value, variant: '', qty: Number(row.querySelector('[data-f=qty]').value) || 1 }); blank = Math.max(0, blank - 1); }
+      else if (!field) blank = Math.max(0, blank - 1);
+    } else if (item) {
+      if (!field || (field === 'name' && !value)) cart.splice(cart.indexOf(item), 1);
+      else if (field === 'qty') item.qty = Math.min(20, Math.max(1, Math.floor(value) || item.qty));
+      else { item[field] = value; if (field === 'name') item.variant = ''; }
+    }
+    cart = clean(cart); save();
+  }
+
+  const save = () => { persist(); renderCart(); };
+  const refresh = () => { load(); renderCart(); };
+  const open = () => { refresh(); if (!box.open) box.showModal(); }; // re-read, render, THEN show
+
+  function promo() {
+    const code = form.promo.value.trim();
+    discount = code === '2707';
+    $('#fv-msg').textContent = !code ? '' : discount ? 'Code applied: 10% off.' : 'This code is not valid.';
+    renderCart();
+  }
+
+  window.addEventListener('click', e => {
+    const t = e.target, btn = t.closest('button,a,[onclick],[class*="add"]');
+    if (t.closest('[data-fv-open]')) { e.preventDefault(); e.stopImmediatePropagation(); return open(); }
+    if (!btn || !/ADD TO CART|أضيفي للسلة/i.test(btn.textContent)) return;
+    // Walk up to the card: the element whose own heading is exactly a product name
+    let card = btn.parentElement, name;
+    while (card && card !== document.body) {
+      name = [...card.querySelectorAll('h1,h2,h3,h4,h5,p,span,div,b,strong')]
+        .map(el => el.textContent.trim().toUpperCase()).find(x => x in PRICES);
+      if (name) break;
+      card = card.parentElement;
+    }
+    if (!name) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const pick = card.querySelector('[data-color].active,[data-color].selected,[data-color][aria-pressed="true"],input[type=radio]:checked,select');
+    load();
+    cart = clean([...cart, { name, variant: pick ? pick.dataset.color || pick.value : '', qty: 1 }]);
+    save(); open();
+  }, true);
+
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-x')) box.close();
+    if (b.hasAttribute('data-promo')) promo();
+    if (b.hasAttribute('data-add')) { blank = cart.length ? blank + 1 : Math.max(blank, 1) + 1; renderCart(); }
+    if (b.hasAttribute('data-remove')) change(b.closest('[data-i]'));
+    if (b.hasAttribute('data-wa')) whatsapp();
+  });
+  form.addEventListener('change', e => {
+    if (e.target.dataset.f) change(e.target.closest('[data-i]'), e.target.dataset.f, e.target.value);
+    else if (e.target.name === 'zone' || e.target.name === 'urgent') renderCart();
+  });
+  form.promo.addEventListener('input', () => { discount = false; $('#fv-msg').textContent = ''; renderCart(); });
+  form.promo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); promo(); } });
+
+  // Validates the form and builds the one order text used by email and WhatsApp
+  function buildOrder() {
+    load(); renderCart();
+    const say = m => { $('#fv-msg').textContent = m; $('#fv-msg').scrollIntoView({ block: 'nearest' }); };
+    if (!cart.length) return say('Add at least one piece.');
+    if (!form.reportValidity()) return;
+    if (Object.values(CFG).some(v => /YOUR_|MERCHANT_|WHATSAPP_/.test(v))) return say('Setup incomplete: fill in the placeholders.');
+    promo();
+    const f = Object.fromEntries(new FormData(form));
+    const body = [
+      ...lines(), ...summary(totals()).map(r => r.join(': ')),
+      `Deposit by ${f.pay} to ${CFG[f.pay]}; balance cash on delivery.`,
+      `Name: ${f.name}`, `Phone: ${f.phone}`, `Email: ${f.email}`,
+      `Address: ${f.address}, ${f.zone}`, `Notes: ${f.notes || '-'}`
+    ].join('\n');
+    const old = read(PENDING); // same order, same code
+    const code = old && old.body === body ? old.code
+      : 'FV-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 5).toUpperCase();
+    const order = { code, body, text: 'FAUVE order ' + code + '\n' + body };
+    write(PENDING, order);
+    return { ...order, f };
+  }
+
+  const waLink = text => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`;
+  function whatsapp() {
+    const o = buildOrder();
+    if (o) window.open(waLink(o.text), '_blank', 'noopener'); // cart is kept
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const o = buildOrder();
+    if (!o) return;
+    const { code, text, f } = o;
+    // Standard (non-AJAX) post: required for the customer autoresponse
+    const next = new URL(location.href); next.searchParams.set('fv_ok', code);
+    const post = document.createElement('form');
+    post.method = 'POST';
+    post.action = 'https://formsubmit.co/' + CFG.email;
+    const fields = {
+      name: f.name, email: f.email, phone: f.phone, 'Order code': code, order: text,
+      _subject: (form.urgent.checked ? 'URGENT: ' : '') + 'New FAUVE order ' + code, _template: 'box', _next: next.href,
+      _autoresponse: 'Thank you! We received your order.\n\n' + text
+    };
+    for (const [k, v] of Object.entries(fields)) {
+      const i = document.createElement('textarea'); i.name = k; i.value = v; i.hidden = true; post.append(i);
+    }
+    document.body.append(post); post.submit(); post.remove();
+  });
+
+  window.addEventListener('storage', refresh);
+  window.addEventListener('pageshow', refresh); // back/forward cache restore
+
+  // No bag icon marked? Show a floating one so the cart is always reachable.
+  if (!document.querySelector('[data-fv-open]')) {
+    const fab = document.createElement('button');
+    fab.type = 'button'; fab.textContent = '👜 '; fab.setAttribute('data-fv-open', '');
+    fab.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99999;padding:12px';
+    document.body.append(fab);
+  }
+  refresh(); // load FIRST, then render drawer + badge, before it is ever opened
+
+  // Back from FormSubmit: only now is the cart cleared
+  const url = new URL(location.href), ok = url.searchParams.get('fv_ok'), order = read(PENDING);
+  if (ok && order && order.code === ok) {
+    cart = []; save(); localStorage.removeItem(PENDING); form.reset();
+    const done = $('#fv-done');
+    done.hidden = false;
+    done.innerHTML = `<h3>Order sent</h3><p>Your order code: <b>${esc(ok)}</b></p>
+      <a class="wa go" target="_blank" rel="noopener" href="${waLink(order.text)}">Send order on WhatsApp</a>`;
+    url.searchParams.delete('fv_ok'); history.replaceState(null, '', url);
+    box.showModal();
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFauveCart);
+else initFauveCart();
+</script>
+</body>. Put data-fv-open on the bag icon. -->
 <style>
 #fv{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100%);height:100%;max-height:100%;border:0;padding:20px;box-sizing:border-box;overflow:auto;background:#fffaf4;color:#1c1612;font:15px/1.45 system-ui,sans-serif;text-align:left}
 #fv::backdrop{background:#0008}
@@ -431,6 +732,307 @@ function initFauveCart() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFauveCart);
 else initFauveCart();
 </script>
+<!-- FAUVE cart + order form: paste just before </body>. Put data-fv-open on the bag icon. -->
+<style>
+#fv{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100%);height:100%;max-height:100%;border:0;padding:20px;box-sizing:border-box;overflow:auto;background:#fffaf4;color:#1c1612;font:15px/1.45 system-ui,sans-serif;text-align:left}
+#fv::backdrop{background:#0008}
+#fv input,#fv select,#fv textarea{width:100%;box-sizing:border-box;margin:4px 0;padding:10px;border:1px solid #cbbcae;background:#fff;color:#1c1612;font:inherit}
+#fv button,#fv .wa{cursor:pointer;padding:8px 12px;border:1px solid #1c1612;background:none;color:inherit;font:inherit}
+#fv .go{display:block;width:100%;background:#1c1612;color:#fff;margin:12px 0;text-align:center;box-sizing:border-box;text-decoration:none}
+#fv .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+#fv input[type=checkbox]{width:auto}
+.fv-badge{display:inline-block;min-width:18px;border-radius:9px;background:#b3261e;color:#fff;font:12px/18px system-ui;text-align:center}
+.fv-badge[hidden]{display:none}
+</style>
+<dialog id="fv">
+ <div class="row"><h2>YOUR BAG</h2><button type="button" data-x>✕</button></div>
+ <div id="fv-done" hidden></div>
+ <form id="fv-form">
+  <div id="fv-items"></div>
+  <button type="button" data-add>+ Add piece</button>
+  <p><label><input type="checkbox" name="urgent"> Urgent / rush order (no fee added; timing is confirmed with you)</label></p>
+  <select name="zone" required></select>
+  <div class="row"><input name="promo" placeholder="Discount code"><button type="button" data-promo>Apply</button></div>
+  <div id="fv-msg" role="status"></div>
+  <div id="fv-sum"></div>
+  <input name="name" placeholder="Full name" required autocomplete="name">
+  <input name="phone" type="tel" placeholder="Phone" required pattern="[0-9+ ]{10,15}" autocomplete="tel">
+  <input name="email" type="email" placeholder="Email" required autocomplete="email">
+  <input name="address" placeholder="Address (street, area, city)" required autocomplete="street-address">
+  <select name="pay" required>
+   <option value="">Deposit method (balance cash on delivery)</option>
+   <option value="InstaPay">InstaPay</option><option value="Vodafone Cash">Vodafone Cash</option>
+  </select>
+  <textarea name="notes" placeholder="Notes"></textarea>
+  <button class="go">SEND ORDER</button>
+  <button type="button" class="go" data-wa>Send via WhatsApp</button>
+ </form>
+</dialog>
+<script>
+function initFauveCart() {
+  const CFG = {
+    email: 'MERCHANT_EMAIL', whatsapp: 'WHATSAPP_NUMBER', // digits only, with country code
+    InstaPay: 'YOUR_INSTAPAY', 'Vodafone Cash': 'YOUR_VODAFONE_CASH'
+  };
+  const PRICES = { ORLA:3400, SERA:2900, FARA:2300, RIVA:1600, LUMA:1900, NOVA:1900, MOKA:1900, RUBA:1400 };
+  const COLOURS = { ORLA:['As shown'], SERA:['Snake','Brown'], FARA:['Denim','Cow','Leopard'], RIVA:['Burgundy','Black','Brown'],
+    LUMA:['As shown'], NOVA:['As shown'], MOKA:['As shown'], RUBA:['Brown','Black','Burgundy'] };
+  // Governorates by shipping price (EGP)
+  const SHIP = {};
+  Object.entries({ 50:'Alexandria', 110:'Cairo,Giza',
+    125:'Dakahlia,Sharqia,Qalyubia,Gharbia,Monufia,Beheira,Kafr El Sheikh,Damietta,Port Said,Ismailia,Suez',
+    150:'Faiyum,Beni Suef,Minya,Asyut,Sohag,Qena,Luxor,Aswan',
+    180:'Red Sea,Matrouh,New Valley,North Sinai,South Sinai' })
+    .forEach(([price, list]) => list.split(',').forEach(g => SHIP[g] = Number(price)));
+  let blank = 0; // empty piece rows
+  const KEY = 'fv_cart_v1', PENDING = 'fv_pending', DONE = 'fv_imported';
+  const $ = s => document.querySelector(s);
+  const box = $('#fv'), form = $('#fv-form');
+  const egp = n => 'EGP ' + n.toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const nameIn = s => Object.keys(PRICES).find(n => new RegExp('\\b' + n + '\\b', 'i').test(s));
+  let cart = [], discount = false;
+
+  function clean(list) {
+    const out = [];
+    (Array.isArray(list) ? list : []).forEach(i => {
+      const name = i && nameIn(String(i.name)), qty = Math.floor(Number(i && i.qty));
+      if (!name || !(qty > 0)) return;
+      const v = String(i.variant || '').toLowerCase(), list = COLOURS[name];
+      const variant = list.find(c => c.toLowerCase() === v) || (list.length === 1 ? list[0] : '');
+      const same = out.find(o => o.name === name && o.variant === variant);
+      same ? same.qty += qty : out.push({ name, variant, qty });
+    });
+    return out;
+  }
+
+  // One-time import of old carts. Old keys are read only, never changed.
+  function migrate() {
+    const best = new Map();
+    [localStorage, sessionStorage].forEach(store => Object.keys(store).forEach(k => {
+      if (k === KEY || k.startsWith('fv_') || /order|wish|recent|view|fav/i.test(k)) return;
+      const raw = store.getItem(k);
+      if (!/cart|bag|fauve/i.test(k) && !/"(qty|quantity)"/.test(raw)) return;
+      let value; try { value = JSON.parse(raw); } catch { return; }
+      const found = [];
+      (function dig(v) {
+        if (typeof v === 'string') { const n = nameIn(v); if (n) found.push({ name: n, qty: 1 }); return; }
+        if (!v || typeof v !== 'object') return;
+        const label = v.name || v.n || v.title || v.product || v.id;
+        if (label && nameIn(String(label)))
+          return found.push({ name: String(label), variant: v.variant || v.color || v.colour, qty: v.qty || v.q || v.quantity || v.count || 1 });
+        Object.entries(v).forEach(([key, val]) =>
+          typeof val === 'number' && nameIn(key) ? found.push({ name: key, qty: val }) : dig(val));
+      })(value);
+      clean(found).forEach(i => {
+        const id = i.name + i.variant;
+        if (!best.has(id) || best.get(id).qty < i.qty) best.set(id, i);
+      });
+    }));
+    return [...best.values()];
+  }
+
+  // Reads only. Writes solely when old items are found, so it can never save an empty cart.
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY), data = read(KEY);
+      if (raw && !Array.isArray(data)) localStorage.setItem('fv_cart_corrupt', raw);
+      cart = clean(data);
+      if (!cart.length && !localStorage.getItem(DONE)) {
+        cart = migrate();
+        if (cart.length) persist();
+      }
+    } catch (err) { console.warn('FAUVE cart: storage unavailable', err); }
+  }
+  function persist() { write(KEY, cart); write(DONE, 1); }
+
+  function totals() {
+    const sub = cart.reduce((s, i) => s + PRICES[i.name] * i.qty, 0);
+    const off = discount ? Math.round(sub * 0.1) : 0;
+    const ship = cart.length ? SHIP[form.zone.value] || 0 : 0;
+    const total = sub - off + ship, dep = Math.round(total * 0.3);
+    return { sub, off, ship, total, dep, bal: total - dep };
+  }
+
+  const summary = t => [
+    ['Subtotal', egp(t.sub)], ...(t.off ? [['Discount (10%)', '−' + egp(t.off)]] : []),
+    ['Shipping', form.zone.value ? egp(t.ship) : 'Choose zone'], ['Total', egp(t.total)],
+    ['Deposit due now (30%)', egp(t.dep)], ['Balance on delivery', egp(t.bal)], ['Urgent', form.urgent.checked ? 'YES (no fee added)' : 'No']
+  ];
+
+  function renderCart() {
+    updateBadge();
+    renderItems();
+  }
+
+  function updateBadge() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.querySelectorAll('[data-fv-open]').forEach(el => {
+      let b = el.querySelector('.fv-badge');
+      if (!b) { b = document.createElement('span'); b.className = 'fv-badge'; el.append(b); }
+      b.textContent = count; b.hidden = !count;
+    });
+  }
+
+  const lines = () => cart.map(i => `${i.name} (${i.variant || 'colour not chosen'}) × ${i.qty} = ${egp(PRICES[i.name] * i.qty)}`);
+  const options = (list, sel, first) => (first ? `<option value="">${first}</option>` : '') +
+    list.map(v => `<option value="${v}"${v === sel ? ' selected' : ''}>${v}</option>`).join('');
+  form.zone.innerHTML = options(Object.keys(SHIP), '', 'Governorate');
+
+  function renderItems() {
+    const rows = [...cart, ...Array(cart.length ? blank : Math.max(blank, 1)).fill({ name:'', variant:'', qty:1 })];
+    $('#fv-items').innerHTML = (cart.length ? '' : '<p>Your bag is empty for now.</p>') + rows.map((i, n) => `
+      <div class="row" data-i="${n}">
+      <select data-f="name" aria-label="Model">${options(Object.keys(PRICES), i.name, 'Model')}</select>
+      <select data-f="variant" aria-label="Colour" ${i.name ? 'required' : 'disabled'}>${options(COLOURS[i.name] || [], i.variant, 'Colour')}</select>
+      <input data-f="qty" type="number" min="1" max="20" value="${i.qty}" aria-label="Quantity">
+      <button type="button" data-remove aria-label="Remove">✕</button></div>`).join('');
+    $('#fv-sum').innerHTML = lines().map(l => `<div>${esc(l)}</div>`).join('') +
+      summary(totals()).map(([a, b]) => `<div class="row"><span>${a}</span><b>${b}</b></div>`).join('');
+  }
+
+  // Edit or remove one row against the latest saved cart
+  function change(row, field, value) {
+    const n = Number(row.dataset.i), shown = cart[n];
+    load();
+    let item = shown && cart.find(i => i.name === shown.name && i.variant === shown.variant);
+    if (!shown) {
+      if (field === 'name' && value) { cart.push({ name: value, variant: '', qty: Number(row.querySelector('[data-f=qty]').value) || 1 }); blank = Math.max(0, blank - 1); }
+      else if (!field) blank = Math.max(0, blank - 1);
+    } else if (item) {
+      if (!field || (field === 'name' && !value)) cart.splice(cart.indexOf(item), 1);
+      else if (field === 'qty') item.qty = Math.min(20, Math.max(1, Math.floor(value) || item.qty));
+      else { item[field] = value; if (field === 'name') item.variant = ''; }
+    }
+    cart = clean(cart); save();
+  }
+
+  const save = () => { persist(); renderCart(); };
+  const refresh = () => { load(); renderCart(); };
+  const open = () => { refresh(); if (!box.open) box.showModal(); }; // re-read, render, THEN show
+
+  function promo() {
+    const code = form.promo.value.trim();
+    discount = code === '2707';
+    $('#fv-msg').textContent = !code ? '' : discount ? 'Code applied: 10% off.' : 'This code is not valid.';
+    renderCart();
+  }
+
+  window.addEventListener('click', e => {
+    const t = e.target, btn = t.closest('button,a,[onclick],[class*="add"]');
+    if (t.closest('[data-fv-open]')) { e.preventDefault(); e.stopImmediatePropagation(); return open(); }
+    if (!btn || !/ADD TO CART|أضيفي للسلة/i.test(btn.textContent)) return;
+    // Walk up to the card: the element whose own heading is exactly a product name
+    let card = btn.parentElement, name;
+    while (card && card !== document.body) {
+      name = [...card.querySelectorAll('h1,h2,h3,h4,h5,p,span,div,b,strong')]
+        .map(el => el.textContent.trim().toUpperCase()).find(x => x in PRICES);
+      if (name) break;
+      card = card.parentElement;
+    }
+    if (!name) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const pick = card.querySelector('[data-color].active,[data-color].selected,[data-color][aria-pressed="true"],input[type=radio]:checked,select');
+    load();
+    cart = clean([...cart, { name, variant: pick ? pick.dataset.color || pick.value : '', qty: 1 }]);
+    save(); open();
+  }, true);
+
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-x')) box.close();
+    if (b.hasAttribute('data-promo')) promo();
+    if (b.hasAttribute('data-add')) { blank = cart.length ? blank + 1 : Math.max(blank, 1) + 1; renderCart(); }
+    if (b.hasAttribute('data-remove')) change(b.closest('[data-i]'));
+    if (b.hasAttribute('data-wa')) whatsapp();
+  });
+  form.addEventListener('change', e => {
+    if (e.target.dataset.f) change(e.target.closest('[data-i]'), e.target.dataset.f, e.target.value);
+    else if (e.target.name === 'zone' || e.target.name === 'urgent') renderCart();
+  });
+  form.promo.addEventListener('input', () => { discount = false; $('#fv-msg').textContent = ''; renderCart(); });
+  form.promo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); promo(); } });
+
+  // Validates the form and builds the one order text used by email and WhatsApp
+  function buildOrder() {
+    load(); renderCart();
+    const say = m => { $('#fv-msg').textContent = m; $('#fv-msg').scrollIntoView({ block: 'nearest' }); };
+    if (!cart.length) return say('Add at least one piece.');
+    if (!form.reportValidity()) return;
+    if (Object.values(CFG).some(v => /YOUR_|MERCHANT_|WHATSAPP_/.test(v))) return say('Setup incomplete: fill in the placeholders.');
+    promo();
+    const f = Object.fromEntries(new FormData(form));
+    const body = [
+      ...lines(), ...summary(totals()).map(r => r.join(': ')),
+      `Deposit by ${f.pay} to ${CFG[f.pay]}; balance cash on delivery.`,
+      `Name: ${f.name}`, `Phone: ${f.phone}`, `Email: ${f.email}`,
+      `Address: ${f.address}, ${f.zone}`, `Notes: ${f.notes || '-'}`
+    ].join('\n');
+    const old = read(PENDING); // same order, same code
+    const code = old && old.body === body ? old.code
+      : 'FV-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 5).toUpperCase();
+    const order = { code, body, text: 'FAUVE order ' + code + '\n' + body };
+    write(PENDING, order);
+    return { ...order, f };
+  }
+
+  const waLink = text => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`;
+  function whatsapp() {
+    const o = buildOrder();
+    if (o) window.open(waLink(o.text), '_blank', 'noopener'); // cart is kept
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const o = buildOrder();
+    if (!o) return;
+    const { code, text, f } = o;
+    // Standard (non-AJAX) post: required for the customer autoresponse
+    const next = new URL(location.href); next.searchParams.set('fv_ok', code);
+    const post = document.createElement('form');
+    post.method = 'POST';
+    post.action = 'https://formsubmit.co/' + CFG.email;
+    const fields = {
+      name: f.name, email: f.email, phone: f.phone, 'Order code': code, order: text,
+      _subject: (form.urgent.checked ? 'URGENT: ' : '') + 'New FAUVE order ' + code, _template: 'box', _next: next.href,
+      _autoresponse: 'Thank you! We received your order.\n\n' + text
+    };
+    for (const [k, v] of Object.entries(fields)) {
+      const i = document.createElement('textarea'); i.name = k; i.value = v; i.hidden = true; post.append(i);
+    }
+    document.body.append(post); post.submit(); post.remove();
+  });
+
+  window.addEventListener('storage', refresh);
+  window.addEventListener('pageshow', refresh); // back/forward cache restore
+
+  // No bag icon marked? Show a floating one so the cart is always reachable.
+  if (!document.querySelector('[data-fv-open]')) {
+    const fab = document.createElement('button');
+    fab.type = 'button'; fab.textContent = '👜 '; fab.setAttribute('data-fv-open', '');
+    fab.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99999;padding:12px';
+    document.body.append(fab);
+  }
+  refresh(); // load FIRST, then render drawer + badge, before it is ever opened
+
+  // Back from FormSubmit: only now is the cart cleared
+  const url = new URL(location.href), ok = url.searchParams.get('fv_ok'), order = read(PENDING);
+  if (ok && order && order.code === ok) {
+    cart = []; save(); localStorage.removeItem(PENDING); form.reset();
+    const done = $('#fv-done');
+    done.hidden = false;
+    done.innerHTML = `<h3>Order sent</h3><p>Your order code: <b>${esc(ok)}</b></p>
+      <a class="wa go" target="_blank" rel="noopener" href="${waLink(order.text)}">Send order on WhatsApp</a>`;
+    url.searchParams.delete('fv_ok'); history.replaceState(null, '', url);
+    box.showModal();
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFauveCart);
+else initFauveCart();
+</script>
 </body> -->
 <style>.ar-text{letter-spacing:0!important}</style>
 <script>
@@ -594,7 +1196,308 @@ else initFauveCart();
   };
 })();
 </script>
-<!-- FAUVE cart + order form: paste just before </body>. Put data-fv-open on the bag icon. -->
+<!-- FAUVE cart + order form: paste just before <!-- FAUVE cart + order form: paste just before </body>. Put data-fv-open on the bag icon. -->
+<style>
+#fv{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100%);height:100%;max-height:100%;border:0;padding:20px;box-sizing:border-box;overflow:auto;background:#fffaf4;color:#1c1612;font:15px/1.45 system-ui,sans-serif;text-align:left}
+#fv::backdrop{background:#0008}
+#fv input,#fv select,#fv textarea{width:100%;box-sizing:border-box;margin:4px 0;padding:10px;border:1px solid #cbbcae;background:#fff;color:#1c1612;font:inherit}
+#fv button,#fv .wa{cursor:pointer;padding:8px 12px;border:1px solid #1c1612;background:none;color:inherit;font:inherit}
+#fv .go{display:block;width:100%;background:#1c1612;color:#fff;margin:12px 0;text-align:center;box-sizing:border-box;text-decoration:none}
+#fv .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+#fv input[type=checkbox]{width:auto}
+.fv-badge{display:inline-block;min-width:18px;border-radius:9px;background:#b3261e;color:#fff;font:12px/18px system-ui;text-align:center}
+.fv-badge[hidden]{display:none}
+</style>
+<dialog id="fv">
+ <div class="row"><h2>YOUR BAG</h2><button type="button" data-x>✕</button></div>
+ <div id="fv-done" hidden></div>
+ <form id="fv-form">
+  <div id="fv-items"></div>
+  <button type="button" data-add>+ Add piece</button>
+  <p><label><input type="checkbox" name="urgent"> Urgent / rush order (no fee added; timing is confirmed with you)</label></p>
+  <select name="zone" required></select>
+  <div class="row"><input name="promo" placeholder="Discount code"><button type="button" data-promo>Apply</button></div>
+  <div id="fv-msg" role="status"></div>
+  <div id="fv-sum"></div>
+  <input name="name" placeholder="Full name" required autocomplete="name">
+  <input name="phone" type="tel" placeholder="Phone" required pattern="[0-9+ ]{10,15}" autocomplete="tel">
+  <input name="email" type="email" placeholder="Email" required autocomplete="email">
+  <input name="address" placeholder="Address (street, area, city)" required autocomplete="street-address">
+  <select name="pay" required>
+   <option value="">Deposit method (balance cash on delivery)</option>
+   <option value="InstaPay">InstaPay</option><option value="Vodafone Cash">Vodafone Cash</option>
+  </select>
+  <textarea name="notes" placeholder="Notes"></textarea>
+  <button class="go">SEND ORDER</button>
+  <button type="button" class="go" data-wa>Send via WhatsApp</button>
+ </form>
+</dialog>
+<script>
+function initFauveCart() {
+  const CFG = {
+    email: 'MERCHANT_EMAIL', whatsapp: 'WHATSAPP_NUMBER', // digits only, with country code
+    InstaPay: 'YOUR_INSTAPAY', 'Vodafone Cash': 'YOUR_VODAFONE_CASH'
+  };
+  const PRICES = { ORLA:3400, SERA:2900, FARA:2300, RIVA:1600, LUMA:1900, NOVA:1900, MOKA:1900, RUBA:1400 };
+  const COLOURS = { ORLA:['As shown'], SERA:['Snake','Brown'], FARA:['Denim','Cow','Leopard'], RIVA:['Burgundy','Black','Brown'],
+    LUMA:['As shown'], NOVA:['As shown'], MOKA:['As shown'], RUBA:['Brown','Black','Burgundy'] };
+  // Governorates by shipping price (EGP)
+  const SHIP = {};
+  Object.entries({ 50:'Alexandria', 110:'Cairo,Giza',
+    125:'Dakahlia,Sharqia,Qalyubia,Gharbia,Monufia,Beheira,Kafr El Sheikh,Damietta,Port Said,Ismailia,Suez',
+    150:'Faiyum,Beni Suef,Minya,Asyut,Sohag,Qena,Luxor,Aswan',
+    180:'Red Sea,Matrouh,New Valley,North Sinai,South Sinai' })
+    .forEach(([price, list]) => list.split(',').forEach(g => SHIP[g] = Number(price)));
+  let blank = 0; // empty piece rows
+  const KEY = 'fv_cart_v1', PENDING = 'fv_pending', DONE = 'fv_imported';
+  const $ = s => document.querySelector(s);
+  const box = $('#fv'), form = $('#fv-form');
+  const egp = n => 'EGP ' + n.toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const nameIn = s => Object.keys(PRICES).find(n => new RegExp('\\b' + n + '\\b', 'i').test(s));
+  let cart = [], discount = false;
+
+  function clean(list) {
+    const out = [];
+    (Array.isArray(list) ? list : []).forEach(i => {
+      const name = i && nameIn(String(i.name)), qty = Math.floor(Number(i && i.qty));
+      if (!name || !(qty > 0)) return;
+      const v = String(i.variant || '').toLowerCase(), list = COLOURS[name];
+      const variant = list.find(c => c.toLowerCase() === v) || (list.length === 1 ? list[0] : '');
+      const same = out.find(o => o.name === name && o.variant === variant);
+      same ? same.qty += qty : out.push({ name, variant, qty });
+    });
+    return out;
+  }
+
+  // One-time import of old carts. Old keys are read only, never changed.
+  function migrate() {
+    const best = new Map();
+    [localStorage, sessionStorage].forEach(store => Object.keys(store).forEach(k => {
+      if (k === KEY || k.startsWith('fv_') || /order|wish|recent|view|fav/i.test(k)) return;
+      const raw = store.getItem(k);
+      if (!/cart|bag|fauve/i.test(k) && !/"(qty|quantity)"/.test(raw)) return;
+      let value; try { value = JSON.parse(raw); } catch { return; }
+      const found = [];
+      (function dig(v) {
+        if (typeof v === 'string') { const n = nameIn(v); if (n) found.push({ name: n, qty: 1 }); return; }
+        if (!v || typeof v !== 'object') return;
+        const label = v.name || v.n || v.title || v.product || v.id;
+        if (label && nameIn(String(label)))
+          return found.push({ name: String(label), variant: v.variant || v.color || v.colour, qty: v.qty || v.q || v.quantity || v.count || 1 });
+        Object.entries(v).forEach(([key, val]) =>
+          typeof val === 'number' && nameIn(key) ? found.push({ name: key, qty: val }) : dig(val));
+      })(value);
+      clean(found).forEach(i => {
+        const id = i.name + i.variant;
+        if (!best.has(id) || best.get(id).qty < i.qty) best.set(id, i);
+      });
+    }));
+    return [...best.values()];
+  }
+
+  // Reads only. Writes solely when old items are found, so it can never save an empty cart.
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY), data = read(KEY);
+      if (raw && !Array.isArray(data)) localStorage.setItem('fv_cart_corrupt', raw);
+      cart = clean(data);
+      if (!cart.length && !localStorage.getItem(DONE)) {
+        cart = migrate();
+        if (cart.length) persist();
+      }
+    } catch (err) { console.warn('FAUVE cart: storage unavailable', err); }
+  }
+  function persist() { write(KEY, cart); write(DONE, 1); }
+
+  function totals() {
+    const sub = cart.reduce((s, i) => s + PRICES[i.name] * i.qty, 0);
+    const off = discount ? Math.round(sub * 0.1) : 0;
+    const ship = cart.length ? SHIP[form.zone.value] || 0 : 0;
+    const total = sub - off + ship, dep = Math.round(total * 0.3);
+    return { sub, off, ship, total, dep, bal: total - dep };
+  }
+
+  const summary = t => [
+    ['Subtotal', egp(t.sub)], ...(t.off ? [['Discount (10%)', '−' + egp(t.off)]] : []),
+    ['Shipping', form.zone.value ? egp(t.ship) : 'Choose zone'], ['Total', egp(t.total)],
+    ['Deposit due now (30%)', egp(t.dep)], ['Balance on delivery', egp(t.bal)], ['Urgent', form.urgent.checked ? 'YES (no fee added)' : 'No']
+  ];
+
+  function renderCart() {
+    updateBadge();
+    renderItems();
+  }
+
+  function updateBadge() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.querySelectorAll('[data-fv-open]').forEach(el => {
+      let b = el.querySelector('.fv-badge');
+      if (!b) { b = document.createElement('span'); b.className = 'fv-badge'; el.append(b); }
+      b.textContent = count; b.hidden = !count;
+    });
+  }
+
+  const lines = () => cart.map(i => `${i.name} (${i.variant || 'colour not chosen'}) × ${i.qty} = ${egp(PRICES[i.name] * i.qty)}`);
+  const options = (list, sel, first) => (first ? `<option value="">${first}</option>` : '') +
+    list.map(v => `<option value="${v}"${v === sel ? ' selected' : ''}>${v}</option>`).join('');
+  form.zone.innerHTML = options(Object.keys(SHIP), '', 'Governorate');
+
+  function renderItems() {
+    const rows = [...cart, ...Array(cart.length ? blank : Math.max(blank, 1)).fill({ name:'', variant:'', qty:1 })];
+    $('#fv-items').innerHTML = (cart.length ? '' : '<p>Your bag is empty for now.</p>') + rows.map((i, n) => `
+      <div class="row" data-i="${n}">
+      <select data-f="name" aria-label="Model">${options(Object.keys(PRICES), i.name, 'Model')}</select>
+      <select data-f="variant" aria-label="Colour" ${i.name ? 'required' : 'disabled'}>${options(COLOURS[i.name] || [], i.variant, 'Colour')}</select>
+      <input data-f="qty" type="number" min="1" max="20" value="${i.qty}" aria-label="Quantity">
+      <button type="button" data-remove aria-label="Remove">✕</button></div>`).join('');
+    $('#fv-sum').innerHTML = lines().map(l => `<div>${esc(l)}</div>`).join('') +
+      summary(totals()).map(([a, b]) => `<div class="row"><span>${a}</span><b>${b}</b></div>`).join('');
+  }
+
+  // Edit or remove one row against the latest saved cart
+  function change(row, field, value) {
+    const n = Number(row.dataset.i), shown = cart[n];
+    load();
+    let item = shown && cart.find(i => i.name === shown.name && i.variant === shown.variant);
+    if (!shown) {
+      if (field === 'name' && value) { cart.push({ name: value, variant: '', qty: Number(row.querySelector('[data-f=qty]').value) || 1 }); blank = Math.max(0, blank - 1); }
+      else if (!field) blank = Math.max(0, blank - 1);
+    } else if (item) {
+      if (!field || (field === 'name' && !value)) cart.splice(cart.indexOf(item), 1);
+      else if (field === 'qty') item.qty = Math.min(20, Math.max(1, Math.floor(value) || item.qty));
+      else { item[field] = value; if (field === 'name') item.variant = ''; }
+    }
+    cart = clean(cart); save();
+  }
+
+  const save = () => { persist(); renderCart(); };
+  const refresh = () => { load(); renderCart(); };
+  const open = () => { refresh(); if (!box.open) box.showModal(); }; // re-read, render, THEN show
+
+  function promo() {
+    const code = form.promo.value.trim();
+    discount = code === '2707';
+    $('#fv-msg').textContent = !code ? '' : discount ? 'Code applied: 10% off.' : 'This code is not valid.';
+    renderCart();
+  }
+
+  window.addEventListener('click', e => {
+    const t = e.target, btn = t.closest('button,a,[onclick],[class*="add"]');
+    if (t.closest('[data-fv-open]')) { e.preventDefault(); e.stopImmediatePropagation(); return open(); }
+    if (!btn || !/ADD TO CART|أضيفي للسلة/i.test(btn.textContent)) return;
+    // Walk up to the card: the element whose own heading is exactly a product name
+    let card = btn.parentElement, name;
+    while (card && card !== document.body) {
+      name = [...card.querySelectorAll('h1,h2,h3,h4,h5,p,span,div,b,strong')]
+        .map(el => el.textContent.trim().toUpperCase()).find(x => x in PRICES);
+      if (name) break;
+      card = card.parentElement;
+    }
+    if (!name) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const pick = card.querySelector('[data-color].active,[data-color].selected,[data-color][aria-pressed="true"],input[type=radio]:checked,select');
+    load();
+    cart = clean([...cart, { name, variant: pick ? pick.dataset.color || pick.value : '', qty: 1 }]);
+    save(); open();
+  }, true);
+
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-x')) box.close();
+    if (b.hasAttribute('data-promo')) promo();
+    if (b.hasAttribute('data-add')) { blank = cart.length ? blank + 1 : Math.max(blank, 1) + 1; renderCart(); }
+    if (b.hasAttribute('data-remove')) change(b.closest('[data-i]'));
+    if (b.hasAttribute('data-wa')) whatsapp();
+  });
+  form.addEventListener('change', e => {
+    if (e.target.dataset.f) change(e.target.closest('[data-i]'), e.target.dataset.f, e.target.value);
+    else if (e.target.name === 'zone' || e.target.name === 'urgent') renderCart();
+  });
+  form.promo.addEventListener('input', () => { discount = false; $('#fv-msg').textContent = ''; renderCart(); });
+  form.promo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); promo(); } });
+
+  // Validates the form and builds the one order text used by email and WhatsApp
+  function buildOrder() {
+    load(); renderCart();
+    const say = m => { $('#fv-msg').textContent = m; $('#fv-msg').scrollIntoView({ block: 'nearest' }); };
+    if (!cart.length) return say('Add at least one piece.');
+    if (!form.reportValidity()) return;
+    if (Object.values(CFG).some(v => /YOUR_|MERCHANT_|WHATSAPP_/.test(v))) return say('Setup incomplete: fill in the placeholders.');
+    promo();
+    const f = Object.fromEntries(new FormData(form));
+    const body = [
+      ...lines(), ...summary(totals()).map(r => r.join(': ')),
+      `Deposit by ${f.pay} to ${CFG[f.pay]}; balance cash on delivery.`,
+      `Name: ${f.name}`, `Phone: ${f.phone}`, `Email: ${f.email}`,
+      `Address: ${f.address}, ${f.zone}`, `Notes: ${f.notes || '-'}`
+    ].join('\n');
+    const old = read(PENDING); // same order, same code
+    const code = old && old.body === body ? old.code
+      : 'FV-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 5).toUpperCase();
+    const order = { code, body, text: 'FAUVE order ' + code + '\n' + body };
+    write(PENDING, order);
+    return { ...order, f };
+  }
+
+  const waLink = text => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`;
+  function whatsapp() {
+    const o = buildOrder();
+    if (o) window.open(waLink(o.text), '_blank', 'noopener'); // cart is kept
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const o = buildOrder();
+    if (!o) return;
+    const { code, text, f } = o;
+    // Standard (non-AJAX) post: required for the customer autoresponse
+    const next = new URL(location.href); next.searchParams.set('fv_ok', code);
+    const post = document.createElement('form');
+    post.method = 'POST';
+    post.action = 'https://formsubmit.co/' + CFG.email;
+    const fields = {
+      name: f.name, email: f.email, phone: f.phone, 'Order code': code, order: text,
+      _subject: (form.urgent.checked ? 'URGENT: ' : '') + 'New FAUVE order ' + code, _template: 'box', _next: next.href,
+      _autoresponse: 'Thank you! We received your order.\n\n' + text
+    };
+    for (const [k, v] of Object.entries(fields)) {
+      const i = document.createElement('textarea'); i.name = k; i.value = v; i.hidden = true; post.append(i);
+    }
+    document.body.append(post); post.submit(); post.remove();
+  });
+
+  window.addEventListener('storage', refresh);
+  window.addEventListener('pageshow', refresh); // back/forward cache restore
+
+  // No bag icon marked? Show a floating one so the cart is always reachable.
+  if (!document.querySelector('[data-fv-open]')) {
+    const fab = document.createElement('button');
+    fab.type = 'button'; fab.textContent = '👜 '; fab.setAttribute('data-fv-open', '');
+    fab.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99999;padding:12px';
+    document.body.append(fab);
+  }
+  refresh(); // load FIRST, then render drawer + badge, before it is ever opened
+
+  // Back from FormSubmit: only now is the cart cleared
+  const url = new URL(location.href), ok = url.searchParams.get('fv_ok'), order = read(PENDING);
+  if (ok && order && order.code === ok) {
+    cart = []; save(); localStorage.removeItem(PENDING); form.reset();
+    const done = $('#fv-done');
+    done.hidden = false;
+    done.innerHTML = `<h3>Order sent</h3><p>Your order code: <b>${esc(ok)}</b></p>
+      <a class="wa go" target="_blank" rel="noopener" href="${waLink(order.text)}">Send order on WhatsApp</a>`;
+    url.searchParams.delete('fv_ok'); history.replaceState(null, '', url);
+    box.showModal();
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFauveCart);
+else initFauveCart();
+</script>
+</body>. Put data-fv-open on the bag icon. -->
 <style>
 #fv{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100%);height:100%;max-height:100%;border:0;padding:20px;box-sizing:border-box;overflow:auto;background:#fffaf4;color:#1c1612;font:15px/1.45 system-ui,sans-serif;text-align:left}
 #fv::backdrop{background:#0008}
@@ -844,6 +1747,307 @@ function initFauveCart() {
     done.hidden = false;
     done.innerHTML = `<h3>Order sent</h3><p>Your order code: <b>${esc(ok)}</b></p>
       <a class="wa go" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(order.text)}">Send order on WhatsApp</a>`;
+    url.searchParams.delete('fv_ok'); history.replaceState(null, '', url);
+    box.showModal();
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFauveCart);
+else initFauveCart();
+</script>
+<!-- FAUVE cart + order form: paste just before </body>. Put data-fv-open on the bag icon. -->
+<style>
+#fv{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100%);height:100%;max-height:100%;border:0;padding:20px;box-sizing:border-box;overflow:auto;background:#fffaf4;color:#1c1612;font:15px/1.45 system-ui,sans-serif;text-align:left}
+#fv::backdrop{background:#0008}
+#fv input,#fv select,#fv textarea{width:100%;box-sizing:border-box;margin:4px 0;padding:10px;border:1px solid #cbbcae;background:#fff;color:#1c1612;font:inherit}
+#fv button,#fv .wa{cursor:pointer;padding:8px 12px;border:1px solid #1c1612;background:none;color:inherit;font:inherit}
+#fv .go{display:block;width:100%;background:#1c1612;color:#fff;margin:12px 0;text-align:center;box-sizing:border-box;text-decoration:none}
+#fv .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+#fv input[type=checkbox]{width:auto}
+.fv-badge{display:inline-block;min-width:18px;border-radius:9px;background:#b3261e;color:#fff;font:12px/18px system-ui;text-align:center}
+.fv-badge[hidden]{display:none}
+</style>
+<dialog id="fv">
+ <div class="row"><h2>YOUR BAG</h2><button type="button" data-x>✕</button></div>
+ <div id="fv-done" hidden></div>
+ <form id="fv-form">
+  <div id="fv-items"></div>
+  <button type="button" data-add>+ Add piece</button>
+  <p><label><input type="checkbox" name="urgent"> Urgent / rush order (no fee added; timing is confirmed with you)</label></p>
+  <select name="zone" required></select>
+  <div class="row"><input name="promo" placeholder="Discount code"><button type="button" data-promo>Apply</button></div>
+  <div id="fv-msg" role="status"></div>
+  <div id="fv-sum"></div>
+  <input name="name" placeholder="Full name" required autocomplete="name">
+  <input name="phone" type="tel" placeholder="Phone" required pattern="[0-9+ ]{10,15}" autocomplete="tel">
+  <input name="email" type="email" placeholder="Email" required autocomplete="email">
+  <input name="address" placeholder="Address (street, area, city)" required autocomplete="street-address">
+  <select name="pay" required>
+   <option value="">Deposit method (balance cash on delivery)</option>
+   <option value="InstaPay">InstaPay</option><option value="Vodafone Cash">Vodafone Cash</option>
+  </select>
+  <textarea name="notes" placeholder="Notes"></textarea>
+  <button class="go">SEND ORDER</button>
+  <button type="button" class="go" data-wa>Send via WhatsApp</button>
+ </form>
+</dialog>
+<script>
+function initFauveCart() {
+  const CFG = {
+    email: 'MERCHANT_EMAIL', whatsapp: 'WHATSAPP_NUMBER', // digits only, with country code
+    InstaPay: 'YOUR_INSTAPAY', 'Vodafone Cash': 'YOUR_VODAFONE_CASH'
+  };
+  const PRICES = { ORLA:3400, SERA:2900, FARA:2300, RIVA:1600, LUMA:1900, NOVA:1900, MOKA:1900, RUBA:1400 };
+  const COLOURS = { ORLA:['As shown'], SERA:['Snake','Brown'], FARA:['Denim','Cow','Leopard'], RIVA:['Burgundy','Black','Brown'],
+    LUMA:['As shown'], NOVA:['As shown'], MOKA:['As shown'], RUBA:['Brown','Black','Burgundy'] };
+  // Governorates by shipping price (EGP)
+  const SHIP = {};
+  Object.entries({ 50:'Alexandria', 110:'Cairo,Giza',
+    125:'Dakahlia,Sharqia,Qalyubia,Gharbia,Monufia,Beheira,Kafr El Sheikh,Damietta,Port Said,Ismailia,Suez',
+    150:'Faiyum,Beni Suef,Minya,Asyut,Sohag,Qena,Luxor,Aswan',
+    180:'Red Sea,Matrouh,New Valley,North Sinai,South Sinai' })
+    .forEach(([price, list]) => list.split(',').forEach(g => SHIP[g] = Number(price)));
+  let blank = 0; // empty piece rows
+  const KEY = 'fv_cart_v1', PENDING = 'fv_pending', DONE = 'fv_imported';
+  const $ = s => document.querySelector(s);
+  const box = $('#fv'), form = $('#fv-form');
+  const egp = n => 'EGP ' + n.toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const nameIn = s => Object.keys(PRICES).find(n => new RegExp('\\b' + n + '\\b', 'i').test(s));
+  let cart = [], discount = false;
+
+  function clean(list) {
+    const out = [];
+    (Array.isArray(list) ? list : []).forEach(i => {
+      const name = i && nameIn(String(i.name)), qty = Math.floor(Number(i && i.qty));
+      if (!name || !(qty > 0)) return;
+      const v = String(i.variant || '').toLowerCase(), list = COLOURS[name];
+      const variant = list.find(c => c.toLowerCase() === v) || (list.length === 1 ? list[0] : '');
+      const same = out.find(o => o.name === name && o.variant === variant);
+      same ? same.qty += qty : out.push({ name, variant, qty });
+    });
+    return out;
+  }
+
+  // One-time import of old carts. Old keys are read only, never changed.
+  function migrate() {
+    const best = new Map();
+    [localStorage, sessionStorage].forEach(store => Object.keys(store).forEach(k => {
+      if (k === KEY || k.startsWith('fv_') || /order|wish|recent|view|fav/i.test(k)) return;
+      const raw = store.getItem(k);
+      if (!/cart|bag|fauve/i.test(k) && !/"(qty|quantity)"/.test(raw)) return;
+      let value; try { value = JSON.parse(raw); } catch { return; }
+      const found = [];
+      (function dig(v) {
+        if (typeof v === 'string') { const n = nameIn(v); if (n) found.push({ name: n, qty: 1 }); return; }
+        if (!v || typeof v !== 'object') return;
+        const label = v.name || v.n || v.title || v.product || v.id;
+        if (label && nameIn(String(label)))
+          return found.push({ name: String(label), variant: v.variant || v.color || v.colour, qty: v.qty || v.q || v.quantity || v.count || 1 });
+        Object.entries(v).forEach(([key, val]) =>
+          typeof val === 'number' && nameIn(key) ? found.push({ name: key, qty: val }) : dig(val));
+      })(value);
+      clean(found).forEach(i => {
+        const id = i.name + i.variant;
+        if (!best.has(id) || best.get(id).qty < i.qty) best.set(id, i);
+      });
+    }));
+    return [...best.values()];
+  }
+
+  // Reads only. Writes solely when old items are found, so it can never save an empty cart.
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY), data = read(KEY);
+      if (raw && !Array.isArray(data)) localStorage.setItem('fv_cart_corrupt', raw);
+      cart = clean(data);
+      if (!cart.length && !localStorage.getItem(DONE)) {
+        cart = migrate();
+        if (cart.length) persist();
+      }
+    } catch (err) { console.warn('FAUVE cart: storage unavailable', err); }
+  }
+  function persist() { write(KEY, cart); write(DONE, 1); }
+
+  function totals() {
+    const sub = cart.reduce((s, i) => s + PRICES[i.name] * i.qty, 0);
+    const off = discount ? Math.round(sub * 0.1) : 0;
+    const ship = cart.length ? SHIP[form.zone.value] || 0 : 0;
+    const total = sub - off + ship, dep = Math.round(total * 0.3);
+    return { sub, off, ship, total, dep, bal: total - dep };
+  }
+
+  const summary = t => [
+    ['Subtotal', egp(t.sub)], ...(t.off ? [['Discount (10%)', '−' + egp(t.off)]] : []),
+    ['Shipping', form.zone.value ? egp(t.ship) : 'Choose zone'], ['Total', egp(t.total)],
+    ['Deposit due now (30%)', egp(t.dep)], ['Balance on delivery', egp(t.bal)], ['Urgent', form.urgent.checked ? 'YES (no fee added)' : 'No']
+  ];
+
+  function renderCart() {
+    updateBadge();
+    renderItems();
+  }
+
+  function updateBadge() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.querySelectorAll('[data-fv-open]').forEach(el => {
+      let b = el.querySelector('.fv-badge');
+      if (!b) { b = document.createElement('span'); b.className = 'fv-badge'; el.append(b); }
+      b.textContent = count; b.hidden = !count;
+    });
+  }
+
+  const lines = () => cart.map(i => `${i.name} (${i.variant || 'colour not chosen'}) × ${i.qty} = ${egp(PRICES[i.name] * i.qty)}`);
+  const options = (list, sel, first) => (first ? `<option value="">${first}</option>` : '') +
+    list.map(v => `<option value="${v}"${v === sel ? ' selected' : ''}>${v}</option>`).join('');
+  form.zone.innerHTML = options(Object.keys(SHIP), '', 'Governorate');
+
+  function renderItems() {
+    const rows = [...cart, ...Array(cart.length ? blank : Math.max(blank, 1)).fill({ name:'', variant:'', qty:1 })];
+    $('#fv-items').innerHTML = (cart.length ? '' : '<p>Your bag is empty for now.</p>') + rows.map((i, n) => `
+      <div class="row" data-i="${n}">
+      <select data-f="name" aria-label="Model">${options(Object.keys(PRICES), i.name, 'Model')}</select>
+      <select data-f="variant" aria-label="Colour" ${i.name ? 'required' : 'disabled'}>${options(COLOURS[i.name] || [], i.variant, 'Colour')}</select>
+      <input data-f="qty" type="number" min="1" max="20" value="${i.qty}" aria-label="Quantity">
+      <button type="button" data-remove aria-label="Remove">✕</button></div>`).join('');
+    $('#fv-sum').innerHTML = lines().map(l => `<div>${esc(l)}</div>`).join('') +
+      summary(totals()).map(([a, b]) => `<div class="row"><span>${a}</span><b>${b}</b></div>`).join('');
+  }
+
+  // Edit or remove one row against the latest saved cart
+  function change(row, field, value) {
+    const n = Number(row.dataset.i), shown = cart[n];
+    load();
+    let item = shown && cart.find(i => i.name === shown.name && i.variant === shown.variant);
+    if (!shown) {
+      if (field === 'name' && value) { cart.push({ name: value, variant: '', qty: Number(row.querySelector('[data-f=qty]').value) || 1 }); blank = Math.max(0, blank - 1); }
+      else if (!field) blank = Math.max(0, blank - 1);
+    } else if (item) {
+      if (!field || (field === 'name' && !value)) cart.splice(cart.indexOf(item), 1);
+      else if (field === 'qty') item.qty = Math.min(20, Math.max(1, Math.floor(value) || item.qty));
+      else { item[field] = value; if (field === 'name') item.variant = ''; }
+    }
+    cart = clean(cart); save();
+  }
+
+  const save = () => { persist(); renderCart(); };
+  const refresh = () => { load(); renderCart(); };
+  const open = () => { refresh(); if (!box.open) box.showModal(); }; // re-read, render, THEN show
+
+  function promo() {
+    const code = form.promo.value.trim();
+    discount = code === '2707';
+    $('#fv-msg').textContent = !code ? '' : discount ? 'Code applied: 10% off.' : 'This code is not valid.';
+    renderCart();
+  }
+
+  window.addEventListener('click', e => {
+    const t = e.target, btn = t.closest('button,a,[onclick],[class*="add"]');
+    if (t.closest('[data-fv-open]')) { e.preventDefault(); e.stopImmediatePropagation(); return open(); }
+    if (!btn || !/ADD TO CART|أضيفي للسلة/i.test(btn.textContent)) return;
+    // Walk up to the card: the element whose own heading is exactly a product name
+    let card = btn.parentElement, name;
+    while (card && card !== document.body) {
+      name = [...card.querySelectorAll('h1,h2,h3,h4,h5,p,span,div,b,strong')]
+        .map(el => el.textContent.trim().toUpperCase()).find(x => x in PRICES);
+      if (name) break;
+      card = card.parentElement;
+    }
+    if (!name) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const pick = card.querySelector('[data-color].active,[data-color].selected,[data-color][aria-pressed="true"],input[type=radio]:checked,select');
+    load();
+    cart = clean([...cart, { name, variant: pick ? pick.dataset.color || pick.value : '', qty: 1 }]);
+    save(); open();
+  }, true);
+
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-x')) box.close();
+    if (b.hasAttribute('data-promo')) promo();
+    if (b.hasAttribute('data-add')) { blank = cart.length ? blank + 1 : Math.max(blank, 1) + 1; renderCart(); }
+    if (b.hasAttribute('data-remove')) change(b.closest('[data-i]'));
+    if (b.hasAttribute('data-wa')) whatsapp();
+  });
+  form.addEventListener('change', e => {
+    if (e.target.dataset.f) change(e.target.closest('[data-i]'), e.target.dataset.f, e.target.value);
+    else if (e.target.name === 'zone' || e.target.name === 'urgent') renderCart();
+  });
+  form.promo.addEventListener('input', () => { discount = false; $('#fv-msg').textContent = ''; renderCart(); });
+  form.promo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); promo(); } });
+
+  // Validates the form and builds the one order text used by email and WhatsApp
+  function buildOrder() {
+    load(); renderCart();
+    const say = m => { $('#fv-msg').textContent = m; $('#fv-msg').scrollIntoView({ block: 'nearest' }); };
+    if (!cart.length) return say('Add at least one piece.');
+    if (!form.reportValidity()) return;
+    if (Object.values(CFG).some(v => /YOUR_|MERCHANT_|WHATSAPP_/.test(v))) return say('Setup incomplete: fill in the placeholders.');
+    promo();
+    const f = Object.fromEntries(new FormData(form));
+    const body = [
+      ...lines(), ...summary(totals()).map(r => r.join(': ')),
+      `Deposit by ${f.pay} to ${CFG[f.pay]}; balance cash on delivery.`,
+      `Name: ${f.name}`, `Phone: ${f.phone}`, `Email: ${f.email}`,
+      `Address: ${f.address}, ${f.zone}`, `Notes: ${f.notes || '-'}`
+    ].join('\n');
+    const old = read(PENDING); // same order, same code
+    const code = old && old.body === body ? old.code
+      : 'FV-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 5).toUpperCase();
+    const order = { code, body, text: 'FAUVE order ' + code + '\n' + body };
+    write(PENDING, order);
+    return { ...order, f };
+  }
+
+  const waLink = text => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`;
+  function whatsapp() {
+    const o = buildOrder();
+    if (o) window.open(waLink(o.text), '_blank', 'noopener'); // cart is kept
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const o = buildOrder();
+    if (!o) return;
+    const { code, text, f } = o;
+    // Standard (non-AJAX) post: required for the customer autoresponse
+    const next = new URL(location.href); next.searchParams.set('fv_ok', code);
+    const post = document.createElement('form');
+    post.method = 'POST';
+    post.action = 'https://formsubmit.co/' + CFG.email;
+    const fields = {
+      name: f.name, email: f.email, phone: f.phone, 'Order code': code, order: text,
+      _subject: (form.urgent.checked ? 'URGENT: ' : '') + 'New FAUVE order ' + code, _template: 'box', _next: next.href,
+      _autoresponse: 'Thank you! We received your order.\n\n' + text
+    };
+    for (const [k, v] of Object.entries(fields)) {
+      const i = document.createElement('textarea'); i.name = k; i.value = v; i.hidden = true; post.append(i);
+    }
+    document.body.append(post); post.submit(); post.remove();
+  });
+
+  window.addEventListener('storage', refresh);
+  window.addEventListener('pageshow', refresh); // back/forward cache restore
+
+  // No bag icon marked? Show a floating one so the cart is always reachable.
+  if (!document.querySelector('[data-fv-open]')) {
+    const fab = document.createElement('button');
+    fab.type = 'button'; fab.textContent = '👜 '; fab.setAttribute('data-fv-open', '');
+    fab.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99999;padding:12px';
+    document.body.append(fab);
+  }
+  refresh(); // load FIRST, then render drawer + badge, before it is ever opened
+
+  // Back from FormSubmit: only now is the cart cleared
+  const url = new URL(location.href), ok = url.searchParams.get('fv_ok'), order = read(PENDING);
+  if (ok && order && order.code === ok) {
+    cart = []; save(); localStorage.removeItem(PENDING); form.reset();
+    const done = $('#fv-done');
+    done.hidden = false;
+    done.innerHTML = `<h3>Order sent</h3><p>Your order code: <b>${esc(ok)}</b></p>
+      <a class="wa go" target="_blank" rel="noopener" href="${waLink(order.text)}">Send order on WhatsApp</a>`;
     url.searchParams.delete('fv_ok'); history.replaceState(null, '', url);
     box.showModal();
   }
