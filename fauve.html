@@ -11,8 +11,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#2a040c;color:#f3e5cf;font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
 .hero{position:relative;height:100svh;overflow:hidden;background:#2a040c;display:flex;align-items:center;justify-content:center}
-.stage{position:relative;width:min(100vw,177.78svh);aspect-ratio:16/9}
-.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stage{position:relative;width:min(100vw,177.78svh);aspect-ratio:16/10;background:#2a0207}
+.stage>img.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.stage video.leopard{position:absolute;left:54%;bottom:0;height:88%;width:auto;object-fit:contain;pointer-events:none}
 nav{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:1.6% 4%;border-bottom:1px solid rgba(243,229,207,.28);font-family:'Cinzel',serif;letter-spacing:.22em;text-transform:uppercase;font-size:clamp(.55rem,1.05vw,.85rem)}
 nav a,nav button{color:#f3e5cf;text-decoration:none;background:none;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:uppercase}
 nav .links{display:flex;gap:2.4vw;align-items:center}
@@ -45,7 +45,7 @@ nav .bag svg{width:1.35em;height:1.35em;vertical-align:middle}
 .drawer h3{font-family:'Cinzel',serif;letter-spacing:.26em;text-transform:uppercase;font-weight:500;margin-bottom:18px}
 .drawer p{font-size:1.1rem;line-height:1.5}
 .drawer .wa{display:inline-block;margin-top:22px;padding:13px 24px;border:1px solid #f3e5cf;color:#f3e5cf;text-decoration:none;font-family:'Cinzel',serif;letter-spacing:.2em;font-size:.75rem;text-transform:uppercase}
-@media(max-aspect-ratio:16/9){.hero{height:auto}.back{left:12px;padding:8px 14px;font-size:.62rem}.news{display:none}}
+@media(max-aspect-ratio:16/10;background:#2a0207){.hero{height:auto}.back{left:12px;padding:8px 14px;font-size:.62rem}.news{display:none}}
 .newmood{position:relative;background:#2a0207 url('fauve-newmood.jpg') center/cover no-repeat;aspect-ratio:2352/992;min-height:340px;color:#f3e5cf;font-family:'Cormorant Garamond',serif}
 .newmood .nm-copy{position:absolute;left:4.5%;bottom:9%;max-width:34%}
 .newmood .nm-num{font-family:Arial,sans-serif;font-size:clamp(10px,1.1vw,15px);letter-spacing:.18em;margin-bottom:1.2em;color:#e9d9bd}
@@ -89,8 +89,9 @@ nav .bag svg{width:1.35em;height:1.35em;vertical-align:middle}
 <body>
 <section class="hero">
   <div class="stage">
-    <video autoplay muted loop playsinline preload="auto" poster="fauve-hero-poster.jpg" aria-label="FAUVE — jeweled leopard walking over burgundy velvet beside a sleeping leopard with pearls and a gold crown">
-      <source src="fauve-hero.mp4" type="video/mp4">
+    <img class="heroimg" src="fauve-hero-new.webp" alt="FAUVE — Wild Elegance">
+    <video class="leopard" autoplay muted loop playsinline preload="auto" aria-label="FAUVE jeweled leopard walking">
+      <source src="fauve-leopard-transparent-v2.webm" type="video/webm">
     </video>
     <nav>
       <div class="links">
