@@ -651,13 +651,13 @@ function initFauveCart() {
       const raw = localStorage.getItem(KEY), data = read(KEY);
       if (raw && !Array.isArray(data)) localStorage.setItem('fv_cart_corrupt', raw);
       cart = clean(data);
-      if (!cart.length) {
+      if (!cart.length && !localStorage.getItem(DONE)) {
         cart = migrate();
-        if (cart.length) persist();
+        persist();
       }
     } catch (err) { console.warn('FAUVE cart: storage unavailable', err); }
   }
-  function persist() { write(KEY, cart); write(DONE, 1); }
+  function persist() { write(KEY, cart); write(DONE, 1); try{localStorage.removeItem('fauveCart')}catch(e){} }
 
   function totals() {
     const sub = cart.reduce((s, i) => s + PRICES[i.name] * i.qty, 0);
