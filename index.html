@@ -6783,5 +6783,5 @@ function initShopUI() {
 
 document.addEventListener("DOMContentLoaded", init);
 </script>
-</body>
+<script>window.addEventListener('load',()=>{const h=location.hash.replace('#bag-','').replace(/-/g,' ');if(!h)return;const els=[...document.querySelectorAll('*')].filter(e=>e.children.length===0&&e.textContent.trim().toLowerCase()===h);if(els[0])els[0].scrollIntoView({behavior:'smooth',block:'center'})});</script></body>
 </html>
