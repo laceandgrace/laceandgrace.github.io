@@ -768,10 +768,10 @@ function initFauveCart() {
     coverRows().forEach(cb=>{
       const q=coverPanel.querySelector('input[name=coverQty][data-variant="'+cb.value+'"]');
       const b=coverPanel.querySelector('select[name=coverBase][data-variant="'+cb.value+'"]');
-      if(q)q.disabled=!cb.checked; if(b){b.disabled=!cb.checked;b.required=cb.checked;}
+      if(q){q.disabled=!cb.checked;q.required=cb.checked;q.style.display=cb.checked?'':'none';} if(b){b.disabled=!cb.checked;b.required=cb.checked;b.style.display=cb.checked?'':'none';}
     });
     const custom=coverPanel.querySelector('input[name=coverCustom]').checked;
-    coverText.disabled=!custom; coverImage.disabled=!custom;
+    coverText.disabled=!custom; coverImage.disabled=!custom; coverText.style.display=custom?'':'none'; const il2=document.getElementById('fv-cover-imglabel'); if(il2)il2.style.display=custom?'block':'none';
     coverText.required=custom; coverImage.required=custom && !customCover.file;
     const il=document.getElementById('fv-cover-imglabel'); if(il)il.style.opacity=custom?'1':'.45';
     const draft=readCoverDraft(); coverDraft=draft;
@@ -801,7 +801,7 @@ function initFauveCart() {
     if(location.hash==='#extra-cover')history.back();
   }
   window.openFauveCoverPanel=openCoverPanel;
-  coverPanel.addEventListener('change',syncCoverControls);
+  coverPanel.addEventListener('change',syncCoverControls); syncCoverControls();
   coverPanel.addEventListener('input',e=>{if(e.target.name==='coverQty')syncCoverControls();});
   coverPanel.addEventListener('click',e=>{
     if(e.target.closest('[data-cover-x]'))return closeCoverPanel();
