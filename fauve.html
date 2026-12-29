@@ -304,7 +304,7 @@ nav .links{top:16px!important;right:12px!important}
     </div>
     <a class="scrolldown" href="#collection"><svg viewBox="0 0 20 30"><rect x="1" y="1" width="18" height="28" rx="9"/><path d="M10 7v7M6.5 11 10 14.5 13.5 11"/></svg>Scroll Down</a>
     <form class="news" id="newsForm">
-      <input type="email" required placeholder="WHATSAPP UPDATES" aria-label="Email for WhatsApp updates">
+      <input type="tel" required inputmode="tel" autocomplete="tel" placeholder="WHATSAPP NUMBER" aria-label="WhatsApp number for updates">
       <button type="submit">Join on WhatsApp →</button>
     </form>
   </div>
@@ -349,7 +349,7 @@ input.oninput=()=>render(input.value);
 document.getElementById('cartBtn').onclick=()=>{renderCart();toggleCart(true)};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{panel.classList.remove('open');drawer.classList.remove('open');});
 panel.onclick=e=>{if(e.target===panel)panel.classList.remove('open');};
-document.getElementById('newsForm').onsubmit=e=>{e.preventDefault();const em=e.target.querySelector('input').value;location.href='https://wa.me/201017291972?text='+encodeURIComponent('Send me FAUVE updates on WhatsApp: '+em);};
+document.getElementById('newsForm').onsubmit=e=>{e.preventDefault();const num=e.target.querySelector('input').value.trim();location.href='https://wa.me/201017291972?text='+encodeURIComponent('Send me FAUVE updates on WhatsApp. My WhatsApp number: '+num);};
 </script>
 <script>const flips={d1img:['fauve-design1-t.png','fauve-design1-b-t.png'],d2img:['fauve-design2-snake-t.png','fauve-design2-brown-t.png','fauve-sera-inside-v3.png'],d5img:['fauve-design5-denim-t.png','fauve-design5-cow-v3.png','fauve-design5-leopard-v2.png'],d3img:['fauve-design3-tex-black-t.png','fauve-design3-tex-burgundy-t.png','fauve-design3-tex-brown-t.png'],d6img:['beaded-lilac-1.webp','beaded-lilac-2.webp'],d7img:['black-crystal-2.webp','black-crystal-1.webp'],d8img:['brown-crystal-2.webp','brown-crystal-1.webp'],d4img:['fauve-design3-plain-burgundy-t.png','fauve-design3-plain-brown-t.png','fauve-design3-plain-black-t.png']};setInterval(()=>{for(const id in flips){const i=document.getElementById(id),a=flips[id],n=a.findIndex(x=>i.src.includes(x));i.src=a[(n+1)%a.length]}},2500)</script>
 <div id="fauveCartDrawer" style="display:none;position:fixed;top:0;right:0;width:min(430px,94vw);height:100%;background:#2a040c;color:#f3e5cf;z-index:100;padding:26px;overflow:auto;box-shadow:-20px 0 50px rgba(0,0,0,.5)">
@@ -379,7 +379,7 @@ const rates={EGP:1,USD:0.021,EUR:0.019,SAR:0.079,AED:0.077,KWD:0.0065};let cur='
     ['Lace & Grace Bags','شنط Lace & Grace'], ['Order','اطلبي'],
     ['FAUVE — Leather & Fur','FAUVE — جلد وفرو'], ['Pearl & Crystal','لولي وكريستال'],
     ['About','من نحن'], ['Journal','المدونة'], ['Search','بحث'], ['Scroll Down','انزلي لأسفل'],
-    ['WhatsApp Updates','تحديثات واتساب'], ['Join on WhatsApp','انضمي على واتساب'],
+    ['WhatsApp Updates','تحديثات واتساب'], ['WhatsApp Number','رقم واتساب'], ['Join on WhatsApp','انضمي على واتساب'],
     ['Every FAUVE bag is handcrafted especially for you from genuine leather and the finest materials, with exceptional quality and precision in every detail','كل شنطة FAUVE مصنوعة يدويًا خصيصًا لكِ من الجلد الطبيعي وأجود الخامات، بجودة استثنائية ودقة في كل تفصيلة'],
     ['The Collection','الكولكشن'], ['Signature','القطعة المميزة'], ['New','جديد'], ['Add to Cart','أضيفي للسلة'],
     ['Leather, Fur & Gold','جلد وفرو وذهبي'], ['Snake-effect & Brown Leather','جلد بنقشة ثعبان وجلد بني'],
