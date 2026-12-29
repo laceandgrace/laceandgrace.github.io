@@ -562,8 +562,8 @@ const rates={EGP:1,USD:0.021,EUR:0.019,SAR:0.079,AED:0.077,KWD:0.0065};let cur='
   <div id="fv-items"></div>
   <div id="fv-cover" hidden style="border:1px solid rgba(216,185,138,.55);border-radius:14px;padding:14px;margin:10px 0;background:rgba(107,18,38,.35)">
    <p style="margin:0 0 10px;color:#e8cf9f;letter-spacing:.12em">EXTRA COVER DETAILS</p>
-   <label style="display:block;margin:6px 0"><input type="radio" name="coverMode" value="existing" checked> Choose an existing cover colour</label>
-   <label style="display:block;margin:6px 0"><input type="radio" name="coverMode" value="custom"> Custom colour — write it and upload a reference image</label>
+   <label style="display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer"><input type="radio" name="coverMode" value="existing" checked style="width:auto!important;flex:0 0 auto;margin:0"> <span>Choose an existing cover colour</span></label>
+   <label style="display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer"><input type="radio" name="coverMode" value="custom" style="width:auto!important;flex:0 0 auto;margin:0"> <span>Custom colour — write it and upload a reference image</span></label>
    <select name="coverColour" aria-label="Cover colour"><option value="">Cover colour</option><option value="Leopard Crystal">Leopard Crystal</option><option value="Black &amp; Silver">Black &amp; Silver</option><option value="Lilac Crystal">Lilac Crystal</option><option value="Blue Crystal">Blue Crystal</option><option value="Black &amp; Pearl">Black &amp; Pearl</option><option value="Black &amp; Silver Stripes">Black &amp; Silver Stripes</option></select>
    <p id="fv-cover-picked" role="status" style="margin:8px 0;color:#e8cf9f;font-weight:700"></p><input id="fv-cover-text" name="coverColourText" placeholder="Write the cover colour you want">
    <label id="fv-cover-imglabel" style="display:block;margin-top:8px">Reference image for the design you want<input name="coverImage" type="file" accept="image/*"></label>
