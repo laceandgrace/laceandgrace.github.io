@@ -1003,5 +1003,20 @@ else initFauveCart();
 document.addEventListener('click',function(e){var d=e.target.closest('.dots .dot');if(d){var card=d.closest('.card')||d.parentElement.parentElement;card.querySelectorAll('.dot').forEach(function(x){x.removeAttribute('aria-pressed')});d.setAttribute('aria-pressed','true');var label=d.getAttribute('aria-label')||'';var map={'Brown':'Brown / Cream','Cream':'Brown / Ivory'};var h=card.querySelector('h3');card.dataset.selectedColour=(h&&h.textContent.trim()==='ORLA'&&map[label])?map[label]:label;}
 var sum=e.target.closest('.bag-details summary');if(sum){var c=sum.closest('.card');var n=c&&c.querySelector('h3')?c.querySelector('h3').textContent.trim():'';try{gtag('event','view_item',{currency:'EGP',items:[{item_name:n}]})}catch(x){}try{fbq('track','ViewContent',{content_name:n,content_type:'product',currency:'EGP'})}catch(x){}}},true);
 function addExtraCover(){if(window.openFauveCoverPanel)window.openFauveCoverPanel()}
-</script></body>
+</script><style>
+/* Mobile only: compact, aligned YOUR BAG item rows */
+@media(max-width:760px){
+#fv #fv-items .row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 42px 30px!important;gap:5px!important;align-items:center!important;margin:5px 0!important}
+#fv #fv-items select,#fv #fv-items input,#fv #fv-items button[data-remove]{width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;max-height:34px!important;margin:0!important;padding:0 7px!important;box-sizing:border-box!important;border-radius:8px!important;font-size:12.5px!important;line-height:1.15!important}
+#fv #fv-items input[data-f="qty"]{padding:0 2px!important;text-align:center!important}
+#fv #fv-items button[data-remove]{padding:0!important;font-size:13px!important}
+#fv #fv-items .row:has(>select[data-f="base"]){grid-template-areas:"model colour qty remove" "base base base base"!important;row-gap:5px!important;margin:7px 0!important}
+#fv #fv-items .row:has(>select[data-f="base"])>select[data-f="name"]{grid-area:model!important}
+#fv #fv-items .row:has(>select[data-f="base"])>select[data-f="variant"]{grid-area:colour!important}
+#fv #fv-items .row:has(>select[data-f="base"])>select[data-f="base"]{grid-area:base!important}
+#fv #fv-items .row:has(>select[data-f="base"])>input[data-f="qty"]{grid-area:qty!important}
+#fv #fv-items .row:has(>select[data-f="base"])>button[data-remove]{grid-area:remove!important}
+}
+</style>
+</body>
 </html>
