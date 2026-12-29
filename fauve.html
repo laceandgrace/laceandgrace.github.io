@@ -624,7 +624,7 @@ function initFauveCart() {
   const KEY = 'fv_cart_v1', PENDING = 'fv_pending', DONE = 'fv_imported';
   const $ = s => document.querySelector(s);
   const box = $('#fv'), form = $('#fv-form'), coverPanel = $('#fv-cover-panel'), coverText = $('#fv-cover-text'), coverImage = document.querySelector('#fv-cover-panel input[name=coverImage]');
-  let coverDraft = null, customCover = { text: (()=>{try{return localStorage.getItem('fv_custom_cover_text')||''}catch(e){return ''}})(), file: null };
+  let coverDraft = null; const customFiles = new Map();
   const egp = n => 'EGP ' + n.toLocaleString('en-US');
   const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -643,8 +643,10 @@ function initFauveCart() {
       const v = String(i.variant || '').toLowerCase(), list = COLOURS[name];
       const variant = list.find(c => c.toLowerCase() === v) || (list.length === 1 ? list[0] : '');
       const base = name === 'EXTRA COVER' && BASES.includes(i.base) ? i.base : '';
-      const same = out.find(o => o.name === name && o.variant === variant && (o.base || '') === base);
-      same ? same.qty += qty : out.push(name === 'EXTRA COVER' ? { name, variant, base, qty } : { name, variant, qty });
+      const isCustom = name === 'EXTRA COVER' && variant === 'Custom colour';
+      const customId = isCustom ? String(i.customId || ('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7))) : '';
+      const same = isCustom ? out.find(o => o.customId === customId) : out.find(o => o.name === name && o.variant === variant && (o.base || '') === base);
+      same ? same.qty += qty : out.push(name === 'EXTRA COVER' ? { name, variant, base, qty, ...(isCustom?{customId,customText:String(i.customText||'')}:{}) } : { name, variant, qty });
     });
     return out;
   }
@@ -717,7 +719,7 @@ function initFauveCart() {
     });
   }
 
-  const lines = () => cart.map(i => `${i.name} (${i.variant || 'colour not chosen'}${i.name==='EXTRA COVER' ? ', base: ' + (i.base || 'not chosen') : ''}) × ${i.qty} = ${egp(PRICES[i.name] * i.qty)}`);
+  const lines = () => cart.map(i => `${i.name} (${i.variant || 'colour not chosen'}${i.customText ? ': '+i.customText : ''}${i.name==='EXTRA COVER' ? ', base: ' + (i.base || 'not chosen') : ''}) × ${i.qty} = ${egp(PRICES[i.name] * i.qty)}`);
   const options = (list, sel, first) => (first ? `<option value="">${first}</option>` : '') +
     list.map(v => `<option value="${v}"${v === sel ? ' selected' : ''}>${v}</option>`).join('');
   form.zone.innerHTML = options(Object.keys(SHIP), '', 'Governorate');
@@ -739,7 +741,7 @@ function initFauveCart() {
   function change(row, field, value) {
     const n = Number(row.dataset.i), shown = cart[n];
     load();
-    let item = shown && cart.find(i => i.name === shown.name && i.variant === shown.variant && (i.base || '') === (shown.base || ''));
+    let item = shown && cart.find(i => shown.customId ? i.customId===shown.customId : i.name === shown.name && i.variant === shown.variant && (i.base || '') === (shown.base || ''));
     if (!shown) {
       if (field === 'name' && value) { cart.push({ name: value, variant: '', qty: Number(row.querySelector('[data-f=qty]').value) || 1 }); blank = Math.max(0, blank - 1); }
       else if (!field) blank = Math.max(0, blank - 1);
@@ -772,24 +774,15 @@ function initFauveCart() {
     });
     const custom=coverPanel.querySelector('input[name=coverCustom]').checked;
     coverText.disabled=!custom; coverImage.disabled=!custom; coverText.style.display=custom?'':'none'; const il2=document.getElementById('fv-cover-imglabel'); if(il2)il2.style.display=custom?'block':'none';
-    coverText.required=custom; coverImage.required=custom && !customCover.file;
+    coverText.required=custom; coverImage.required=custom;
     const il=document.getElementById('fv-cover-imglabel'); if(il)il.style.opacity=custom?'1':'.45';
     const draft=readCoverDraft(); coverDraft=draft;
     const pk=$('#fv-cover-picked');
     if(pk)pk.textContent=draft.length?('✓ '+(document.documentElement.lang==='ar'?'اخترتي: ':'Selected: ')+draft.map(i=>i.variant+' — '+(i.base||(document.documentElement.lang==='ar'?'اختاري موديل القاعدة':'choose base model'))+' × '+i.qty).join(' + ')+' = '+egp(850*draft.reduce((a,i)=>a+i.qty,0))):'';
   }
   function openCoverPanel() {
-    load();
-    if(!coverDraft){
-      const items=cart.filter(i=>i.name==='EXTRA COVER');
-      coverRows().forEach(cb=>{
-        const it=items.find(i=>i.variant===cb.value); cb.checked=!!it;
-        const q=coverPanel.querySelector('input[name=coverQty][data-variant="'+cb.value+'"]');
-        const b=coverPanel.querySelector('select[name=coverBase][data-variant="'+cb.value+'"]');
-        if(q)q.value=it?it.qty:1; if(b)b.value=it?(it.base||''):'';
-      });
-      coverText.value=customCover.text||'';
-    }
+    coverRows().forEach(cb=>{cb.checked=false;const q=coverPanel.querySelector('input[name=coverQty][data-variant="'+cb.value+'"]');const b=coverPanel.querySelector('select[name=coverBase][data-variant="'+cb.value+'"]');if(q)q.value=1;if(b){b.value='';b.style.outline='';}});
+    coverText.value=''; coverImage.value=''; coverDraft=null;
     $('#fv-cover-msg').textContent='';
     syncCoverControls();
     if(location.hash!=='#extra-cover')history.pushState(null,'','#extra-cover');
@@ -810,13 +803,12 @@ function initFauveCart() {
     if(!draft.length)return msg.textContent=ar?'اختاري كفر واحد على الأقل':'Choose at least one cover';
     if(draft.some(i=>!i.base)){msg.textContent=ar?'اختاري موديل القاعدة (شنطة الكتف أو الكلاتش) لكل كفر اخترتيه':'Choose the base model (Shoulder or Clutch) for each selected cover';const bad=draft.find(i=>!i.base);const sel=coverPanel.querySelector('select[name=coverBase][data-variant="'+bad.variant+'"]');if(sel){sel.style.outline='3px solid #ff8a8a';sel.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>sel.focus(),350);}msg.scrollIntoView({behavior:'smooth',block:'center'});return;}
     const custom=draft.some(i=>i.variant==='Custom colour');
-    if(custom&&(!coverText.value.trim()||!(coverImage.files[0]||customCover.file)))
+    if(custom&&(!coverText.value.trim()||!coverImage.files[0]))
       return msg.textContent=ar?'اكتبي لون الكفر وارفعي صورة مرجعية':'Write the cover colour and upload a reference image';
-    if(custom){customCover={text:coverText.value.trim(),file:coverImage.files[0]||customCover.file};
-      try{localStorage.setItem('fv_custom_cover_text',customCover.text)}catch(err){}}
+    if(custom){const it=draft.find(i=>i.variant==='Custom colour');it.customId='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);it.customText=coverText.value.trim();customFiles.set(it.customId,coverImage.files[0]);}
     load();
-    cart=clean([...cart.filter(i=>i.name!=='EXTRA COVER'),...draft]);
-    coverDraft=null; save();
+    cart=clean([...cart,...draft]);
+    coverDraft=null; coverRows().forEach(cb=>cb.checked=false); coverText.value=''; coverImage.value=''; syncCoverControls(); save();
     draft.forEach(i=>track('add_to_cart','AddToCart',i));
     if(coverPanel.open)coverPanel.close();
     if(location.hash==='#extra-cover')history.replaceState(null,'',location.pathname+location.search);
@@ -878,7 +870,7 @@ function initFauveCart() {
     const say = m => { $('#fv-msg').textContent = m; $('#fv-msg').scrollIntoView({ block: 'nearest' }); };
     if (!cart.length) return say('Add at least one piece.');
     if(cart.some(i=>i.name==='EXTRA COVER'&&!i.base))return say(document.documentElement.lang==='ar'?'اختاري موديل القاعدة لكل كفر إضافي':'Choose the base model for each extra cover');
-    if(cart.some(i=>i.name==='EXTRA COVER'&&i.variant==='Custom colour')&&(!customCover.text||!customCover.file))return say(document.documentElement.lang==='ar'?'اكتبي لون الكفر وارفعي صورة مرجعية من سيكشن الكفرات':'Write the cover colour and upload a reference image from the covers section');
+    if(cart.some(i=>i.name==='EXTRA COVER'&&i.variant==='Custom colour'&&(!i.customText||!customFiles.get(i.customId))))return say(document.documentElement.lang==='ar'?'اكتبي لون الكفر وارفعي صورة مرجعية من سيكشن الكفرات':'Write the cover colour and upload a reference image from the covers section');
     if (!form.reportValidity()) return;
     if (Object.values(CFG).some(v => /YOUR_|MERCHANT_|WHATSAPP_/.test(v))) return say('Setup incomplete: fill in the placeholders.');
     promo();
@@ -887,7 +879,7 @@ function initFauveCart() {
       ...lines(), ...summary(totals()).map(r => r.join(': ')),
       `Deposit by ${f.pay} to ${CFG[f.pay]}; balance cash on delivery.`,
       `Name: ${f.name}`, `Phone: ${f.phone}`, `Email: ${f.email}`,
-      `Address: ${f.address}, ${f.zone}`, ...(cart.some(i=>i.name==='EXTRA COVER'&&i.variant==='Custom colour')?[`Custom cover colour: ${customCover.text||'-'}`,`Cover reference image: ${customCover.file?customCover.file.name+' (attached to email order; send it on WhatsApp too)':'-'}`]:[]), `Notes: ${f.notes || '-'}`
+      `Address: ${f.address}, ${f.zone}`, ...cart.filter(i=>i.variant==='Custom colour').flatMap(i=>[`Custom cover colour: ${i.customText||'-'}`,`Cover reference image: ${customFiles.get(i.customId)?customFiles.get(i.customId).name+' (attached to email order; send it on WhatsApp too)':'-'}`]), `Notes: ${f.notes || '-'}`
     ].join('\n');
     const old = read(PENDING); // same order, same code
     const code = old && old.body === body ? old.code
@@ -912,11 +904,10 @@ function initFauveCart() {
     const next = new URL(location.href); next.searchParams.set('fv_ok', code);
     const post = document.createElement('form');
     post.method = 'POST'; post.enctype='multipart/form-data';
-    if(cart.some(i=>i.name==='EXTRA COVER'&&i.variant==='Custom colour')&&customCover.file){
-      const fi=document.createElement('input'); fi.type='file'; fi.name='coverImage';
-      try{const dt=new DataTransfer(); dt.items.add(customCover.file); fi.files=dt.files; post.append(fi);}
-      catch(err){post.append(coverImage);}
-    }
+    cart.filter(i=>i.variant==='Custom colour'&&customFiles.get(i.customId)).forEach((it,n)=>{
+      const fi=document.createElement('input'); fi.type='file'; fi.name=n?'coverImage'+(n+1):'coverImage';
+      try{const dt=new DataTransfer(); dt.items.add(customFiles.get(it.customId)); fi.files=dt.files; post.append(fi);}catch(err){}
+    });
     post.action = 'https://formsubmit.co/' + CFG.email;
     const fields = {
       name: f.name, email: f.email, phone: f.phone, 'Order code': code, order: text,
