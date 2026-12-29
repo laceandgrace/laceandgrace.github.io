@@ -725,7 +725,7 @@ function initFauveCart() {
   function renderItems() {
     const rows = [...cart, ...Array(cart.length ? blank : Math.max(blank, 1)).fill({ name:'', variant:'', qty:1 })];
     $('#fv-items').innerHTML = (cart.length ? '' : '<p>Your bag is empty for now.</p>') + rows.map((i, n) => `
-      <div class="row" data-i="${n}" style="flex-wrap:wrap">
+      <div class="row" data-i="${n}">
       <select data-f="name" aria-label="Model">${options(Object.keys(PRICES).filter(n=>n!=='EXTRA COVER'||i.name==='EXTRA COVER'), i.name, 'Model')}</select>
       <select data-f="variant" aria-label="Colour" ${i.name ? 'required' : 'disabled'}>${options(COLOURS[i.name] || [], i.variant, 'Colour')}</select>
       ${i.name === 'EXTRA COVER' ? `<select data-f="base" aria-label="Base model" required>${'<option value="">Base model</option>' + BASES.map(v => `<option value="${v}"${v === i.base ? ' selected' : ''}>${BASE_LABELS[v]}</option>`).join('')}</select>` : ''}
