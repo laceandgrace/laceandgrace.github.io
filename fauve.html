@@ -801,14 +801,14 @@ function initFauveCart() {
     if(location.hash==='#extra-cover')history.back();
   }
   window.openFauveCoverPanel=openCoverPanel;
-  coverPanel.addEventListener('change',syncCoverControls); syncCoverControls();
+  coverPanel.addEventListener('change',e=>{if(e.target.name==='coverBase')e.target.style.outline='';syncCoverControls();}); syncCoverControls();
   coverPanel.addEventListener('input',e=>{if(e.target.name==='coverQty')syncCoverControls();});
   coverPanel.addEventListener('click',e=>{
     if(e.target.closest('[data-cover-x]'))return closeCoverPanel();
     if(!e.target.closest('[data-cover-add]'))return;
     const draft=readCoverDraft(), ar=document.documentElement.lang==='ar', msg=$('#fv-cover-msg');
     if(!draft.length)return msg.textContent=ar?'اختاري كفر واحد على الأقل':'Choose at least one cover';
-    if(draft.some(i=>!i.base))return msg.textContent=ar?'اختاري موديل القاعدة لكل كفر إضافي':'Choose the base model for each extra cover';
+    if(draft.some(i=>!i.base)){msg.textContent=ar?'اختاري موديل القاعدة (شنطة الكتف أو الكلاتش) لكل كفر اخترتيه':'Choose the base model (Shoulder or Clutch) for each selected cover';const bad=draft.find(i=>!i.base);const sel=coverPanel.querySelector('select[name=coverBase][data-variant="'+bad.variant+'"]');if(sel){sel.style.outline='3px solid #ff8a8a';sel.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>sel.focus(),350);}msg.scrollIntoView({behavior:'smooth',block:'center'});return;}
     const custom=draft.some(i=>i.variant==='Custom colour');
     if(custom&&(!coverText.value.trim()||!(coverImage.files[0]||customCover.file)))
       return msg.textContent=ar?'اكتبي لون الكفر وارفعي صورة مرجعية':'Write the cover colour and upload a reference image';
