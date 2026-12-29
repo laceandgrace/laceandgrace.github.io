@@ -623,7 +623,9 @@ function initFauveCart() {
   let blank = 0; // empty piece rows
   const KEY = 'fv_cart_v1', PENDING = 'fv_pending', DONE = 'fv_imported';
   const $ = s => document.querySelector(s);
-  const box = $('#fv'), form = $('#fv-form'), coverPanel = $('#fv-cover-panel'), coverText = $('#fv-cover-text'), coverImage = document.querySelector('#fv-cover-panel input[name=coverImage]');
+  const box = $('#fv'), form = $('#fv-form'), coverPanel = $('#fv-cover-panel'), coverText = $('#fv-cover-text');
+  let coverImage = document.querySelector('#fv-cover-panel input[name=coverImage]'); let customSeq = 0;
+  const newCustomId = () => 'c' + Date.now().toString(36) + (++customSeq).toString(36) + Math.random().toString(36).slice(2,7);
   let coverDraft = null; const customFiles = new Map();
   const egp = n => 'EGP ' + n.toLocaleString('en-US');
   const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -644,7 +646,7 @@ function initFauveCart() {
       const variant = list.find(c => c.toLowerCase() === v) || (list.length === 1 ? list[0] : '');
       const base = name === 'EXTRA COVER' && BASES.includes(i.base) ? i.base : '';
       const isCustom = name === 'EXTRA COVER' && variant === 'Custom colour';
-      const customId = isCustom ? String(i.customId || ('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7))) : '';
+      const customId = isCustom ? String(i.customId || newCustomId()) : '';
       const same = isCustom ? out.find(o => o.customId === customId) : out.find(o => o.name === name && o.variant === variant && (o.base || '') === base);
       same ? same.qty += qty : out.push(name === 'EXTRA COVER' ? { name, variant, base, qty, ...(isCustom?{customId,customText:String(i.customText||'')}:{}) } : { name, variant, qty });
     });
@@ -780,11 +782,16 @@ function initFauveCart() {
     const pk=$('#fv-cover-picked');
     if(pk)pk.textContent=draft.length?('✓ '+(document.documentElement.lang==='ar'?'اخترتي: ':'Selected: ')+draft.map(i=>i.variant+' — '+(i.base||(document.documentElement.lang==='ar'?'اختاري موديل القاعدة':'choose base model'))+' × '+i.qty).join(' + ')+' = '+egp(850*draft.reduce((a,i)=>a+i.qty,0))):'';
   }
-  function openCoverPanel() {
+  function resetCoverPanel() {
     coverRows().forEach(cb=>{cb.checked=false;const q=coverPanel.querySelector('input[name=coverQty][data-variant="'+cb.value+'"]');const b=coverPanel.querySelector('select[name=coverBase][data-variant="'+cb.value+'"]');if(q)q.value=1;if(b){b.value='';b.style.outline='';}});
-    coverText.value=''; coverImage.value=''; coverDraft=null;
+    coverText.value='';
+    const freshImage = coverImage.cloneNode(false); freshImage.value=''; coverImage.replaceWith(freshImage); coverImage = freshImage;
+    coverDraft=null;
     $('#fv-cover-msg').textContent='';
     syncCoverControls();
+  }
+  function openCoverPanel() {
+    resetCoverPanel();
     if(location.hash!=='#extra-cover')history.pushState(null,'','#extra-cover');
     if(!coverPanel.open)coverPanel.showModal();
   }
@@ -805,16 +812,17 @@ function initFauveCart() {
     const custom=draft.some(i=>i.variant==='Custom colour');
     if(custom&&(!coverText.value.trim()||!coverImage.files[0]))
       return msg.textContent=ar?'اكتبي لون الكفر وارفعي صورة مرجعية':'Write the cover colour and upload a reference image';
-    if(custom){const it=draft.find(i=>i.variant==='Custom colour');it.customId='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);it.customText=coverText.value.trim();customFiles.set(it.customId,coverImage.files[0]);}
+    if(custom){const it=draft.find(i=>i.variant==='Custom colour');it.customId=newCustomId();it.customText=coverText.value.trim();customFiles.set(it.customId,coverImage.files[0]);}
     load();
     cart=clean([...cart,...draft]);
-    coverDraft=null; coverRows().forEach(cb=>cb.checked=false); coverText.value=''; coverImage.value=''; syncCoverControls(); save();
+    resetCoverPanel(); save();
     draft.forEach(i=>track('add_to_cart','AddToCart',i));
     if(coverPanel.open)coverPanel.close();
     if(location.hash==='#extra-cover')history.replaceState(null,'',location.pathname+location.search);
     open();
   });
-  coverPanel.addEventListener('cancel',()=>{coverDraft=readCoverDraft();});
+  coverPanel.addEventListener('cancel',resetCoverPanel);
+  coverPanel.addEventListener('close',resetCoverPanel);
   window.addEventListener('popstate',()=>{if(location.hash!=='#extra-cover'&&coverPanel.open){coverDraft=readCoverDraft();coverPanel.close();}});
 
   function promo() {
