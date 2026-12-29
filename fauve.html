@@ -563,7 +563,7 @@ const rates={EGP:1,USD:0.021,EUR:0.019,SAR:0.079,AED:0.077,KWD:0.0065};let cur='
   <div id="fv-cover" hidden style="border:1px solid rgba(216,185,138,.55);border-radius:14px;padding:14px;margin:10px 0;background:rgba(107,18,38,.35)">
    <p style="margin:0 0 10px;color:#e8cf9f;letter-spacing:.12em">EXTRA COVER DETAILS</p>
    <select name="coverColour" aria-label="Cover colour"><option value="">Cover colour</option><option value="Leopard Crystal">Leopard Crystal</option><option value="Black &amp; Silver">Black &amp; Silver</option><option value="Lilac Crystal">Lilac Crystal</option><option value="Blue Crystal">Blue Crystal</option><option value="Black &amp; Pearl">Black &amp; Pearl</option><option value="Black &amp; Silver Stripes">Black &amp; Silver Stripes</option><option value="Custom colour">Custom colour</option></select>
-   <input name="coverColourText" placeholder="Write the cover colour you want">
+   <p id="fv-cover-picked" role="status" style="margin:8px 0;color:#e8cf9f;font-weight:700"></p><input name="coverColourText" placeholder="Write the cover colour you want">
    <label style="display:block;margin-top:8px">Reference image for the design you want<input name="coverImage" type="file" accept="image/*"></label>
   </div>
   <button type="button" data-add>+ Add piece</button>
@@ -707,7 +707,7 @@ function initFauveCart() {
       <select data-f="variant" aria-label="Colour" ${i.name ? 'required' : 'disabled'}>${options(COLOURS[i.name] || [], i.variant, 'Colour')}</select>
       <input data-f="qty" type="number" min="1" max="20" value="${i.qty}" aria-label="Quantity">
       <button type="button" data-remove aria-label="Remove">✕</button></div>`).join('');
-    const coverItem=cart.find(i=>i.name==='EXTRA COVER');const hasCover=!!coverItem;const cv=$('#fv-cover');if(cv){cv.hidden=!hasCover;form.coverColour.required=hasCover;if(coverItem&&coverItem.variant)form.coverColour.value=coverItem.variant}
+    const coverItem=cart.find(i=>i.name==='EXTRA COVER');const hasCover=!!coverItem;const cv=$('#fv-cover');if(cv){cv.hidden=!hasCover;form.coverColour.required=hasCover;if(coverItem&&coverItem.variant)form.coverColour.value=coverItem.variant};const pk=$('#fv-cover-picked');if(pk)pk.textContent=coverItem?(coverItem.variant?('✓ '+(document.documentElement.lang==='ar'?'اخترتي: ':'Selected: ')+coverItem.variant+' — EXTRA COVER × '+coverItem.qty+' = '+egp(850*coverItem.qty)):(document.documentElement.lang==='ar'?'اختاري لون الكفر':'Choose your cover colour')):''
     $('#fv-sum').innerHTML = lines().map(l => `<div>${esc(l)}</div>`).join('') +
       summary(totals()).map(([a, b]) => `<div class="row"><span>${a}</span><b>${b}</b></div>`).join('');
   }
@@ -768,11 +768,15 @@ function initFauveCart() {
     if (b.hasAttribute('data-remove')) change(b.closest('[data-i]'));
     if (b.hasAttribute('data-wa')) whatsapp();
   });
-  form.addEventListener('change', e => {
+  const onFormPick = e => {
     if (e.target.dataset.f) change(e.target.closest('[data-i]'), e.target.dataset.f, e.target.value);
-    else if (e.target.name === 'coverColour') { load(); const it=cart.find(i=>i.name==='EXTRA COVER'); if(it){it.variant=e.target.value; save();} }
+    else if (e.target.name === 'coverColour') { load(); const it=cart.find(i=>i.name==='EXTRA COVER'); if(it && it.variant!==e.target.value){it.variant=e.target.value; save();} else if(it){renderCart();} }
     else if (e.target.name === 'zone' || e.target.name === 'urgent') renderCart();
-  });
+    else return;
+    const pk=$('#fv-cover-picked'); if(pk&&pk.textContent){pk.scrollIntoView({block:'nearest'});pk.style.background='rgba(216,185,138,.35)';setTimeout(()=>pk.style.background='',1200);}
+  };
+  form.addEventListener('change', onFormPick);
+  form.addEventListener('input', e=>{ if(e.target.name==='coverColour'||e.target.dataset.f==='variant') onFormPick(e); });
   form.promo.addEventListener('input', () => { discount = false; $('#fv-msg').textContent = ''; renderCart(); });
   form.promo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); promo(); } });
 
