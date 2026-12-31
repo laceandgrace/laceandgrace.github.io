@@ -361,7 +361,7 @@ var stages=[
  {snake:'velora-section-snake-front.webp?v=2',deer:'velora-section-deer-front.webp?v=1',brown:'velora-section-brown-front.webp?v=2'},
  {snake:'velora-section-snake-side.webp?v=2',deer:'velora-section-deer-side.webp?v=2',brown:'velora-section-brown-side.webp?v=2'},
  {snake:'velora-section-snake-interior.webp?v=2',deer:'velora-section-deer-interior.webp?v=2',brown:'velora-section-brown-interior.webp?v=2'},
- {snake:'velora-section-snake-open.webp?v=2',deer:'velora-section-deer-interior.webp?v=2',brown:'velora-section-brown-interior.webp?v=2'}];
+ {snake:'velora-section-snake-open.webp?v=2',deer:'velora-section-deer-open.jpg?v=1',brown:'velora-section-brown-open.jpg?v=1'}];
 var stage=0;
 stages.forEach(function(st){Object.keys(st).forEach(function(k){var i=new Image();i.src=st[k]})});
 setInterval(function(){stage=(stage+1)%stages.length;document.querySelectorAll('[data-rotate]').forEach(function(img){img.src=stages[stage][img.dataset.rotate]})},2500);
