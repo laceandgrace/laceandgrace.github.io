@@ -479,7 +479,7 @@ const rates={EGP:1,USD:0.021,EUR:0.019,SAR:0.079,AED:0.077,KWD:0.0065};let cur='
     ['Discount code','كود الخصم'],['Promo code','كود الخصم'],['Notes','ملاحظات'],['Notes (colour / details)','ملاحظات (اللون / التفاصيل)'],
     ['Send Order','إرسال الطلب'],['Send via WhatsApp','إرسال عبر واتساب'],['Add piece','إضافة قطعة'],['Apply','تطبيق'],
     ['Deposit method (balance cash on delivery)','طريقة العربون (الباقي نقدًا عند الاستلام)'],
-    ['Urgent / rush order (no fee added; timing is confirmed with you)','طلب عاجل / مستعجل (بدون رسوم إضافية؛ يتم تأكيد التوقيت معكِ)'],
+    ['Urgent / rush order (+30% rush fee, paid in full upfront; timing is confirmed with you before acceptance)','طلب عاجل / مستعجل (+30% رسوم استعجال، والدفع كامل مقدمًا؛ يتم تأكيد التوقيت معكِ قبل قبول الطلب)'],
     ['DISCOVER THE FAUVE EXPERIENCE','اكتشفي تجربة FAUVE'],['ONE BAG. ENDLESS MOODS.','شنطة واحدة… بأكتر من شكل.'],['Keep your suede bag. Change the beaded cover, and change the whole look.','الشنطة الشامواه هي الأساس، وكفر الخرز اللي فوقها بيتغيّر، فتتغيّر إطلالتك كلها.'],["YOUR BAG DOESN'T HAVE TO STAY THE SAME.",'شنطتك مش لازم تفضل زي ما هي.'],['01 — THE BAG','01 — الشنطة'],['A premium suede bag made to stay with you.','شنطة شامواه فاخرة تفضل معاكي.'],['02 — THE COVER','02 — الكفر'],['Choose a handcrafted beaded cover in a new colour and mood.','اختاري كفر خرز يدوي بلون وشكل جديد.'],['03 — THE CHANGE','03 — التغيير'],['One bag, different looks, without buying a new bag.','شنطة واحدة بإطلالات مختلفة، من غير ما تشتري شنطة جديدة.'],['CHANGEABLE COVERS','كفرات قابلة للتغيير'],['CHOOSE YOUR COVER.','اختاري الكفر بتاعك.'],['Your first order is the complete bag. An extra cover (EGP 850) is a repeat purchase and fits your FAUVE base only — LUMA/NOVA cover 22 × 14 cm, MOKA cover 22 × 12 cm. Choose your cover colour, made specially for you. Other designs available on request.','أول مرة تطلبي الشنطة كاملة. الكفر الإضافي (850 جنيه) إعادة شراء وبيركب على قاعدة FAUVE بتاعتنا بس — كفر LUMA/NOVA مقاسه 22 × 14 سم، وكفر MOKA مقاسه 22 × 12 سم. اختاري لون الكفر ويتعمل مخصوص ليكي. وتصميمات تانية حسب الطلب.'],['ORDER EXTRA COVER — EGP 850','اطلبي كفر إضافي — 850 جنيه'],['01 — CHOOSE','01 — اختاري'],['Pick the beaded cover that matches your mood.','اختاري كفر الخرز اللي يناسب إطلالتك.'],['02 — CHANGE','02 — غيّري'],['Swap the cover on your suede bag in moments.','بدّلي الكفر على شنطتك الشامواه في لحظات.'],['03 — RENEW','03 — جدّدي'],['A new look for EGP 850, without a new bag.','إطلالة جديدة بـ850 جنيه، من غير شنطة جديدة.'],['EXTRA COVER DETAILS','تفاصيل الكفر الإضافي'],['Cover colour','لون الكفر'],['Leopard Crystal','ليوبارد كريستال'],['Black & Silver','أسود وفضي'],['Lilac Crystal','ليلكي كريستال'],['Blue Crystal','أزرق كريستال'],['Black & Pearl','أسود ولؤلؤ'],['Black & Silver Stripes','أسود وفضي مخطط'],['Custom colour','لون حسب الطلب'],['Choose an existing cover design','اختاري تصميم كفر موجود'],['Existing Cover Designs — choose one or more','تصميمات كفرات موجودة — اختاري واحد أو أكتر'],['Custom cover order','طلب كفر مخصوص'],['Custom colour — write it and upload a reference image','لون حسب الطلب — اكتبيه وارفعي صورة مرجعية'],['Write the cover colour you want','اكتبي لون الكفر اللي عايزاه'],['Reference image for the design you want','صورة مرجعية للتصميم اللي عايزاه'],['Base model','موديل القاعدة'],['Shoulder bag cover — LUMA/NOVA 22 × 14 cm','كفر شنطة الكتف — LUMA/NOVA 22 × 14 سم'],['Clutch cover — MOKA 22 × 12 cm','كفر الكلاتش — MOKA 22 × 12 سم'],['Remove','حذف'], ['Total','الإجمالي'], ['Subtotal','المجموع الفرعي'],['ADD COVERS TO BAG','أضيفي الكفرات للشنطة'],['Cover only — base not included','كفر فقط — القاعدة غير مشمولة'],['EXTRA COVER','كفر إضافي'],
     ['THE CORE','الأساسية'],
     ['SNAKE-EFFECT','نقشة ثعبان'],
@@ -612,7 +612,7 @@ const rates={EGP:1,USD:0.021,EUR:0.019,SAR:0.079,AED:0.077,KWD:0.0065};let cur='
     ['Urgent','عاجل'],
     ['+ Add piece','+ إضافة قطعة'],
     ['Discount (10%)','خصم (10%)'],
-    ['YES (no fee added)','نعم (بدون رسوم إضافية)'],
+    ['YES (+30% rush fee, paid in full upfront)','نعم (+30% رسوم استعجال، والدفع كامل مقدمًا)'],['Rush fee (30%)','رسوم الاستعجال (30%)'],['Paid in full upfront (100%)','الدفع كامل مقدمًا (100%)'],
   ];
 
   const key = s => s.replace(/’/g, "'").replace(/\s+/g, '').toUpperCase();
@@ -754,7 +754,7 @@ const rates={EGP:1,USD:0.021,EUR:0.019,SAR:0.079,AED:0.077,KWD:0.0065};let cur='
  <form id="fv-form">
   <div id="fv-items"></div>
   <button type="button" data-add>+ Add piece</button>
-  <p><label><input type="checkbox" name="urgent"> Urgent / rush order (no fee added; timing is confirmed with you)</label></p>
+  <p><label><input type="checkbox" name="urgent"> Urgent / rush order (+30% rush fee, paid in full upfront; timing is confirmed with you before acceptance)</label></p>
   <select name="zone" required></select>
   <div class="row"><input name="promo" placeholder="Discount code"><button type="button" data-promo>Apply</button></div>
   <div id="fv-msg" role="status"></div>
@@ -884,15 +884,18 @@ function initFauveCart() {
   function totals() {
     const sub = cart.reduce((s, i) => s + priceOf(i) * i.qty, 0);
     const off = discount ? Math.round(sub * 0.1) : 0;
+    const rush = form.elements.urgent.checked ? Math.round((sub - off) * 0.3) : 0;
     const ship = cart.length ? SHIP[form.elements.zone.value] || 0 : 0;
-    const total = sub - off + ship, dep = Math.round(total * 0.3);
-    return { sub, off, ship, total, dep, bal: total - dep };
+    const total = sub - off + rush + ship;
+    const dep = form.elements.urgent.checked ? total : Math.round(total * 0.3);
+    return { sub, off, rush, ship, total, dep, bal: total - dep };
   }
 
   const summary = t => [
     ['Subtotal', egp(t.sub)], ...(t.off ? [['Discount (10%)', '−' + egp(t.off)]] : []),
+    ...(t.rush ? [['Rush fee (30%)', egp(t.rush)]] : []),
     ['Shipping', form.elements.zone.value ? egp(t.ship) : 'Choose zone'], ['Total', egp(t.total)],
-    ['Deposit due now (30%)', egp(t.dep)], ['Balance on delivery', egp(t.bal)], ['Urgent', form.elements.urgent.checked ? 'YES (no fee added)' : 'No']
+    [form.elements.urgent.checked ? 'Paid in full upfront (100%)' : 'Deposit due now (30%)', egp(t.dep)], ['Balance on delivery', egp(t.bal)], ['Urgent', form.elements.urgent.checked ? 'YES (+30% rush fee, paid in full upfront)' : 'No']
   ];
 
   function renderCart() {
